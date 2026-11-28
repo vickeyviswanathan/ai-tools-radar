@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-11-28",
+  "lastUpdatedDate": "2026-11-29",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -21,7 +21,8 @@
     "stock-market-whatsapp-ipo-group",
     "money-mule-bank-account-rental",
     "whatsapp-wedding-card-apk",
-    "cyber-fraud-recovery-agent-scam"
+    "cyber-fraud-recovery-agent-scam",
+    "romance-to-investment-pig-butchering"
   ],
   "sentRealityIds": [
     4,
@@ -44,7 +45,8 @@
     17,
     8,
     2,
-    3
+    3,
+    22
   ],
   "sentToolNames": [
     "X AnyLabeling",
@@ -67,7 +69,8 @@
     "SwarmUI",
     "OpenMontage",
     "jaaz",
-    "Voicebox"
+    "Voicebox",
+    "hyperframes"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -90,7 +93,8 @@
     "VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw After Zero-Day Exploitation",
     "Retailers face rising AI cyberattack threat ahead of Black Friday, many uninsured",
     "'Imported' for cyber fraud: 164 foreigners rescued, Malaysian arrested - INDIA - GENERAL",
-    "Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access"
+    "Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access",
+    "Atoshi Hacked: 201 Million ATOS Tokens Stolen as Price Crashes 94%"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -128,6 +132,9 @@
     "7th Suspect Arrested From Bihar In Cyber Fraud Case In Assam",
     "Can a Crypto Wallet Keep Funds Safe Even If Its Provider Gets Hacked?",
     "1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach",
-    "India Inc tightens third-party vendor checks over data breach liability ahead of DPDP Act deadline"
+    "India Inc tightens third-party vendor checks over data breach liability ahead of DPDP Act deadline",
+    "Cyberattack hits UK's biggest-spending govt department handling pensions, benefits",
+    "Bajaj Finance spreads cyber fraud awareness in rural Odisha",
+    "Hackers breach key US Air Force cloud platform - Reuters"
   ]
 }
