@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "a3b531daf1a537eb",
+    "hash": "eaaf588f0c9290d5",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/ai-realities.html": {
@@ -8,7 +8,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "676cb8684dcb0279",
+    "hash": "ed21d43be86cbb76",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/compare/autogpt-vs-dify.html": {
@@ -272,11 +272,11 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "9635069b0652e7a5",
+    "hash": "aab643a1257bd2f6",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "4513ebe4b907973f",
+    "hash": "fe1a8c2aa37eddf1",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/poster.html": {
@@ -544,8 +544,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/aisoc.html": {
-    "hash": "d43151cddf0a03c1",
-    "lastmod": "2026-11-24"
+    "hash": "330eed3ed70f60c0",
+    "lastmod": "2026-11-29"
   },
   "https://cipherati.com/tools/amazon-q-developer-kiro-ide.html": {
     "hash": "c1c86c69ff654be1",
@@ -612,7 +612,7 @@
     "lastmod": "2026-11-24"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "7502e802f63b7c6e",
+    "hash": "ecc31585e1ddb94d",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
@@ -908,7 +908,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/kirara-ai.html": {
-    "hash": "1ef6c55420ed1a6f",
+    "hash": "3cef46c8ea07ccd5",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/tools/kokoro.html": {
@@ -924,7 +924,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/langchain-chatchat.html": {
-    "hash": "9ac508a450e9d2c7",
+    "hash": "6b54e24da8c548bc",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/tools/langchain4j.html": {
@@ -1116,7 +1116,7 @@
     "lastmod": "2026-11-24"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "eeefbab1b7758e20",
+    "hash": "f1cfe12de6763d73",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
@@ -1296,7 +1296,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "c9169765568bc4da",
+    "hash": "4f9f84f788fdcb54",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/tools/rea.html": {
@@ -1424,7 +1424,7 @@
     "lastmod": "2026-11-24"
   },
   "https://cipherati.com/tools/trendradar.html": {
-    "hash": "190f8d379ba926d2",
+    "hash": "a605cc4814639f49",
     "lastmod": "2026-11-29"
   },
   "https://cipherati.com/tools/trivy.html": {
@@ -1486,10 +1486,6 @@
   "https://cipherati.com/tools/vs-code-with-in-built-ai-agents.html": {
     "hash": "b53fda149fb9f6c3",
     "lastmod": "2026-11-13"
-  },
-  "https://cipherati.com/tools/wan2-2-14b-fast.html": {
-    "hash": "1f827bcdeff6989a",
-    "lastmod": "2026-11-27"
   },
   "https://cipherati.com/tools/wazuh.html": {
     "hash": "e971a9d098eb3d9d",

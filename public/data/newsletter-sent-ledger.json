@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-11-29",
+  "lastUpdatedDate": "2026-11-30",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -22,7 +22,8 @@
     "money-mule-bank-account-rental",
     "whatsapp-wedding-card-apk",
     "cyber-fraud-recovery-agent-scam",
-    "romance-to-investment-pig-butchering"
+    "romance-to-investment-pig-butchering",
+    "boss-scam-executive-whatsapp-takeover"
   ],
   "sentRealityIds": [
     4,
@@ -70,7 +71,8 @@
     "OpenMontage",
     "jaaz",
     "Voicebox",
-    "hyperframes"
+    "hyperframes",
+    "VoiceStudio"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -94,7 +96,8 @@
     "Retailers face rising AI cyberattack threat ahead of Black Friday, many uninsured",
     "'Imported' for cyber fraud: 164 foreigners rescued, Malaysian arrested - INDIA - GENERAL",
     "Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access",
-    "Atoshi Hacked: 201 Million ATOS Tokens Stolen as Price Crashes 94%"
+    "Atoshi Hacked: 201 Million ATOS Tokens Stolen as Price Crashes 94%",
+    "DeFi platform POTS Money loses $5.7 mn in BNB Chain USDT exploit involving 1 bn IBS tokens"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -135,6 +138,9 @@
     "India Inc tightens third-party vendor checks over data breach liability ahead of DPDP Act deadline",
     "Cyberattack hits UK's biggest-spending govt department handling pensions, benefits",
     "Bajaj Finance spreads cyber fraud awareness in rural Odisha",
-    "Hackers breach key US Air Force cloud platform - Reuters"
+    "Hackers breach key US Air Force cloud platform - Reuters",
+    "South Korea confirms data breach affecting 113,855 postal customers",
+    "Mann Ki Baat episode 140: From cyber fraud to AI, what PM Modi said",
+    "Sanchar Saathi helped recover over 14 lakh lost phones, prevented cyber fraud worth crores, says PM Modi"
   ]
 }
