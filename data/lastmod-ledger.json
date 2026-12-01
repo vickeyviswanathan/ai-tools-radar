@@ -1,15 +1,15 @@
 {
   "https://cipherati.com/": {
-    "hash": "879b597f1849a622",
-    "lastmod": "2026-11-30"
+    "hash": "3dec2f7d48bd0c66",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/ai-realities.html": {
     "hash": "5fec507a401efc99",
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "172953e1cca74067",
-    "lastmod": "2026-11-30"
+    "hash": "f77345339730e8ae",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/compare/autogpt-vs-dify.html": {
     "hash": "97d2cf600a666d38",
@@ -19,13 +19,13 @@
     "hash": "28bb5ae63bad048b",
     "lastmod": "2026-11-24"
   },
+  "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
+    "hash": "98f5ec90306cad02",
+    "lastmod": "2026-12-01"
+  },
   "https://cipherati.com/compare/cc-switch-vs-openai-codex.html": {
     "hash": "646b4ac4c184322d",
     "lastmod": "2026-11-13"
-  },
-  "https://cipherati.com/compare/cc-switch-vs-openhands.html": {
-    "hash": "92b054ec3084f197",
-    "lastmod": "2026-11-24"
   },
   "https://cipherati.com/compare/cc-switch-vs-understand-anything.html": {
     "hash": "3c6abe0a92b1b958",
@@ -59,45 +59,53 @@
     "hash": "4aa9e6faa3214551",
     "lastmod": "2026-11-24"
   },
+  "https://cipherati.com/compare/ecc-vs-gstack.html": {
+    "hash": "a5aba837b4fc3b95",
+    "lastmod": "2026-12-01"
+  },
   "https://cipherati.com/compare/ecc-vs-openai-codex.html": {
     "hash": "ada459175eaf2770",
     "lastmod": "2026-11-13"
-  },
-  "https://cipherati.com/compare/ecc-vs-openhands.html": {
-    "hash": "7c9ccbf58988a70d",
-    "lastmod": "2026-11-24"
   },
   "https://cipherati.com/compare/ecc-vs-understand-anything.html": {
     "hash": "ff4aefe2e0ae04f8",
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/compare/firecrawl-vs-ghidra.html": {
-    "hash": "464a889b54b32276",
-    "lastmod": "2026-11-24"
+    "hash": "913df2ee2d6ab906",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/compare/firecrawl-vs-ragflow.html": {
-    "hash": "880f2554608b3eff",
-    "lastmod": "2026-11-24"
+    "hash": "c59b100a896ea3fd",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/compare/firecrawl-vs-scrapling.html": {
-    "hash": "3d92ececb4c1c112",
-    "lastmod": "2026-11-24"
+    "hash": "dbf13d6a20a5cfb3",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/compare/ghidra-vs-ragflow.html": {
     "hash": "a674d9b40688bd70",
     "lastmod": "2026-11-24"
   },
+  "https://cipherati.com/compare/graphify-vs-gstack.html": {
+    "hash": "097b9c471108c2c9",
+    "lastmod": "2026-12-01"
+  },
   "https://cipherati.com/compare/graphify-vs-openai-codex.html": {
     "hash": "f6e6c82b5f9bc21a",
-    "lastmod": "2026-11-24"
-  },
-  "https://cipherati.com/compare/graphify-vs-openhands.html": {
-    "hash": "af6e73d61a142f8c",
     "lastmod": "2026-11-24"
   },
   "https://cipherati.com/compare/graphify-vs-understand-anything.html": {
     "hash": "f6e605320b9e8471",
     "lastmod": "2026-11-24"
+  },
+  "https://cipherati.com/compare/gstack-vs-openai-codex.html": {
+    "hash": "db5e2590244c69bc",
+    "lastmod": "2026-12-01"
+  },
+  "https://cipherati.com/compare/gstack-vs-understand-anything.html": {
+    "hash": "aecd6960d8cf0a05",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/compare/hermes-agent-vs-autogpt.html": {
     "hash": "0d71030f388ae14a",
@@ -163,17 +171,13 @@
     "hash": "a572b5f9b4c1a6bb",
     "lastmod": "2026-11-13"
   },
-  "https://cipherati.com/compare/openai-codex-vs-openhands.html": {
-    "hash": "ab869e4a259efd55",
-    "lastmod": "2026-11-24"
-  },
   "https://cipherati.com/compare/openai-codex-vs-understand-anything.html": {
     "hash": "efa73e9f9b22bb7e",
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/compare/public-apis-vs-firecrawl.html": {
-    "hash": "a4e8dd44be8509b9",
-    "lastmod": "2026-11-24"
+    "hash": "35916547e8882f77",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/compare/public-apis-vs-ghidra.html": {
     "hash": "5b9010918fb0ae44",
@@ -192,8 +196,8 @@
     "lastmod": "2026-11-24"
   },
   "https://cipherati.com/compare/rea-vs-firecrawl.html": {
-    "hash": "d7afaae490b6d01b",
-    "lastmod": "2026-11-24"
+    "hash": "a975a49d26a0ceaf",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/compare/rea-vs-ghidra.html": {
     "hash": "1f477852564d5683",
@@ -259,10 +263,6 @@
     "hash": "ceed01f649f10ac4",
     "lastmod": "2026-11-13"
   },
-  "https://cipherati.com/compare/understand-anything-vs-openhands.html": {
-    "hash": "16be18d5f46cfb42",
-    "lastmod": "2026-11-25"
-  },
   "https://cipherati.com/compare/vllm-vs-llamafactory.html": {
     "hash": "7d6cf67ac4d7e4db",
     "lastmod": "2026-11-13"
@@ -272,12 +272,12 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "a72a2d76e830a3d5",
-    "lastmod": "2026-11-30"
+    "hash": "cfaf3e14a3e78f89",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "55ec2d76a5d63ef5",
-    "lastmod": "2026-11-30"
+    "hash": "6d7c7bee993ecf61",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/poster.html": {
     "hash": "0dacff9eac90c1f9",
@@ -612,8 +612,8 @@
     "lastmod": "2026-11-24"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "7502e802f63b7c6e",
-    "lastmod": "2026-11-30"
+    "hash": "506162d5b38fb840",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
     "hash": "1605d8770d18fc73",
@@ -780,16 +780,16 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/firecrawl.html": {
-    "hash": "e876660ff0867a1e",
-    "lastmod": "2026-11-24"
+    "hash": "3734c10694c96e33",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/tools/flowise.html": {
     "hash": "bbfbcc3a3da65bd0",
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/fluidvoice.html": {
-    "hash": "84baffaae1ed6546",
-    "lastmod": "2026-11-13"
+    "hash": "38f309c95ffb66af",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/tools/fooocus.html": {
     "hash": "5e4c54a4731637c5",
@@ -827,6 +827,10 @@
     "hash": "16dccac060f4c9e2",
     "lastmod": "2026-11-24"
   },
+  "https://cipherati.com/tools/gstack.html": {
+    "hash": "22c539504a6488c7",
+    "lastmod": "2026-12-01"
+  },
   "https://cipherati.com/tools/handy.html": {
     "hash": "b270979fa3a7306f",
     "lastmod": "2026-11-13"
@@ -840,8 +844,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/hindsight.html": {
-    "hash": "501a002a65247d0e",
-    "lastmod": "2026-11-13"
+    "hash": "55279bf3893f1f4a",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/tools/hyperframes.html": {
     "hash": "e1bfb355165db0bb",
@@ -896,8 +900,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/kiln.html": {
-    "hash": "921b9d269e86b581",
-    "lastmod": "2026-11-13"
+    "hash": "0a6fe4fc9efc1aea",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/tools/kilocode.html": {
     "hash": "ddeaac6a85d648e7",
@@ -1143,6 +1147,10 @@
     "hash": "2500293bdbf8c309",
     "lastmod": "2026-11-13"
   },
+  "https://cipherati.com/tools/omnivoice.html": {
+    "hash": "fab318095351d8bf",
+    "lastmod": "2026-12-01"
+  },
   "https://cipherati.com/tools/onediff.html": {
     "hash": "9ff785c8c0d7dc45",
     "lastmod": "2026-11-13"
@@ -1307,13 +1315,13 @@
     "hash": "d6d1561da7866b5a",
     "lastmod": "2026-11-13"
   },
-  "https://cipherati.com/tools/ruflo.html": {
-    "hash": "35a6e0edf13e4799",
-    "lastmod": "2026-11-13"
-  },
   "https://cipherati.com/tools/runanywhere-sdks.html": {
     "hash": "98721633e079e8ec",
     "lastmod": "2026-11-13"
+  },
+  "https://cipherati.com/tools/ruview.html": {
+    "hash": "a838761357964fe2",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/tools/scrapling.html": {
     "hash": "40987b8a54748a94",
@@ -1405,10 +1413,6 @@
   },
   "https://cipherati.com/tools/text-grab.html": {
     "hash": "1a0d789e5228bbcb",
-    "lastmod": "2026-11-24"
-  },
-  "https://cipherati.com/tools/theia.html": {
-    "hash": "f82994705a60b845",
     "lastmod": "2026-11-24"
   },
   "https://cipherati.com/tools/tradingagents.html": {
@@ -1504,8 +1508,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/worldmonitor.html": {
-    "hash": "4f2dc84e08adc7c3",
-    "lastmod": "2026-11-13"
+    "hash": "04975100109fd141",
+    "lastmod": "2026-12-01"
   },
   "https://cipherati.com/tools/x-anylabeling.html": {
     "hash": "1104dd5883076bb4",
