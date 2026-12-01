@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-01",
+  "lastUpdatedDate": "2026-12-02",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -24,7 +24,8 @@
     "cyber-fraud-recovery-agent-scam",
     "romance-to-investment-pig-butchering",
     "boss-scam-executive-whatsapp-takeover",
-    "whatsapp-qr-linked-device-hijack"
+    "whatsapp-qr-linked-device-hijack",
+    "ai-deepfake-video-sextortion-scam"
   ],
   "sentRealityIds": [
     4,
@@ -74,7 +75,8 @@
     "Voicebox",
     "hyperframes",
     "VoiceStudio",
-    "llamafile"
+    "llamafile",
+    "sherpa onnx"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -100,7 +102,8 @@
     "Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access",
     "Atoshi Hacked: 201 Million ATOS Tokens Stolen as Price Crashes 94%",
     "DeFi platform POTS Money loses $5.7 mn in BNB Chain USDT exploit involving 1 bn IBS tokens",
-    "Nonprofit College Board investigating possible AI cyberattack"
+    "Nonprofit College Board investigating possible AI cyberattack",
+    "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -147,6 +150,9 @@
     "Sanchar Saathi helped recover over 14 lakh lost phones, prevented cyber fraud worth crores, says PM Modi",
     "Krystal reports $310,000 drained in targeted attack on DeFi platform",
     "Bitcoin edges up to $59,815 as hackers move stolen funds",
-    "Mercado Bitcoin Restores Order-Book Trading After Hack"
+    "Mercado Bitcoin Restores Order-Book Trading After Hack",
+    "Is Your Crypto Safe in India? ED Raids CoinDCX, Unocoin Hacked, WazirX and ZebPay User Data Leaked",
+    "SEBI extends IT, cybersecurity framework to subsidiaries of market infrastructure institutions",
+    "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread"
   ]
 }
