@@ -1,15 +1,15 @@
 {
   "https://cipherati.com/": {
-    "hash": "556511e058041840",
-    "lastmod": "2026-12-01"
+    "hash": "83f0d4bb4b1046aa",
+    "lastmod": "2026-12-02"
   },
   "https://cipherati.com/ai-realities.html": {
     "hash": "5fec507a401efc99",
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "621c5e44b088da2d",
-    "lastmod": "2026-12-01"
+    "hash": "8917f61e46e17d49",
+    "lastmod": "2026-12-02"
   },
   "https://cipherati.com/compare/autogpt-vs-dify.html": {
     "hash": "97d2cf600a666d38",
@@ -272,12 +272,12 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "5df3289eda17fedb",
-    "lastmod": "2026-12-01"
+    "hash": "7450b7ae47d47aa8",
+    "lastmod": "2026-12-02"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "384d089475bda885",
-    "lastmod": "2026-12-01"
+    "hash": "e62561aede8db21f",
+    "lastmod": "2026-12-02"
   },
   "https://cipherati.com/poster.html": {
     "hash": "0dacff9eac90c1f9",
@@ -526,10 +526,6 @@
   "https://cipherati.com/tools/agent-skills.html": {
     "hash": "63289929a40cfee7",
     "lastmod": "2026-11-13"
-  },
-  "https://cipherati.com/tools/agents.html": {
-    "hash": "733491629c35f29d",
-    "lastmod": "2026-11-24"
   },
   "https://cipherati.com/tools/ai-research-skills.html": {
     "hash": "330aa1aa9f8385eb",
@@ -1199,6 +1195,10 @@
     "hash": "e586a663c4a7762c",
     "lastmod": "2026-11-13"
   },
+  "https://cipherati.com/tools/openviking.html": {
+    "hash": "911bbfd3911ddbac",
+    "lastmod": "2026-12-02"
+  },
   "https://cipherati.com/tools/openvino.html": {
     "hash": "22b4362d0aeebef1",
     "lastmod": "2026-11-13"
@@ -1282,10 +1282,6 @@
   "https://cipherati.com/tools/qdrant.html": {
     "hash": "3f250735e56604d0",
     "lastmod": "2026-11-13"
-  },
-  "https://cipherati.com/tools/qwen-2511-flux-2-klein.html": {
-    "hash": "99ac3a05f80e3bc3",
-    "lastmod": "2026-11-28"
   },
   "https://cipherati.com/tools/qwen-code.html": {
     "hash": "eeaac26d5673a0d8",
@@ -1490,6 +1486,10 @@
   "https://cipherati.com/tools/vs-code-with-in-built-ai-agents.html": {
     "hash": "b53fda149fb9f6c3",
     "lastmod": "2026-11-13"
+  },
+  "https://cipherati.com/tools/wan2-2-14b-fast.html": {
+    "hash": "1f827bcdeff6989a",
+    "lastmod": "2026-12-02"
   },
   "https://cipherati.com/tools/wazuh.html": {
     "hash": "e971a9d098eb3d9d",
