@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-02",
+  "lastUpdatedDate": "2026-12-03",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -25,7 +25,8 @@
     "romance-to-investment-pig-butchering",
     "boss-scam-executive-whatsapp-takeover",
     "whatsapp-qr-linked-device-hijack",
-    "ai-deepfake-video-sextortion-scam"
+    "ai-deepfake-video-sextortion-scam",
+    "india-post-parcel-address-smishing"
   ],
   "sentRealityIds": [
     4,
@@ -76,7 +77,8 @@
     "hyperframes",
     "VoiceStudio",
     "llamafile",
-    "sherpa onnx"
+    "sherpa onnx",
+    "dia"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -103,7 +105,8 @@
     "Atoshi Hacked: 201 Million ATOS Tokens Stolen as Price Crashes 94%",
     "DeFi platform POTS Money loses $5.7 mn in BNB Chain USDT exploit involving 1 bn IBS tokens",
     "Nonprofit College Board investigating possible AI cyberattack",
-    "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets"
+    "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
+    "ApeCoin Bridge Exploit Reportedly Drains $9.9M From Staking"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -153,6 +156,9 @@
     "Mercado Bitcoin Restores Order-Book Trading After Hack",
     "Is Your Crypto Safe in India? ED Raids CoinDCX, Unocoin Hacked, WazirX and ZebPay User Data Leaked",
     "SEBI extends IT, cybersecurity framework to subsidiaries of market infrastructure institutions",
-    "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread"
+    "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
+    "SEBI warns investors on foreign securities after data breach By Investing.com",
+    "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+    "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation"
   ]
 }
