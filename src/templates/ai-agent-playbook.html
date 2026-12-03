@@ -551,9 +551,6 @@
               <button onclick="cp()" id="cp-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition cursor-pointer">
                 Copy text
               </button>
-              <button onclick="dlKit()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-slate-300 transition cursor-pointer">
-                Download 3 blank templates
-              </button>
             </div>
 
             <!-- 60-Second Quick Start (Updates per tool) -->
@@ -1055,34 +1052,6 @@ alwaysApply: true
         b.textContent = "Copied";
         setTimeout(() => { b.textContent = "Copy text"; }, 1500);
       });
-    }
-    function dlKit() {
-      save("REPO_TEMPLATES.md", `# 3 Blank Templates (Drop in any project root)
-
-=== AGENTS.md ===
-# Project Rules
-- Agree file ownership and interfaces in BUILD.md before parallel edits.
-- Never commit API keys, tokens, or secrets.
-- Completion requires running agreed checks and showing real output.
-
-=== BUILD.md ===
-# Build Ticket
-- Goal:
-- OWNS (file lanes):
-- NEVER (off-limits files):
-- DONE WHEN (exact checks):
-  - [ ] Main test command:
-  - [ ] Edge cases (empty input, reload, special chars)
-  - [ ] Read-only check: APPROVED
-
-=== HANDOFF.md ===
-# Handoff Note
-- Goal & status:
-- Key files & launch command:
-- Important decisions:
-- Checks actually run & results:
-- Next unfinished step:
-`);
     }
 
     setTool('antigravity');
