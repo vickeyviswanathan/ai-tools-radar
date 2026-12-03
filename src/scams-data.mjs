@@ -1197,5 +1197,238 @@ export const SCAMS_DATA = [
         { name: "eMigrate Portal (MEA)", detail: "Verify licensed overseas recruitment agents before accepting any offer.", url: "https://emigrate.gov.in/" }
       ]
     }
+  },
+  {
+    id: "fake-bank-rekyc-account-freeze-scam",
+    category: "banking",
+    platform: "SMS / WhatsApp / Cloned Bank Portal",
+    tag: "Bank Re-KYC Phishing",
+    severity: "critical",
+    title: "The Fake Bank Re-KYC / Account Freeze Link Scam",
+    scam: "Fraudsters send urgent SMS or WhatsApp messages warning that your savings account, YONO/netbanking, or credit card will be suspended today due to incomplete 'Re-KYC'. The link opens a pixel-perfect clone of your bank's login page that harvests your customer ID, netbanking password, debit card CVV, and OTPs—emptying your account within minutes.",
+    protection: "Banks NEVER send SMS or WhatsApp links to complete Re-KYC or unblock your netbanking. Complete Re-KYC only inside your bank's official mobile app, verified .bank.in/.co.in/.com portal typed manually, or at your home branch.",
+    sourceName: "RBI Kehta Hai & CERT-In",
+    sourceUrl: "https://www.rbi.org.in/",
+    verifiedDate: "2026-12-03",
+    actionLinkText: "RBI Safe Banking Advisory ↗",
+    actionUrl: "https://www.rbi.org.in/",
+    playbook: {
+      overview: "Bank Re-KYC phishing exploits RBI's periodic KYC update requirement. Scammers send bulk SMS and WhatsApp alerts mimicking major Indian public and private banks, threatening same-day account freezes so salaried employees and senior citizens rush to enter netbanking logins and OTPs on cloned pages.",
+      initialContact: {
+        channel: "SMS / WhatsApp",
+        message: "[Illustrative Educational Example]\n\"Dear Customer, your [Bank Name] Savings Account & NetBanking will be SUSPENDED today at 6:00 PM due to pending Re-KYC verification. Update PAN & KYC now to avoid ₹5,000 penalty: https://bank-rekyc-verify[.]example\""
+      },
+      howItWorks: [
+        "Urgent suspension SMS: The victim receives an SMS or WhatsApp notice claiming their account or mobile banking is about to be blocked.",
+        "Cloned bank portal: Tapping the link opens a page copying the bank's exact colours and logo, asking for Customer ID, NetBanking password, and mobile number.",
+        "Real-time relay: As you submit credentials, the attacker logs into your real bank account in the background and triggers a high-value transfer or beneficiary addition.",
+        "OTP & card harvest: The fake site displays a 'Verify OTP / Debit Card PIN to complete Re-KYC' screen, capturing your final authorisation code."
+      ],
+      whatVictimSees: {
+        screenTitle: "Cloned Bank Re-KYC Webpage (Simulated Educational Example)",
+        screenBody: "URL: https://secure-kyc-update-bank[.]online\n\n[Bank Logo] — MANDATORY RE-KYC VERIFICATION\n• Customer ID / Username: [________]\n• NetBanking Password: [________]\n• Debit Card Last 4 Digits & ATM PIN: [____]\n• Enter 6-digit SMS OTP: [______]",
+        caption: "No genuine bank Re-KYC form ever asks for your NetBanking password, debit card ATM PIN, and live transaction OTP together."
+      },
+      psychology: "Fear of losing access to salary, EMI auto-debits, and emergency funds. The 6:00 PM deadline pushes victims to act before checking the URL domain.",
+      redFlags: [
+        "Any SMS or WhatsApp link asking you to log into NetBanking or enter an OTP to avoid account suspension.",
+        "Lookalike web URLs (.online, .xyz, bit.ly, or extra hyphens) instead of your bank's official domain.",
+        "Forms asking for ATM PIN, CVV, or profile password during a KYC update."
+      ],
+      consequences: [
+        "Instant unauthorised IMPS/NEFT/RTGS transfers or credit card international charges.",
+        "Attacker changes your NetBanking password and locks you out of your own account."
+      ],
+      prevention: [
+        "Never click banking links received via SMS, WhatsApp, or email—always open your bank's official app directly.",
+        "Check if Re-KYC is genuinely due inside your bank's mobile app or by visiting your home branch.",
+        "Never share NetBanking passwords, ATM PINs, or OTPs on any third-party link."
+      ],
+      immediateAction: [
+        "Call your bank's official 24x7 helpline (from the back of your debit card) immediately to freeze NetBanking, UPI, and cards.",
+        "Dial 1930 within the Golden Hour to block outgoing transfers in the mule account.",
+        "File a complaint at cybercrime.gov.in with screenshots of the SMS, phishing URL, and bank alerts."
+      ],
+      reportingChannels: [
+        { name: "National Cyber Crime Helpline 1930 & Portal", detail: "Call 1930 immediately and log the phishing URL at cybercrime.gov.in.", url: "https://cybercrime.gov.in/" },
+        { name: "CERT-In", detail: "Report fake banking phishing domains.", url: "https://www.cert-in.org.in/" },
+        { name: "RBI Sachet / Bank Nodal Officer", detail: "Escalate unauthorised debits if bank resolution is delayed.", url: "https://sachet.rbi.org.in/" }
+      ]
+    }
+  },
+  {
+    id: "ussd-call-forwarding-otp-hijack",
+    category: "messaging",
+    platform: "Phone Call / USSD Code",
+    tag: "Call Forwarding Hijack",
+    severity: "critical",
+    title: "The *401* / *21* Call-Forwarding OTP Hijack Scam",
+    scam: "Fake courier delivery riders, telecom agents, or 'customer care' callers claim they cannot reach you or need to link your order to an alternate desk, and instruct you to dial a USSD code starting with *401* or *21* followed by a 10-digit number. Dialling that code silently activates unconditional call forwarding to the scammer's phone—allowing them to intercept voice-call OTPs for WhatsApp, Telegram, and banking resets.",
+    protection: "NEVER dial any code starting with *401*, *21*, *61*, or *67* at a caller's request. Check call forwarding status anytime by dialling *#21# and cancel all call forwarding immediately by dialling ##002#.",
+    sourceName: "DoT Sanchar Saathi & I4C Advisory",
+    sourceUrl: "https://sancharsaathi.gov.in/",
+    verifiedDate: "2026-12-03",
+    actionLinkText: "DoT Sanchar Saathi Portal ↗",
+    actionUrl: "https://sancharsaathi.gov.in/",
+    playbook: {
+      overview: "Call-forwarding hijacks abuse legitimate telecom USSD codes (*401* on Jio/some carriers, *21* on Airtel/Vi/BSNL) to silently route your incoming calls to an attacker. Once active, fraudsters trigger WhatsApp or bank 'Call Me with OTP' verifications while keeping your line busy or timing the call so you never notice.",
+      initialContact: {
+        channel: "Phone Call (Fake Delivery Rider / Customer Care)",
+        message: "[Illustrative Educational Example]\n\"Sir, I am outside with your parcel/order, but my company app is showing your number busy. Just dial *401*98XXX XXXXX# once so our automated warehouse IVR can confirm your delivery slot.\""
+      },
+      howItWorks: [
+        "Pretext call: A caller posing as a courier rider, Swiggy/Zomato/Amazon escalation desk, or telecom engineer claims a technical routing issue.",
+        "USSD trick: They instruct you to dial *401*<attacker-number># or *21*<attacker-number># from your phone dialer.",
+        "Silent call diversion: Your telecom carrier immediately forwards all incoming voice calls—including WhatsApp 'Call Me' verification codes and bank voice-OTPs—to the scammer.",
+        "Account takeover: While you wait for a 'delivery callback', the attacker hijacks your WhatsApp or resets voice-verified logins and messages your contacts for money."
+      ],
+      whatVictimSees: {
+        screenTitle: "Phone Dialer & USSD Confirmation (Simulated Educational Example)",
+        screenBody: "Dialed: *401*98XXX XXXXX#\n\nCarrier Pop-up:\n\"Call Forwarding: Registration was successful.\"\n\n10 minutes later: WhatsApp logs you out (\"Your phone number is no longer registered with WhatsApp on this phone\").",
+        caption: "Because *401* / *21* is a valid telecom feature, the phone executes it immediately without asking for any password."
+      },
+      psychology: "Everyday convenience and distraction. Employees expecting a real online delivery rush to type a quick dialer code without recognising it as a call-forwarding command.",
+      redFlags: [
+        "Any delivery agent, customer care caller, or stranger asking you to dial a code starting with *401*, *21*, *61*, or *67*.",
+        "A carrier pop-up saying 'Call Forwarding Registration Successful' when you did not intend to forward calls.",
+        "Friends telling you your calls are going to someone else or WhatsApp suddenly logging out."
+      ],
+      consequences: [
+        "Takeover of WhatsApp/Telegram via voice-call verification OTPs.",
+        "Interception of bank voice-OTP calls or automated transaction confirmation calls.",
+        "Impersonation fraud against your office colleagues and family contacts."
+      ],
+      prevention: [
+        "Never dial *401*, *21*, or any *#-prefixed USSD string dictated by a caller.",
+        "Enable WhatsApp Two-Step Verification (6-digit PIN) so voice-OTP alone cannot take over your account.",
+        "Save the universal reset code ##002# to cancel all call forwarding anytime."
+      ],
+      immediateAction: [
+        "Dial ##002# on your phone immediately to cancel all active call forwarding (verify with *#21#).",
+        "Re-register your WhatsApp immediately using SMS OTP and reset your Two-Step Verification PIN.",
+        "Check your bank/UPI accounts for any unauthorised activity and notify your contacts if WhatsApp was briefly hijacked.",
+        "Report the caller's number on DoT Sanchar Saathi (Chakshu) and dial 1930 if any money was lost."
+      ],
+      reportingChannels: [
+        { name: "DoT Sanchar Saathi (Chakshu)", detail: "Report fraudulent callers attempting call-forwarding hijacks.", url: "https://sancharsaathi.gov.in/" },
+        { name: "National Cyber Crime Helpline 1930 & Portal", detail: "Report any financial loss or WhatsApp impersonation fraud.", url: "https://cybercrime.gov.in/" }
+      ]
+    }
+  },
+  {
+    id: "fake-income-tax-refund-phishing",
+    category: "banking",
+    platform: "Email / SMS / Cloned Govt Portal",
+    tag: "Tax Refund Phishing",
+    severity: "high",
+    title: "The Fake Income Tax Refund / e-Filing Portal Scam",
+    scam: "Fraudsters send official-looking emails or SMS claiming 'Your Income Tax Refund of ₹24,850 has been approved' (or threatening a tax-mismatch penalty). The link leads to a cloned e-Filing portal asking you to log in, verify your bank account, and enter debit card/netbanking details and OTPs to 'claim' the refund.",
+    protection: "The Income Tax Department NEVER sends SMS or email links asking for netbanking passwords, debit card CVV, or OTPs to release a tax refund. Check your refund status ONLY by typing incometax.gov.in directly in your browser.",
+    sourceName: "Income Tax Dept & CERT-In",
+    sourceUrl: "https://www.incometax.gov.in/",
+    verifiedDate: "2026-12-03",
+    actionLinkText: "Official e-Filing Portal ↗",
+    actionUrl: "https://www.incometax.gov.in/",
+    playbook: {
+      overview: "Tax refund phishing peaks around ITR filing and assessment seasons, targeting salaried employees and business owners. Attackers replicate the Income Tax e-Filing interface almost identically, using the promise of an unexpected ₹15,000–₹45,000 refund to harvest netbanking logins and card credentials.",
+      initialContact: {
+        channel: "Email / SMS",
+        message: "[Illustrative Educational Example]\n\"ITD Refund Alert: Your Income Tax Refund of ₹24,850 for AY 2026-27 is pending bank validation. Submit bank/card verification within 48 hours or refund will lapse: https://incometax-refund-portal[.]example\""
+      },
+      howItWorks: [
+        "Refund lure: Scammers send bulk emails or SMS with a specific-looking rupee figure (e.g. ₹24,850) to make the notice feel real.",
+        "Cloned e-Filing site: Clicking the link opens a lookalike portal displaying the Indian national emblem and Income Tax branding.",
+        "Credential & card harvest: After asking for PAN and Aadhaar, the site asks you to 'Verify Refund Bank Account' by entering NetBanking login/password or Debit Card number, CVV, and OTP.",
+        "Account debit: Instead of crediting a refund, attackers debit your bank account or make online card purchases."
+      ],
+      whatVictimSees: {
+        screenTitle: "Cloned Tax Refund Form (Simulated Educational Example)",
+        screenBody: "URL: https://efiling-incometax-refund[.]in  (NOT .gov.in!)\n\n\"Approved Refund Amount: ₹24,850\"\n\"Step 2: Select Bank & Verify Card/NetBanking to Receive Instant Credit\"\n• Card Number / Expiry / CVV: [________]\n• Enter Bank OTP: [______]",
+        caption: "Real Income Tax refunds are credited directly via ECS/NECS to your pre-validated bank account—never via debit card CVV or OTP."
+      },
+      psychology: "Excitement over unexpected money ('free' tax refund) combined with fear that a 48-hour deadline will forfeit it.",
+      redFlags: [
+        "Links that do not end in .gov.in (specifically incometax.gov.in).",
+        "Any tax refund webpage asking for your debit/credit card CVV, ATM PIN, NetBanking password, or OTP.",
+        "Sender email addresses from generic domains (gmail.com, outlook.com, or lookalike tax domains)."
+      ],
+      consequences: [
+        "Unauthorised bank/card debits.",
+        "Exposure of PAN, Aadhaar, and bank details for follow-up identity theft."
+      ],
+      prevention: [
+        "Always open incometax.gov.in manually by typing the address yourself.",
+        "Remember: Income Tax refunds never require card details, CVV, or OTPs.",
+        "Verify any refund or demand notice inside your logged-in e-Filing dashboard."
+      ],
+      immediateAction: [
+        "If you entered card or NetBanking details, call your bank immediately to block the card and reset NetBanking credentials.",
+        "Dial 1930 within the Golden Hour if any money was debited, and report at cybercrime.gov.in.",
+        "Forward phishing emails to CERT-In and Income Tax phishing reporting desks."
+      ],
+      reportingChannels: [
+        { name: "National Cyber Crime Helpline 1930 & Portal", detail: "Report tax-refund phishing losses and mule accounts.", url: "https://cybercrime.gov.in/" },
+        { name: "CERT-In", detail: "Report cloned .gov.in phishing URLs.", url: "https://www.cert-in.org.in/" },
+        { name: "Official Income Tax e-Filing Portal", detail: "Verify genuine refund and notice status.", url: "https://www.incometax.gov.in/" }
+      ]
+    }
+  },
+  {
+    id: "fake-google-maps-hotel-booking-scam",
+    category: "transport",
+    platform: "Google Maps / WhatsApp / UPI",
+    tag: "Booking Advance Fraud",
+    severity: "high",
+    title: "The Fake Google Maps / Hotel & Resort Booking Advance Scam",
+    scam: "Fraudsters exploit 'Suggest an edit' on Google Maps or create lookalike listings for popular hotels, resorts, homestays, and clinics—replacing the real phone number with their own. When travellers call to book a room or pay a refundable security deposit, scammers collect UPI advances into mule accounts or send fake 'refund' QR codes.",
+    protection: "Never trust a phone number on Google Maps alone for advance UPI payments to personal accounts. Cross-check the hotel's official website or book through verified OTAs, and never pay a UPI 'booking advance' to an individual's personal UPI handle.",
+    sourceName: "I4C & State Cyber Police Advisory",
+    sourceUrl: "https://cybercrime.gov.in/",
+    verifiedDate: "2026-12-03",
+    actionLinkText: "Report Booking Fraud: 1930 ↗",
+    actionUrl: "https://cybercrime.gov.in/",
+    playbook: {
+      overview: "Tourist-season and weekend travel bookings have become a prime target for phone-number hijacking on Google Maps and local directories. Scammers monitor popular hill-station resorts, spiritual dharamshalas, and homestays, swap the listed phone number, answer calls pretending to be the front desk, and collect 50–100% advance payments via WhatsApp QR codes.",
+      initialContact: {
+        channel: "Phone Call from Google Maps Listing + WhatsApp",
+        message: "[Illustrative Educational Example]\n\"Welcome to [Resort Name] Reception! Yes, 2 deluxe rooms are available for this weekend at ₹4,500/night. Send 50% advance (₹4,500) on this WhatsApp UPI QR right now to lock your booking—only 1 room left!\""
+      },
+      howItWorks: [
+        "Listing hijack: Fraudsters either edit an unverified Google Maps business phone number or create a duplicate listing with 'Booking Desk' in the name.",
+        "Urgency pitch: When you call, they quote a slightly discounted rate and warn that rooms are selling out within 15 minutes.",
+        "Personal UPI collection: They send a polished PDF tariff card on WhatsApp and a QR code linked to a personal savings account or unrelated merchant.",
+        "Double-dip refund trap: After you pay ₹4,500, they either block you—or claim 'your booking failed, scan this refund QR and enter your UPI PIN to get ₹4,500 back', stealing even more."
+      ],
+      whatVictimSees: {
+        screenTitle: "WhatsApp Booking Confirmation & UPI Prompt (Simulated Educational Example)",
+        screenBody: "WhatsApp Business Profile: \"[Resort Name] Official Booking\"\nUPI Payee Name shown in GPay/PhonePe: \"SURESH KUMAR\" (Personal Account, NOT the Hotel's Business Name!)\n\nMessage: \"Send ₹4,500 advance + ₹2,000 refundable gate-pass deposit.\"",
+        caption: "A major red flag is when the UPI payee name shows an unrelated individual rather than the hotel or resort's registered business name."
+      },
+      psychology: "Vacation excitement and scarcity ('last room available at weekend discount') override normal payment verification.",
+      redFlags: [
+        "A hotel or resort asking for UPI transfers to an individual's personal name instead of the property's registered business account.",
+        "Pressure to pay immediately within 10–15 minutes to avoid losing a discounted room.",
+        "Sending a QR code to 'refund' a failed booking deposit."
+      ],
+      consequences: [
+        "Loss of booking advance and arriving at the property to find no reservation exists.",
+        "Secondary loss if tricked into scanning a fake 'refund' QR/collect request."
+      ],
+      prevention: [
+        "Cross-verify the property's phone number on its official website or established booking platforms before calling.",
+        "Always check the verified recipient name in your UPI app—never transfer hotel advances to random personal names.",
+        "Prefer credit cards or verified booking platforms with escrow/dispute protection for advance stays."
+      ],
+      immediateAction: [
+        "Stop all further transfers—never scan a 'refund' QR code or approve a collect request.",
+        "Take screenshots of the Google Maps listing, WhatsApp chats, fake booking receipt, and UPI UTR number.",
+        "Dial 1930 within the Golden Hour and file a complaint at cybercrime.gov.in.",
+        "Report the hijacked phone number on Google Maps via 'Suggest an edit' so other travellers are protected."
+      ],
+      reportingChannels: [
+        { name: "National Cyber Crime Helpline 1930 & Portal", detail: "Dial 1930 immediately with the UPI UTR number to freeze the scammer's account.", url: "https://cybercrime.gov.in/" },
+        { name: "DoT Sanchar Saathi (Chakshu)", detail: "Report the scammer's phone number used on the fake listing.", url: "https://sancharsaathi.gov.in/" }
+      ]
+    }
   }
 ];

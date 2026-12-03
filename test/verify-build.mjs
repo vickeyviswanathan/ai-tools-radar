@@ -344,7 +344,7 @@ assert(!newsPage.includes('id="scams"') && !newsPage.includes('id="radar"') && !
 assert(!scamsPage.includes('id="threats"') && !scamsPage.includes('id="radar"') && !scamsPage.includes('id="grid"'), "Scam page does not duplicate the news section or the tools directory");
 assert(!realitiesPage.includes('id="threats"') && !realitiesPage.includes('id="scams"') && !realitiesPage.includes('id="grid"'), "Realities page does not duplicate other sections or the tools directory");
 assert(!/display:\s*none[^>]*id="(?:threats|scams|realities|radar)"|id="(?:threats|scams|realities)"[^>]*display:\s*none/.test(homePage + newsPage + scamsPage + realitiesPage + toolsPage), "No hidden duplicate portal sections remain on any app page");
-assert(pageSizeKb("public/index.html") < 320 && pageSizeKb("public/ai-realities.html") < 380 && pageSizeKb("public/cybersecurity-news.html") < 400 && pageSizeKb("public/scam-alerts.html") < 380 && pageSizeKb("public/ai-tools.html") < 600, "App pages stay well under the pre-change ~650 KB size");
+assert(pageSizeKb("public/index.html") < 320 && pageSizeKb("public/ai-realities.html") < 380 && pageSizeKb("public/cybersecurity-news.html") < 400 && pageSizeKb("public/scam-alerts.html") < 430 && pageSizeKb("public/ai-tools.html") < 600, "App pages stay well under the pre-change ~650 KB size");
 
 // Internal discovery: every tool card links to its own review first; official URL is a labelled secondary link.
 const toolSlugsInJson = JSON.parse(readFileSync("public/data/tools.json", "utf8")).tools.map((t) => t.slug);
