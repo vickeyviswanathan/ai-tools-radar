@@ -244,6 +244,13 @@ ${rssItems.map(item => `    <item>
   const guideSlugs = guides.map((g) => g.slug);
   let briefingHtml = "";
   try { briefingHtml = readFileSync("./public/newsletter/today.html", "utf8"); } catch {}
+  let agentPlaybookHtml = "";
+  try {
+    agentPlaybookHtml = readFileSync("./src/templates/ai-agent-playbook.html", "utf8");
+    writeFileSync("./public/ai-agent-playbook.html", agentPlaybookHtml, "utf8");
+  } catch (e) {
+    console.warn("[Playbook] Could not copy ai-agent-playbook.html:", e.message);
+  }
   const sitemapUrls = [
     {
       loc: SITE_URL,
@@ -259,6 +266,7 @@ ${rssItems.map(item => `    <item>
     { loc: `${SITE_URL}ai-realities.html`, lastmod: hubStamp("ai-realities.html", realities.map((r) => [r.id, r.title, r.reality, r.fix])) },
     { loc: `${SITE_URL}ai-tools.html`, lastmod: hubStamp("ai-tools.html", ranked.map((t) => [t.name, t.slug, t.tagline, t.category])) },
     { loc: `${SITE_URL}newsletter/today.html`, lastmod: hubStamp("newsletter/today.html", briefingHtml) },
+    ...(agentPlaybookHtml ? [{ loc: `${SITE_URL}ai-agent-playbook.html`, lastmod: hubStamp("ai-agent-playbook.html", agentPlaybookHtml) }] : []),
     ...progSeo.generatedUrls,
     ...guideUrls
   ];

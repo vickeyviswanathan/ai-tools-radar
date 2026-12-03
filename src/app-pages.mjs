@@ -76,6 +76,7 @@ function seoFooterNav(guides) {
       <a href="./">Home</a> •
       <a href="./ai-tools.html">AI Developer Tools Directory</a> •
       <a href="./ai-realities.html">AI Realities in Production</a> •
+      <a href="./ai-agent-playbook.html">How to Work With AI Agents</a> •
       <a href="./cybersecurity-news.html">Cybersecurity News</a> •
       <a href="./scam-alerts.html">Scam Alerts (1930 Helpline)</a> •
 ${guides.map((g) => `      <a href="${g.path}">${esc(g.footerLabel || g.title)}</a> •`).join("\n")}

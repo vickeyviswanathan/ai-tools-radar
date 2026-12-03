@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Actually Work With AI Agents | Cipherati</title>
+  <meta name="description" content="Why most AI agent setups break, a simple kitchen mental model to fix them, the 6-step workflow, and drop-in config files for Antigravity, Claude Code, Cursor, and Copilot." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cipherati.com/ai-agent-playbook.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content="Cipherati" />
+  <meta property="og:title" content="How to actually work with AI agents." />
+  <meta property="og:description" content="Why most setups break, a simple way to think about them, and the files you can drop into any AI tool to fix it." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://cipherati.com/ai-agent-playbook.html" />
+  <meta property="og:image" content="https://cipherati.com/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to actually work with AI agents." />
+  <meta name="twitter:description" content="Why most setups break, a simple way to think about them, and the files you can drop into any AI tool to fix it." />
+  <meta name="twitter:image" content="https://cipherati.com/icons/icon-512.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cipherati","item":"https://cipherati.com/"},{"@type":"ListItem","position":2,"name":"How to Actually Work With AI Agents","item":"https://cipherati.com/ai-agent-playbook.html"}]},{"@type":"HowTo","name":"How to Actually Work With AI Agents","description":"A 6-step workflow to size AI agent tasks, prevent self-grading, avoid shared-file collisions, and preserve context across sessions.","step":[{"@type":"HowToStep","position":1,"name":"Start warm","text":"Load HANDOFF.md so the agent never starts blind."},{"@type":"HowToStep","position":2,"name":"Size the request","text":"Handle small tasks directly; use the full loop for multi-file or risky builds."},{"@type":"HowToStep","position":3,"name":"Write a 1-page ticket","text":"Write BUILD.md with file ownership, NEVER boundaries, and exact verification commands."},{"@type":"HowToStep","position":4,"name":"Build in separate lanes","text":"Keep workers inside their own files and apply the 2-Fail Stop Rule."},{"@type":"HowToStep","position":5,"name":"Independent read-only check","text":"Have a separate read-only reviewer verify cited lines and re-run real tests."},{"@type":"HowToStep","position":6,"name":"Save the handoff note","text":"Update HANDOFF.md with shipped work, test receipts, and the next step."}]}]}</script>
+  <style>
+  /* Exact utility subset for AI_Agent_Engineering_Bible.html (zero external CDN) */
+  .relative{position:relative}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}
+  .max-w-\[1040px\]{max-width:1040px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}
+  .px-6{padding-left:1.5rem;padding-right:1.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}
+  .p-0{padding:0}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-7{padding:1.75rem}
+  .px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+  .px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+  .px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+  .py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+  .py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}
+  .pt-10{padding-top:2.5rem}.pb-4{padding-bottom:1rem}.m-0{margin:0}.mb-1{margin-bottom:0.25rem}
+  .mb-3{margin-bottom:0.75rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}
+  .-my-0\.5{margin-top:-0.125rem;margin-bottom:-0.125rem}.-my-1{margin-top:-0.25rem;margin-bottom:-0.25rem}.-my-1\.5{margin-top:-0.375rem;margin-bottom:-0.375rem}
+  .space-y-1>:not(:first-child){margin-top:0.25rem}.space-y-1\.5>:not(:first-child){margin-top:0.375rem}
+  .space-y-2>:not(:first-child){margin-top:0.5rem}.space-y-3>:not(:first-child){margin-top:0.75rem}
+  .space-y-3\.5>:not(:first-child){margin-top:0.875rem}.space-y-4>:not(:first-child){margin-top:1rem}
+  .space-y-5>:not(:first-child){margin-top:1.25rem}.space-y-16>:not(:first-child){margin-top:4rem}
+  .flex{display:flex}.inline-block{display:inline-block}.grid{display:grid}.hidden{display:none}
+  .flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-start{align-items:start}
+  .justify-between{justify-content:space-between}.justify-center{justify-content:center}.shrink-0{flex-shrink:0}
+  .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+  .gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}
+  .w-2{width:0.5rem}.h-2{height:0.5rem}.h-12{height:3rem}.w-full{width:100%}.max-h-72{max-height:18rem}
+  .rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-2xl{border-radius:1rem}
+  .rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
+  .border{border:1px solid #e2e8f0}.border-t{border-top:1px solid #e2e8f0}.border-b{border-bottom:1px solid #e2e8f0}
+  .border-slate-200{border-color:#e2e8f0}.border-slate-200\/70{border-color:rgba(226,232,240,0.7)}.border-slate-200\/80{border-color:rgba(226,232,240,0.8)}
+  .border-blue-200{border-color:#bfdbfe}.border-emerald-200{border-color:#a7f3d0}.border-emerald-200\/70{border-color:rgba(167,243,208,0.7)}.border-rose-200{border-color:#fecdd3}
+  .hover\:border-slate-300:hover{border-color:#cbd5e1}
+  .bg-white{background-color:#ffffff}.bg-white\/90{background-color:rgba(255,255,255,0.9)}.bg-white\/95{background-color:rgba(255,255,255,0.95)}
+  .bg-slate-50{background-color:#f8fafc}.bg-slate-950{background-color:#020617}.hover\:bg-slate-800:hover{background-color:#1e293b}
+  .bg-blue-50{background-color:#eff6ff}.bg-blue-600{background-color:#2563eb}.bg-emerald-50{background-color:#ecfdf5}.bg-rose-50{background-color:#fff1f2}
+  .text-white{color:#ffffff}.text-slate-950{color:#020617}.text-slate-800{color:#1e293b}.text-slate-700{color:#334155}
+  .text-slate-600{color:#475569}.text-slate-500{color:#64748b}.text-blue-600{color:#2563eb}.text-blue-700{color:#1d4ed8}
+  .text-emerald-700{color:#047857}.text-emerald-800\/80{color:rgba(6,95,70,0.8)}.text-emerald-900{color:#064e3b}.text-emerald-950{color:#022c22}
+  .text-rose-600{color:#e11d48}.text-rose-700{color:#be123c}.text-amber-700{color:#b45309}.text-indigo-600{color:#4f46e5}.text-sky-700{color:#0369a1}
+  .text-xs{font-size:0.75rem;line-height:1rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}
+  .text-lg{font-size:1.125rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}
+  .text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px;line-height:1.4}.text-\[12px\]{font-size:12px;line-height:1.5}
+  .font-semibold{font-weight:600}.font-bold{font-weight:700}
+  .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+  .leading-\[1\.08\]{line-height:1.08}.leading-\[1\.1\]{line-height:1.1}.leading-relaxed{line-height:1.625}
+  .tracking-wider{letter-spacing:0.05em}.uppercase{text-transform:uppercase}.text-center{text-align:center}
+  .list-none{list-style:none}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-pre-wrap{white-space:pre-wrap}
+  .shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,0.05)}.cursor-pointer{cursor:pointer}.transition{transition:all 0.15s ease}
+  a{text-decoration:none}
+  @media (min-width:640px){
+    .sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (min-width:768px){
+    .md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}
+    .md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:py-16{padding-top:4rem;padding-bottom:4rem}
+    .md\:p-6{padding:1.5rem}.md\:p-7{padding:1.75rem}.md\:p-10{padding:2.5rem}
+    .md\:gap-3\.5{gap:0.875rem}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+    .md\:col-span-1{grid-column:span 1 / span 1}.md\:col-span-3{grid-column:span 3 / span 3}.md\:col-span-4{grid-column:span 4 / span 4}
+    .md\:text-lg{font-size:1.125rem;line-height:1.75rem}.md\:text-5xl{font-size:3rem;line-height:1}
+  }
+  @media (min-width:1024px){
+    .lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}
+  }
+</style>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff !important;
+      color: #111827 !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* Pure white base with vivid color shapes behind the glass so frosting is genuinely visible */
+    .bg-ribbons {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(70px);
+      opacity: 0.42;
+    }
+    .orb-1 { width: 460px; height: 460px; top: -110px; left: -60px; background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .orb-2 { width: 420px; height: 420px; top: 90px; right: -80px; background: linear-gradient(135deg, #10b981, #38bdf8); }
+    .orb-3 { width: 480px; height: 380px; top: 44%; left: 18%; background: linear-gradient(135deg, #f59e0b, #fb7185); opacity: 0.30; }
+    .orb-4 { width: 460px; height: 420px; bottom: -100px; right: 10%; background: linear-gradient(135deg, #6366f1, #38bdf8); opacity: 0.34; }
+
+    /* True Apple-style Frosted White Glassmorphism */
+    .glass-stage {
+      background: rgba(255, 255, 255, 0.46);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 18px 48px -16px rgba(15, 23, 42, 0.10),
+        0 0 0 1px rgba(15, 23, 42, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 8px 26px -10px rgba(15, 23, 42, 0.09),
+        0 0 0 1px rgba(15, 23, 42, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background 0.2s ease, opacity 0.18s ease;
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.72);
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 36px -12px rgba(37, 99, 235, 0.16),
+        0 0 0 1px rgba(37, 99, 235, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1);
+    }
+
+    .is-active {
+      background: #ffffff !important;
+      box-shadow:
+        0 0 0 2px #2563eb,
+        0 14px 28px -10px rgba(37, 99, 235, 0.22) !important;
+      transform: translateY(-2px);
+    }
+    .is-bounce {
+      background: #fff5f6 !important;
+      box-shadow:
+        0 0 0 2px #e11d48,
+        0 14px 28px -10px rgba(225, 29, 72, 0.20) !important;
+    }
+    .is-pass {
+      background: #f2fdf7 !important;
+      box-shadow:
+        0 0 0 2px #059669,
+        0 14px 28px -10px rgba(5, 150, 105, 0.20) !important;
+    }
+    .is-dim { opacity: 0.28; }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+    .tab {
+      padding: 6px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { color: #111827; }
+    .tab.on {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+    .pipe { stroke-dasharray: 5 5; animation: dash 0.9s linear infinite; }
+    .tight { letter-spacing: -0.03em; }
+  </style>
+</head>
+<body>
+  <div class="bg-ribbons">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <main class="relative z-10 max-w-[1040px] mx-auto px-6 md:px-10 py-12 md:py-16 space-y-16">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="glass-stage rounded-3xl p-7 md:p-10 space-y-4">
+      <h1 class="tight text-3xl md:text-5xl font-bold text-slate-950 leading-[1.1] max-w-3xl">
+        Get reliable work from AI agents — without wasting time or money.
+      </h1>
+      <p class="text-base md:text-lg text-slate-700 leading-relaxed max-w-2xl">
+        A practical 6-step workflow for planning, checking, and handing off AI work — with ready-to-use setup files for Antigravity, Claude, Cursor, Copilot, and ChatGPT.
+      </p>
+      <div class="flex items-center gap-3 pt-2">
+        <a href="#workflow" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-950 text-white hover:bg-slate-800 transition shadow-sm">
+          See the 6 steps
+        </a>
+        <a href="#files" class="glass-card px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800">
+          Download setup files
+        </a>
+      </div>
+    </header>
+
+    <!-- ==================== 1. COMMON PROBLEMS ==================== -->
+    <section class="space-y-4">
+      <h2 class="tight text-2xl font-bold text-slate-950">Common problems</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-bold text-rose-600">1. No plan</div>
+          <p class="text-xs text-slate-700 leading-relaxed">Edits start before the goal and checks are clear, leading to rework.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-bold text-amber-700">2. Too many agents</div>
+          <p class="text-xs text-slate-700 leading-relaxed">Multiple agents on a small edit take longer and use more quota.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-bold text-rose-600">3. Checking own work</div>
+          <p class="text-xs text-slate-700 leading-relaxed">The same AI that wrote a change often misses its own mistakes.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-bold text-indigo-600">4. Same files</div>
+          <p class="text-xs text-slate-700 leading-relaxed">Parallel agents overwrite each other when file ownership is unclear.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-bold text-sky-700">5. Lost context</div>
+          <p class="text-xs text-slate-700 leading-relaxed">New chats start blank when nothing is saved from the last session.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. THREE WAYS TO RUN AI AGENTS ==================== -->
+    <section class="space-y-4">
+      <div class="space-y-1">
+        <h2 class="tight text-2xl font-bold text-slate-950">Three ways to run AI agents</h2>
+        <p class="text-sm text-slate-600">A simple restaurant example:</p>
+      </div>
+
+      <div class="glass-stage rounded-3xl p-5 md:p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-rose-600">One cook</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Fast for simple orders. On large orders, one person ends up guessing, tasting their own food, and forgetting notes the next day.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-amber-700">Full crew on every order</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Useful for large meals. Too slow and expensive for a single slice of toast.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-2" style="background: rgba(255,255,255,0.88);">
+          <div class="text-xs font-bold text-emerald-700">Sized to the order</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>Toast:</strong> made in 30 seconds. <strong>5-course meal:</strong> a 1-page ticket, separate stations, a head chef who checks every plate, and a note for the next shift.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. THE 6 STEPS ==================== -->
+    <section id="workflow" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="tight text-2xl font-bold text-slate-950">The 6 steps</h2>
+          <p class="text-sm text-slate-600">Tap any step for details, or switch to plain text.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="tabs">
+            <button onclick="setView('visual')" id="v-visual" class="tab on">Diagram</button>
+            <button onclick="setView('text')" id="v-text" class="tab">Plain text</button>
+          </div>
+          <div class="tabs" id="filter-tabs">
+            <button onclick="filter('all')" id="f-all" class="tab on">All</button>
+            <button onclick="filter('toast')" id="f-toast" class="tab">Small</button>
+            <button onclick="filter('dinner')" id="f-dinner" class="tab">Big</button>
+          </div>
+          <button onclick="toggleTour()" id="tour-btn"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-950 text-white hover:bg-slate-800 transition cursor-pointer shadow-sm">
+            ▶ Play
+          </button>
+        </div>
+      </div>
+
+      <!-- DIAGRAM VIEW (Details expand INSIDE each card) -->
+      <div id="view-visual" class="glass-stage rounded-3xl p-5 md:p-7 space-y-5">
+
+        <div id="live-bar" class="hidden flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200/80 text-xs text-slate-700">
+          <span id="dot" class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+          <span id="status"></span>
+        </div>
+
+        <!-- TOP ROW: 1 -> 2 -> Small Change -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-3.5 items-start">
+
+          <div onclick="pick(0)" id="c-0" class="glass-card is-active md:col-span-4 rounded-2xl p-4 cursor-pointer">
+            <div class="text-[11px] font-bold text-blue-600 mb-1">1. Start</div>
+            <div class="text-sm font-bold text-slate-950">Load last note</div>
+            <p class="text-xs text-slate-600 mt-1">Reads <code>HANDOFF.md</code> and converts PDFs or Excel files to plain text.</p>
+            <div id="ex-0" class="mt-2.5 pt-2 border-t border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+              Avoids repeating context from the previous session.
+            </div>
+          </div>
+
+          <div class="hidden md:flex md:col-span-1 justify-center pt-10">
+            <svg width="32" height="16" viewBox="0 0 32 16" fill="none">
+              <line x1="0" y1="8" x2="24" y2="8" stroke="#2563eb" stroke-width="2" class="pipe"/>
+              <path d="M22 3L29 8L22 13" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="flex md:hidden justify-center -my-1">
+            <svg width="18" height="24" viewBox="0 0 18 24" fill="none">
+              <line x1="9" y1="0" x2="9" y2="18" stroke="#2563eb" stroke-width="2" class="pipe"/>
+              <path d="M4 15L9 22L14 15" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div onclick="pick(1)" id="c-1" class="glass-card md:col-span-3 rounded-2xl p-4 cursor-pointer" style="border-color: rgba(245,158,11,0.45);">
+            <div class="text-[11px] font-bold text-amber-700 mb-1">2. Decide</div>
+            <div class="text-sm font-bold text-slate-950">Check the size</div>
+            <p class="text-xs text-slate-600 mt-1">Small edit, multiple parts, hard bug, overnight run, or multi-day build.</p>
+            <div id="ex-1" class="hidden mt-2.5 pt-2 border-t border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+              Keeps small tasks fast and saves multi-step planning for larger work.
+            </div>
+          </div>
+
+          <div class="hidden md:flex md:col-span-1 justify-center pt-10">
+            <svg width="32" height="16" viewBox="0 0 32 16" fill="none">
+              <line x1="0" y1="8" x2="24" y2="8" stroke="#059669" stroke-width="2" class="pipe"/>
+              <path d="M22 3L29 8L22 13" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="flex md:hidden items-center justify-center gap-2 -my-0.5 text-[11px] font-semibold text-emerald-700">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">↓ Small task</span>
+          </div>
+
+          <div onclick="pick(2)" id="c-2" class="glass-card md:col-span-3 rounded-2xl p-4 cursor-pointer" style="background: rgba(240,253,244,0.78); border-color: rgba(16,185,129,0.35);">
+            <div class="text-[11px] font-bold text-emerald-700 mb-1">Small task</div>
+            <div class="text-sm font-bold text-emerald-950">Do it directly</div>
+            <p class="text-xs text-emerald-800/80 mt-1">One edit, one check, finished.</p>
+            <div id="ex-2" class="hidden mt-2.5 pt-2 border-t border-emerald-200/70 text-xs text-emerald-900 leading-relaxed">
+              No questions or planning file needed for tiny edits.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- DESKTOP CONNECTOR -->
+        <div class="hidden md:block px-2">
+          <svg class="w-full h-12" viewBox="0 0 940 48" fill="none">
+            <path d="M 495 2 L 495 22 L 112 22 L 112 42" stroke="#2563eb" stroke-width="2" class="pipe"/>
+            <path d="M 107 37 L 112 45 L 117 37" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="248" y="11" width="98" height="22" rx="11" fill="#ffffff" stroke="#bfdbfe"/>
+            <text x="297" y="25" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="600" font-family="-apple-system,Segoe UI,sans-serif">Larger work</text>
+
+            <path d="M 600 46 C 580 10, 375 10, 355 42" stroke="#e11d48" stroke-width="2" class="pipe"/>
+            <path d="M 350 37 L 355 45 L 361 38" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="424" y="9" width="110" height="22" rx="11" fill="#ffffff" stroke="#fecdd3"/>
+            <text x="479" y="23" text-anchor="middle" fill="#be123c" font-size="11" font-weight="600" font-family="-apple-system,Segoe UI,sans-serif">Fail ↺ Back to 4</text>
+          </svg>
+        </div>
+
+        <div class="flex md:hidden items-center justify-center py-1">
+          <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+            ↓ Larger work (4 steps)
+          </span>
+        </div>
+
+        <!-- BOTTOM ROW: 3 -> 4 -> 5 -> 6 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-3.5 items-start">
+
+          <div onclick="pick(3)" id="c-3" class="glass-card rounded-2xl p-4 cursor-pointer">
+            <div class="text-[11px] font-bold text-indigo-600 mb-1">3. Ask &amp; Plan</div>
+            <div class="text-sm font-bold text-slate-950">Confirm plan</div>
+            <p class="text-xs text-slate-600 mt-1">Asks 2–4 questions with suggested answers, writes <code>BUILD.md</code>, waits for approval.</p>
+            <div id="ex-3" class="hidden mt-2.5 pt-2 border-t border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+              Lists which files to edit, which to leave alone, and how to test the result.
+            </div>
+          </div>
+
+          <div class="flex md:hidden justify-center -my-1.5">
+            <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
+              <line x1="9" y1="0" x2="9" y2="16" stroke="#4f46e5" stroke-width="2" class="pipe"/>
+              <path d="M4 13L9 20L14 13" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div onclick="pick(4)" id="c-4" class="glass-card rounded-2xl p-4 cursor-pointer">
+            <div class="text-[11px] font-bold text-sky-700 mb-1">4. Build</div>
+            <div class="text-sm font-bold text-slate-950">Make changes</div>
+            <p class="text-xs text-slate-600 mt-1">Keeps files separate, blocks accidental keys/passwords, asks before editing extra files.</p>
+            <div id="ex-4" class="hidden mt-2.5 pt-2 border-t border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+              Stops to rethink if a check fails twice in a row.
+            </div>
+          </div>
+
+          <div class="flex md:hidden items-center justify-center gap-2 -my-1">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/90 text-slate-700 border border-slate-200">↓ Check</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">↑ Fail? Back to 4</span>
+          </div>
+
+          <div onclick="pick(5)" id="c-5" class="glass-card rounded-2xl p-4 cursor-pointer" style="border-color: rgba(225,29,72,0.35);">
+            <div class="text-[11px] font-bold text-rose-600 mb-1">5. Check</div>
+            <div class="text-sm font-bold text-slate-950">Separate review</div>
+            <p class="text-xs text-slate-600 mt-1">A second AI that cannot edit files runs the tests and checks the changes.</p>
+            <div id="ex-5" class="hidden mt-2.5 pt-2 border-t border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+              Verifies real output and sends any failed item back to Step 4.
+            </div>
+          </div>
+
+          <div class="flex md:hidden items-center justify-center -my-1">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">↓ Passed</span>
+          </div>
+
+          <div onclick="pick(6)" id="c-6" class="glass-card rounded-2xl p-4 cursor-pointer" style="border-color: rgba(16,185,129,0.35);">
+            <div class="text-[11px] font-bold text-emerald-700 mb-1">6. Finish</div>
+            <div class="text-sm font-bold text-slate-950">Save note</div>
+            <p class="text-xs text-slate-600 mt-1">Updates <code>HANDOFF.md</code> once tests pass so the next session has context.</p>
+            <div id="ex-6" class="hidden mt-2.5 pt-2 border-t border-slate-200/70 text-xs text-slate-700 leading-relaxed">
+              Records what changed, what passed, and what is next.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PLAIN TEXT VIEW -->
+      <div id="view-text" class="hidden glass-stage rounded-3xl p-5 md:p-7">
+        <ol class="space-y-3 text-sm text-slate-700 list-none p-0 m-0">
+          <li class="glass-card rounded-2xl p-4"><strong class="text-slate-950">1. Load last note:</strong> Read <code>HANDOFF.md</code> and convert PDFs or spreadsheets to plain text.</li>
+          <li class="glass-card rounded-2xl p-4"><strong class="text-slate-950">2. Check the size:</strong> Do small edits directly with one check. Use the full flow for larger work.</li>
+          <li class="glass-card rounded-2xl p-4"><strong class="text-slate-950">3. Confirm plan:</strong> Ask 2–4 questions with suggested answers, write <code>BUILD.md</code>, and wait for approval.</li>
+          <li class="glass-card rounded-2xl p-4"><strong class="text-slate-950">4. Make changes:</strong> Keep files separate, block accidental keys, and ask before editing extra files. Rethink after 2 failed checks.</li>
+          <li class="glass-card rounded-2xl p-4"><strong class="text-slate-950">5. Separate review:</strong> A second read-only AI runs the tests and sends failures back to Step 4.</li>
+          <li class="glass-card rounded-2xl p-4"><strong class="text-slate-950">6. Save note:</strong> Update <code>HANDOFF.md</code> with results and the next step, then open a fresh chat for the next task.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CHOOSING THE RIGHT TOOL ==================== -->
+    <section class="space-y-4">
+      <div class="space-y-1">
+        <h2 class="tight text-2xl font-bold text-slate-950">Choosing the right tool</h2>
+        <p class="text-sm text-slate-600">Use scripts for exact checks, fast AI for routine edits, and heavier AI only for hard problems.</p>
+      </div>
+
+      <div class="glass-stage rounded-3xl p-5 md:p-7 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-emerald-700">1. Code &amp; Scripts (Free)</div>
+            <p class="text-slate-700 leading-relaxed">Run tests, read PDFs/Excel, shorten long logs, and block leaked keys automatically.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-sky-700">2. Fast Model (Low Cost)</div>
+            <p class="text-slate-700 leading-relaxed">Simple edits, file searches, formatting, and parallel work (e.g. Gemini 4 Hydrogen, Claude Sonnet).</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-indigo-600">3. Everyday Planner (Balanced)</div>
+            <p class="text-slate-700 leading-relaxed">Writing 1-page plans, combining changes, and checking results (e.g. Gemini 4 Neon, Orchestrator).</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-rose-600">4. Deep Reasoning Model (High Cost)</div>
+            <p class="text-slate-700 leading-relaxed">Only for hard design calls, stubborn bugs, or second opinions (e.g. Gemini 4 Carbon, Claude Opus).</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs pt-2 border-t border-slate-200/70">
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-slate-950">Search before reading</div>
+            <p class="text-slate-600 leading-relaxed">Find the exact line first instead of loading whole large files.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-slate-950">Short logs &amp; fresh chats</div>
+            <p class="text-slate-600 leading-relaxed">Trim long command output and start a new chat after each finished part.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-slate-950">Ask before adding files</div>
+            <p class="text-slate-600 leading-relaxed">Pause and ask before changing any file outside the agreed plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FILES ==================== -->
+    <section id="files" class="space-y-4">
+      <div class="space-y-1">
+        <h2 class="tight text-2xl font-bold text-slate-950">Files</h2>
+        <p class="text-sm text-slate-600">Choose your AI tool to download or copy the setup.</p>
+      </div>
+
+      <div class="glass-stage rounded-3xl p-5 md:p-7 space-y-5">
+        <div class="tabs">
+          <button onclick="setTool('antigravity')" id="t-antigravity" class="tab on">Antigravity</button>
+          <button onclick="setTool('claude')" id="t-claude" class="tab">Claude Code</button>
+          <button onclick="setTool('cursor')" id="t-cursor" class="tab">Cursor / Windsurf</button>
+          <button onclick="setTool('copilot')" id="t-copilot" class="tab">GitHub Copilot</button>
+          <button onclick="setTool('any')" id="t-any" class="tab">ChatGPT / Any LLM</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-3.5">
+            <div id="t-path" class="inline-block font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">
+              ~/.gemini/config/plugins/cipherati-agent/
+            </div>
+            <h3 id="t-title" class="text-lg font-bold text-slate-950">Cipherati Agent Skill by Vivek (Antigravity plugin)</h3>
+            <p id="t-desc" class="text-sm text-slate-600 leading-relaxed">
+              Sets the job sizer (Orchestrator / /swarm / /boost / /teamwork), 4-line worker brief, read-only checker rule, and handoff note.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="dl()" id="dl-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-950 text-white hover:bg-slate-800 transition cursor-pointer">
+                Download full installer (.py)
+              </button>
+              <button onclick="cp()" id="cp-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition cursor-pointer">
+                Copy text
+              </button>
+              <button onclick="dlKit()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-slate-300 transition cursor-pointer">
+                Download 3 blank templates
+              </button>
+            </div>
+
+            <!-- 60-Second Quick Start (Updates per tool) -->
+            <div id="t-steps" class="glass-card rounded-2xl p-3.5 space-y-1.5 text-xs text-slate-700 mt-2">
+              <div class="font-bold text-slate-950">How to use this in 60 seconds</div>
+              <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong>.</div>
+              <div><strong>2.</strong> Run <code>python install_cipherati_agent.py</code> — installs rules, read-only checker, link learner, and all 3 automatic locks.</div>
+              <div><strong>3.</strong> Open a new chat and start big tasks with: <em>“Write BUILD.md first.”</em></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl overflow-hidden bg-white/95 border border-slate-200">
+            <div class="flex items-center justify-between px-4 py-2 bg-slate-50 border-b border-slate-200 text-xs">
+              <span id="t-file" class="font-mono font-semibold text-slate-700">SKILL.md</span>
+              <span class="text-slate-500">Preview</span>
+            </div>
+            <pre id="t-code" class="p-4 text-[12px] font-mono text-slate-800 overflow-x-auto max-h-72 leading-relaxed whitespace-pre-wrap"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SUMMARY ==================== -->
+    <section class="glass-stage rounded-3xl p-5 md:p-6">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Key takeaways</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+        <div class="glass-card rounded-2xl p-4 space-y-1">
+          <div class="font-bold text-slate-950 text-sm">1. Match the setup to task size</div>
+          <p class="text-slate-600 leading-relaxed">Do small edits directly. Use a 1-page plan and separate files for larger builds.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 space-y-1">
+          <div class="font-bold text-slate-950 text-sm">2. Never let the writer check its own work</div>
+          <p class="text-slate-600 leading-relaxed">Have a second read-only AI run the real tests before finishing.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 space-y-1">
+          <div class="font-bold text-slate-950 text-sm">3. Save a handoff note before closing</div>
+          <p class="text-slate-600 leading-relaxed">Write what changed and what is next in <code>HANDOFF.md</code> so the next chat starts with full context.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pt-1 pb-4">Cipherati Agent Skill by Vivek</footer>
+  </main>
+
+  <script>
+    function setView(v) {
+      stopTour();
+      document.getElementById('v-visual').className = (v === 'visual') ? 'tab on' : 'tab';
+      document.getElementById('v-text').className = (v === 'text') ? 'tab on' : 'tab';
+      document.getElementById('view-visual').classList.toggle('hidden', v !== 'visual');
+      document.getElementById('view-text').classList.toggle('hidden', v !== 'text');
+      document.getElementById('filter-tabs').classList.toggle('hidden', v !== 'visual');
+    }
+
+    function clearCards() {
+      for (let i = 0; i <= 6; i++) {
+        document.getElementById('c-' + i).classList.remove('is-active', 'is-bounce', 'is-pass', 'is-dim');
+        document.getElementById('ex-' + i).classList.add('hidden');
+      }
+    }
+
+    function pick(i, cls = 'is-active') {
+      clearCards();
+      document.getElementById('c-' + i).classList.add(cls);
+      document.getElementById('ex-' + i).classList.remove('hidden');
+    }
+
+    const groups = { all: [0,1,2,3,4,5,6], toast: [0,1,2], dinner: [0,1,3,4,5,6] };
+    function filter(g) {
+      stopTour();
+      ['all','toast','dinner'].forEach(k => {
+        document.getElementById('f-' + k).className = (k === g) ? 'tab on' : 'tab';
+      });
+      clearCards();
+      for (let i = 0; i <= 6; i++) {
+        if (g !== 'all') {
+          document.getElementById('c-' + i).classList.add(groups[g].includes(i) ? 'is-active' : 'is-dim');
+        } else if (i === 0) {
+          document.getElementById('c-0').classList.add('is-active');
+          document.getElementById('ex-0').classList.remove('hidden');
+        }
+      }
+    }
+
+    let timer = null;
+    function stopTour() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      document.getElementById('tour-btn').textContent = "▶ Play";
+    }
+
+    function toggleTour() {
+      if (timer) { stopTour(); document.getElementById('live-bar').classList.add('hidden'); return; }
+      setView('visual');
+      document.getElementById('live-bar').classList.remove('hidden');
+      document.getElementById('tour-btn').textContent = "■ Stop";
+      const seq = [
+        { id: 0, cls: 'is-active', dot: 'bg-blue-600', msg: "<strong>1. Start:</strong> Loads HANDOFF.md from the last session." },
+        { id: 1, cls: 'is-active', dot: 'bg-amber-500', msg: "<strong>2. Decide:</strong> Multi-file change → uses the 4-step path." },
+        { id: 3, cls: 'is-active', dot: 'bg-indigo-600', msg: "<strong>3. Confirm plan:</strong> Asks quick questions, writes BUILD.md, waits for approval." },
+        { id: 4, cls: 'is-active', dot: 'bg-sky-600', msg: "<strong>4. Make changes:</strong> Edits assigned files; blocks accidental keys." },
+        { id: 5, cls: 'is-bounce', dot: 'bg-rose-600', msg: "<strong>5. Separate review:</strong> Test failed → sent back to Step 4." },
+        { id: 4, cls: 'is-active', dot: 'bg-sky-600', msg: "<strong>4. Fix:</strong> Updates the cause and re-submits." },
+        { id: 5, cls: 'is-pass', dot: 'bg-emerald-600', msg: "<strong>5. Re-check:</strong> Test passes → Approved." },
+        { id: 6, cls: 'is-pass', dot: 'bg-emerald-600', msg: "<strong>6. Save note:</strong> Updates HANDOFF.md for the next chat." }
+      ];
+      let s = 0;
+      function step() {
+        const cur = seq[s];
+        pick(cur.id, cur.cls);
+        document.getElementById('dot').className = "w-2 h-2 rounded-full shrink-0 " + cur.dot;
+        document.getElementById('status').innerHTML = cur.msg;
+        s++;
+        if (s < seq.length) timer = setTimeout(step, 2000);
+        else timer = setTimeout(stopTour, 1600);
+      }
+      step();
+    }
+
+    function buildAntigravityInstaller() {
+      const files = {
+        "plugin.json": JSON.stringify({
+          name: "cipherati-agent",
+          displayName: "Cipherati Agent Skill by Vivek",
+          version: "1.0.0",
+          description: "Right-sized AI workflow: auto HANDOFF.md boot memory, 4-mode job sizer, BUILD.md contracts, secret/lane shield, read-only skeptic, and source learner.",
+          suggestedPrompts: [
+            "Write BUILD.md for this task and wait for my Go",
+            "Run the read-only skeptic to verify our latest changes",
+            "Distill this post or PDF into real upgrades without hype"
+          ]
+        }, null, 2),
+        "rules/AGENTS.md": `# Cipherati Agent Skill by Vivek Operating Rules
+
+1. **Respect Domain Plugins First:** Let specialized plugins lead when active; add clean verification and HANDOFF.md continuity.
+2. **Size the Job in 10 Seconds (5 Modes — Zero Friction on Tiny Tasks):** Small tweak -> do directly + 1 check (no questionnaires). Wide independent files -> /swarm with 4-line brief. Hard bug -> /boost. Overnight/thorough -> /goal. Multi-day -> /teamwork.
+3. **Ask First, Approve Before Building (Big/Unclear Tasks Only):** Ask 2–4 relevant questions with recommended defaults, write BUILD.md (Goal, OWNS, NEVER, DONE WHEN), and wait for Go.
+4. **4-Tier Ladder & Token Hygiene:** Use $0 scripts first (tests, markitdown, rtk/trimmed logs, hooks), Fast Workers for routine/parallel edits, Planner/Verifier for specs & checks, Deep Specialists for hard bugs. Search before reading; start fresh chats per milestone.
+5. **Scope Lock & 2-Fail Stop Rule:** Pause and ask before editing files outside BUILD.md. If a check fails twice, stop patching and rethink.
+6. **No Receipt, No Credit:** Never claim done without real command output or read-only skeptic approval.
+7. **Zero-Amnesia Handoff:** Update HANDOFF.md after major work.
+8. **Plain, Minimalist Writing:** Keep all text concise, direct, and free of technical or marketing jargon.`,
+        "agents/skeptic.md": `---
+name: skeptic
+description: Read-only verifier ("No receipt, no credit"). Checks cited file:line, re-runs tests, replies APPROVED or BOUNCED without editing files.
+mainAgent: false
+subagent: true
+tools:
+  - read_file
+  - run_command
+  - send_message
+inheritMcp: false
+---
+
+You are the read-only Skeptic. You did not write this work and must never edit files.
+1. Open every cited file and line. Missing citation = reject.
+2. Re-run claimed check commands and paste actual output.
+3. Check BUILD.md edge cases, leaked secrets, and NEVER paths.
+4. Reply strictly VERDICT: APPROVED or VERDICT: BOUNCED (one line per defect).`,
+        "skills/cipherati/SKILL.md": `---
+name: cipherati
+description: Size the job first, write BUILD.md before big edits, verify with a read-only checker, and save HANDOFF.md.
+---
+
+# Cipherati Agent Skill by Vivek
+
+- Small 1-breath task -> Orchestrator (plan -> edit -> 1 check). Two fails = stop and re-plan.
+- Wide task (separate files) -> /swarm with 4-line brief (OWNS / NEVER / DONE WHEN / REPORT) + skeptic.
+- Hard bug / perf target -> /boost. Multi-day -> /teamwork.
+- Parse messy PDFs/Word/Excel cleanly with: python -m markitdown "<file>"
+- Keep all writing concise, plain, and jargon-free.`,
+        "skills/distill-source/SKILL.md": `---
+name: distill-source
+description: Open nested/quoted links first, filter hype against existing tools, and propose only concrete, verifiable upgrades.
+---
+
+# Distill Source
+
+1. Open all nested/quoted links and parse PDFs with markitdown first.
+2. Compare against existing native tools and OS compatibility.
+3. Present a concise Kept vs. Skipped breakdown in plain English.
+4. Prefer automatic checks/hooks over long prose; test before keeping.`,
+        "hooks.json": JSON.stringify({
+          "cipherati-agent-guards": {
+            enabled: true,
+            SessionStart: [{ type: "command", command: "python hooks/session_boot.py", timeout: 8 }],
+            PreToolUse: [{ matcher: "write_file|edit_file", hooks: [{ type: "command", command: "python hooks/pre_tool_shield.py", timeout: 8 }] }],
+            Stop: [{ type: "command", command: "python hooks/stop_receipt_gate.py", timeout: 8 }]
+          }
+        }, null, 2),
+        "hooks/session_boot.py": `import json, sys
+from pathlib import Path
+def snip(p, n=1200):
+    try:
+        t = p.read_text(encoding="utf-8", errors="replace").strip()
+        return t[:n] + ("\\n... [truncated]" if len(t) > n else "")
+    except Exception:
+        return ""
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print("{}"); sys.exit(0)
+roots = [Path(p) for p in (d.get("workspacePaths") or []) if p] or ([Path(d["cwd"])] if d.get("cwd") else [])
+out = []
+for r in roots[:2]:
+    for name in ("HANDOFF.md", "BUILD.md"):
+        f = r / name
+        if f.exists():
+            s = snip(f)
+            if s: out.append(f"### {name} ({r.name})\\n{s}")
+print(json.dumps({"injectSteps": [{"systemMessage": {"systemMessage": "[Cipherati Agent Skill Boot]\\n\\n" + "\\n\\n".join(out)}}]}) if out else "{}")`,
+        "hooks/pre_tool_shield.py": `import json, re, sys
+from pathlib import Path
+SECRETS = [
+    ("AWS Key", re.compile(r"\\bAKIA[0-9A-Z]{16}\\b")),
+    ("Google Key", re.compile(r"\\bAIza[0-9A-Za-z\\-_]{35}\\b")),
+    ("GitHub Token", re.compile(r"\\bgh[pousr]_[0-9A-Za-z]{36,}\\b")),
+    ("API Key", re.compile(r"\\bsk-(?:proj-|ant-)?[A-Za-z0-9\\-_]{24,}\\b")),
+    ("Private Key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
+]
+HINTS = ("example", "your_", "placeholder", "dummy", "xxxx", "<key", "sample")
+def never_paths(b):
+    if not b.exists(): return []
+    res, on = [], False
+    for raw in b.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if re.match(r"^[-*]?\\s*\\*{0,2}NEVER(?::\\*{0,2}|\\*{0,2}:)", line, re.I):
+            on = True
+            for part in re.split(r"[,;]", line.split(":", 1)[1].lstrip("*").strip()):
+                c = part.strip(" \`\\\"'").replace("\\\\", "/").lower()
+                if c and not c.startswith("<"): res.append(c)
+            continue
+        if on:
+            if not line or line.startswith("#"): on = False; continue
+            c = re.sub(r"^[-*]\\s*", "", line).strip(" \`\\\"'").replace("\\\\", "/").lower()
+            if c and not c.startswith("<"): res.append(c)
+    return res
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print(json.dumps({"decision": "allow"})); sys.exit(0)
+args = (d.get("toolCall") or {}).get("args") or {}
+tp = (args.get("Path") or "").replace("\\\\", "/")
+txt = (args.get("Content") or "") + "\\n" + (args.get("Replacement") or "")
+for label, pat in SECRETS:
+    for m in pat.finditer(txt):
+        if not any(h in m.group(0).lower() for h in HINTS):
+            print(json.dumps({"decision": "deny", "reason": f"Secret Shield blocked writing {label} to '{tp}'."})); sys.exit(0)
+roots = [Path(p) for p in (d.get("workspacePaths") or []) if p] or ([Path(d["cwd"])] if d.get("cwd") else [])
+nt = tp.lower()
+for r in roots:
+    for rule in never_paths(r / "BUILD.md"):
+        if nt.endswith("/" + rule) or nt == rule or ("/" + rule + "/") in nt:
+            print(json.dumps({"decision": "deny", "reason": f"Lane Lock blocked editing NEVER path '{rule}'."})); sys.exit(0)
+print(json.dumps({"decision": "allow"}))`,
+        "hooks/stop_receipt_gate.py": `import json, re, sys
+from pathlib import Path
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print("{}"); sys.exit(0)
+if d.get("continuationActive") or d.get("terminationReason") != "NO_TOOL_CALL":
+    print("{}"); sys.exit(0)
+roots = [Path(p) for p in (d.get("workspacePaths") or []) if p] or ([Path(d["cwd"])] if d.get("cwd") else [])
+for r in roots:
+    b = r / "BUILD.md"
+    if not b.exists(): continue
+    unchecked = re.findall(r"^\\s*-\\s*\\[\\s\\]\\s+(.+)$", b.read_text(encoding="utf-8", errors="replace"), re.M)
+    if unchecked or not (r / "HANDOFF.md").exists():
+        print(json.dumps({"decision": "continue", "reason": "Finish Gate: verify remaining BUILD.md checks and update HANDOFF.md before finishing."})); sys.exit(0)
+print("{}")`
+      };
+      return `#!/usr/bin/env python3
+"""One-command installer for the full Antigravity Super-Conductor plugin."""
+import json
+from pathlib import Path
+
+BASE = Path.home() / ".gemini" / "config" / "plugins" / "cipherati-agent"
+FILES = ${JSON.stringify(files, null, 2)}
+
+for rel, content in FILES.items():
+    p = BASE / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content + "\\n", encoding="utf-8")
+
+print(f"Installed Cipherati Agent Skill (cipherati-agent) plugin to: {BASE}")
+print("Open a new Antigravity chat — all rules, skeptic agent, and 3 locks are active.")
+`;
+    }
+
+    function buildClaudeInstaller() {
+      const files = {
+        "CLAUDE.md": `# CLAUDE.md
+
+1. **Size the job first (zero friction on tiny tasks):** Small tweak -> do directly + 1 check. Big or unclear build -> ask 2–4 questions with recommended defaults, write BUILD.md (Goal, OWNS, NEVER, exact DONE WHEN checks), and wait for Go.
+2. **Scope lock & 2-fail rule:** Ask before touching files outside BUILD.md. If a check fails twice, stop patching and rethink.
+3. **Token hygiene:** Search before reading (only needed lines), trim verbose logs, and start a fresh chat per milestone using HANDOFF.md.
+4. **Read-only check ("No receipt, no credit"):** Use the read-only \`skeptic\` agent to verify cited file:line and re-run tests.
+5. **Plain, minimalist writing:** Keep all text concise, direct, and free of jargon.`,
+        ".claude/agents/skeptic.md": `---
+name: skeptic
+description: Read-only verifier. Inspects cited file:line, re-runs checks, replies APPROVED or BOUNCED without editing files.
+tools: Read, Bash, Grep, Glob
+---
+
+You are the read-only Skeptic. Never edit files. Open cited lines, re-run claimed commands, paste actual output, and reply APPROVED or BOUNCED.`,
+        ".claude/hooks/pre_tool_shield.py": `import json, re, sys
+SECRETS = [re.compile(r"\\bAKIA[0-9A-Z]{16}\\b"), re.compile(r"\\bAIza[0-9A-Za-z\\-_]{35}\\b"), re.compile(r"\\bgh[pousr]_[0-9A-Za-z]{36,}\\b"), re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")]
+raw = sys.stdin.read()
+for p in SECRETS:
+    if p.search(raw):
+        print("Blocked: detected credential/private key.", file=sys.stderr)
+        sys.exit(2)
+sys.exit(0)`,
+        ".claude/settings.json": JSON.stringify({
+          hooks: {
+            PreToolUse: [{ matcher: "Write|Edit", hooks: [{ type: "command", command: "python .claude/hooks/pre_tool_shield.py" }] }]
+          }
+        }, null, 2),
+        "BUILD.md": `# Build Ticket\n- Goal:\n- OWNS:\n- NEVER:\n- DONE WHEN:\n  - [ ] Main check:\n  - [ ] Edge cases:\n  - [ ] Skeptic: APPROVED`,
+        "HANDOFF.md": `# Handoff Note\n- Goal & status:\n- Key files & launch:\n- Decisions:\n- Checks run & results:\n- Next step:`
+      };
+      return `#!/usr/bin/env python3
+"""One-command installer for Claude Code (CLAUDE.md + read-only skeptic + secret hook + templates)."""
+from pathlib import Path
+
+BASE = Path.cwd()
+FILES = ${JSON.stringify(files, null, 2)}
+
+for rel, content in FILES.items():
+    p = BASE / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content + "\\n", encoding="utf-8")
+
+print(f"Installed full Claude Code setup in: {BASE}")
+`;
+    }
+
+    const tools = {
+      antigravity: {
+        path: "~/.gemini/config/plugins/cipherati-agent/",
+        title: "Cipherati Agent Skill by Vivek (full Antigravity plugin)",
+        desc: "Installs the exact full plugin: job sizer, read-only skeptic, link learner, templates, and all 3 automatic Python locks.",
+        file: "install_cipherati_agent.py",
+        dlLabel: "Download full installer (.py)",
+        mime: "text/x-python;charset=utf-8",
+        steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
+          <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong>.</div>
+          <div><strong>2.</strong> Run <code>python install_cipherati_agent.py</code> — installs rules, skeptic, link learner, and all 3 locks.</div>
+          <div><strong>3.</strong> Open a new chat and start big tasks with: <em>“Write BUILD.md first.”</em></div>`,
+        getDownload: buildAntigravityInstaller,
+        code: `# Cipherati Agent Skill by Vivek (Full Antigravity Plugin)
+# Run: python install_cipherati_agent.py
+
+Installs automatically into ~/.gemini/config/plugins/cipherati-agent/:
+  • plugin.json + rules/AGENTS.md   (4-mode sizer + plain concise writing)
+  • agents/skeptic.md               (read-only checker, cannot edit code)
+  • skills/cipherati/SKILL.md (BUILD.md & HANDOFF.md workflow)
+  • skills/distill-source/SKILL.md  (reads nested links, filters hype)
+  • hooks.json + 3 Python locks:
+      1. session_boot.py            (auto-loads HANDOFF.md + BUILD.md)
+      2. pre_tool_shield.py         (blocks leaked keys & NEVER files)
+      3. stop_receipt_gate.py       (blocks fake "Done" without proof)`
+      },
+      claude: {
+        path: "Project root (CLAUDE.md + .claude/)",
+        title: "Claude Code full pack (rules + skeptic + secret hook)",
+        desc: "Installs CLAUDE.md, a read-only skeptic subagent, a PreTool secret shield hook, and BUILD.md / HANDOFF.md templates.",
+        file: "install_claude_kitchen.py",
+        dlLabel: "Download full installer (.py)",
+        mime: "text/x-python;charset=utf-8",
+        steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
+          <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong> into your project folder.</div>
+          <div><strong>2.</strong> Run <code>python install_claude_kitchen.py</code> — creates <code>CLAUDE.md</code>, read-only <code>skeptic</code>, secret hook, and templates.</div>
+          <div><strong>3.</strong> Start big tasks with: <em>“Write BUILD.md first and wait for Go.”</em></div>`,
+        getDownload: buildClaudeInstaller,
+        code: `# Claude Code Full Setup
+# Run inside your repo: python install_claude_kitchen.py
+
+Creates:
+  • CLAUDE.md                        (sizer, 2-fail rule, plain writing)
+  • .claude/agents/skeptic.md        (read-only verifier, no edit tools)
+  • .claude/hooks/pre_tool_shield.py (blocks leaked API keys)
+  • .claude/settings.json            (wires hook on Write/Edit)
+  • BUILD.md & HANDOFF.md            (1-page ticket + morning memory)`
+      },
+      cursor: {
+        path: ".cursor/rules/kitchen-method.mdc",
+        title: "Cursor / Windsurf rule",
+        desc: "Always-on rule for BUILD.md plans, real test proof, secret safety, handoff notes, and concise plain-English answers.",
+        file: "kitchen-method.mdc",
+        dlLabel: "Download rule (.mdc)",
+        mime: "text/markdown;charset=utf-8",
+        steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
+          <div><strong>1.</strong> Save <code>kitchen-method.mdc</code> inside <code>.cursor/rules/</code>.</div>
+          <div><strong>2.</strong> Drop the 3 blank templates into your project root.</div>
+          <div><strong>3.</strong> Start big tasks with: <em>“Write BUILD.md first.”</em></div>`,
+        code: `---
+description: Plan before big edits, verify with real output, keep HANDOFF.md updated, and write plainly.
+alwaysApply: true
+---
+
+1. Read HANDOFF.md and BUILD.md before editing; search first and read only needed lines.
+2. Small tweak -> edit + 1 check (zero friction). Big or unclear build -> ask 2–4 questions with recommended defaults, write BUILD.md, and wait for "Go".
+3. Ask before touching files outside BUILD.md. If a fix fails twice, stop patching and rethink.
+4. Trim noisy terminal logs and never claim done without real test output.
+5. Never hardcode API keys, tokens, or secrets.
+6. Update HANDOFF.md after milestones and start a fresh chat for the next one.
+7. Keep all explanations concise, direct, and free of jargon.`
+      },
+      copilot: {
+        path: ".github/copilot-instructions.md",
+        title: "GitHub Copilot instructions",
+        desc: "Repo-wide rule keeping changes scoped, blocking secrets, requiring real test output, and enforcing plain writing.",
+        file: "copilot-instructions.md",
+        dlLabel: "Download file (.md)",
+        mime: "text/markdown;charset=utf-8",
+        steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
+          <div><strong>1.</strong> Save <code>copilot-instructions.md</code> inside <code>.github/</code>.</div>
+          <div><strong>2.</strong> Drop the 3 blank templates into your repo root.</div>
+          <div><strong>3.</strong> Require real check output on every PR summary.</div>`,
+        code: `# Repository Agent Instructions
+
+- Read HANDOFF.md and BUILD.md if present; search before reading large files.
+- Before big or unclear changes, ask 2–4 questions with recommended defaults, list files/checks, and wait for approval.
+- Ask before editing files outside scope; never commit API keys, tokens, or secrets.
+- If a check fails twice, stop patching and reassess.
+- Attach real command output for every claimed fix.
+- Update HANDOFF.md with verified results and next steps.
+- Keep all writing concise, direct, and jargon-free.`
+      },
+      any: {
+        path: "ChatGPT · Codex · Gemini · Any Chat AI",
+        title: "Universal prompt (any LLM)",
+        desc: "Paste into Custom Instructions or the start of any chat.",
+        file: "AGENT_PROMPT.md",
+        dlLabel: "Download prompt (.md)",
+        mime: "text/markdown;charset=utf-8",
+        steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
+          <div><strong>1.</strong> Click <strong>Copy text</strong>.</div>
+          <div><strong>2.</strong> Paste into Custom Instructions (or your first message).</div>
+          <div><strong>3.</strong> On big tasks, answer the quick defaults and approve the plan first.</div>`,
+        code: `Follow these 5 rules:
+
+1. Size the job & ask first (big/unclear tasks only):
+   - Small request -> do it directly (no questionnaires).
+   - Big or unclear request -> ask 2–4 relevant questions with recommended defaults, write a 1-page plan (Goal, Checks, Edge cases), and wait for "Go".
+
+2. No fake "done" & stay in scope:
+   - Show real proof (file/line or actual output) and name anything untested.
+   - Ask before expanding scope; if an approach fails twice, stop patching and rethink.
+
+3. Check like a skeptic:
+   - Catch edge cases, broken assumptions, and leaked secrets before finishing.
+
+4. Leave a short handoff:
+   - End multi-step work with a 6-line summary (Done, Proof, Gaps, Next step) so the next chat starts fresh.
+
+5. Write plainly:
+   - Be concise, direct, and minimalist — no buzzwords or jargon.`
+      }
+    };
+
+    let active = 'antigravity';
+    function setTool(k) {
+      active = k;
+      ['antigravity','claude','cursor','copilot','any'].forEach(id => {
+        document.getElementById('t-' + id).className = (id === k) ? 'tab on' : 'tab';
+      });
+      const t = tools[k];
+      document.getElementById('t-path').textContent = t.path;
+      document.getElementById('t-title').textContent = t.title;
+      document.getElementById('t-desc').textContent = t.desc;
+      document.getElementById('t-file').textContent = t.file;
+      document.getElementById('t-code').textContent = t.code;
+      document.getElementById('dl-btn').textContent = t.dlLabel;
+      document.getElementById('t-steps').innerHTML = t.steps;
+    }
+
+    function save(name, text, mime = 'text/markdown;charset=utf-8') {
+      const b = new Blob([text], { type: mime });
+      const u = URL.createObjectURL(b);
+      const a = document.createElement('a');
+      a.href = u; a.download = name;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(u);
+    }
+
+    function dl() {
+      const t = tools[active];
+      const payload = t.getDownload ? t.getDownload() : t.code;
+      save(t.file, payload, t.mime);
+    }
+    function cp() {
+      const t = tools[active];
+      const payload = t.getDownload ? t.getDownload() : t.code;
+      navigator.clipboard.writeText(payload).then(() => {
+        const b = document.getElementById('cp-btn');
+        b.textContent = "Copied";
+        setTimeout(() => { b.textContent = "Copy text"; }, 1500);
+      });
+    }
+    function dlKit() {
+      save("REPO_TEMPLATES.md", `# 3 Blank Templates (Drop in any project root)
+
+=== AGENTS.md ===
+# Project Rules
+- Agree file ownership and interfaces in BUILD.md before parallel edits.
+- Never commit API keys, tokens, or secrets.
+- Completion requires running agreed checks and showing real output.
+
+=== BUILD.md ===
+# Build Ticket
+- Goal:
+- OWNS (file lanes):
+- NEVER (off-limits files):
+- DONE WHEN (exact checks):
+  - [ ] Main test command:
+  - [ ] Edge cases (empty input, reload, special chars)
+  - [ ] Read-only check: APPROVED
+
+=== HANDOFF.md ===
+# Handoff Note
+- Goal & status:
+- Key files & launch command:
+- Important decisions:
+- Checks actually run & results:
+- Next unfinished step:
+`);
+    }
+
+    setTool('antigravity');
+  </script>
+</body>
+</html>
