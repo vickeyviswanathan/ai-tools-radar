@@ -691,7 +691,7 @@
 5. **Scope Lock & 2-Fail Stop Rule:** Pause and ask before editing files outside BUILD.md. If a check fails twice, stop patching and rethink.
 6. **No Receipt, No Credit:** Never claim done without real command output or read-only skeptic approval.
 7. **Zero-Amnesia Handoff:** Update HANDOFF.md after major work.
-8. **Plain, Minimalist Writing:** Keep all text concise, direct, and free of technical or marketing jargon.`,
+8. **Plain, Minimalist Writing (Feynman Tone):** Keep all text concise, direct, and free of jargon. Explain complex ideas in plain words with a short real-world analogy when helpful (or use /feynman).`,
         "agents/skeptic.md": `---
 name: skeptic
 description: Read-only verifier ("No receipt, no credit"). Checks cited file:line, re-runs tests, replies APPROVED or BOUNCED without editing files.
@@ -732,6 +732,17 @@ description: Open nested/quoted links first, filter hype against existing tools,
 2. Compare against existing native tools and OS compatibility.
 3. Present a concise Kept vs. Skipped breakdown in plain English.
 4. Prefer automatic checks/hooks over long prose; test before keeping.`,
+        "skills/feynman/SKILL.md": `---
+name: feynman
+description: Explain any codebase, bug, architecture, PDF, or security finding using the Feynman Method (plain words, 1 analogy, 3-4 steps, what breaks).
+---
+
+# Feynman Method (/feynman)
+
+1. What it is (1 plain sentence in everyday language).
+2. Everyday analogy (1 concrete real-life comparison).
+3. How it works (3-4 short numbered steps).
+4. What breaks / why it matters (1 practical takeaway).`,
         "hooks.json": JSON.stringify({
           "cipherati-agent-guards": {
             enabled: true,
@@ -905,10 +916,11 @@ print(f"Installed full Claude Code setup in: {BASE}")
 # Run: python install_cipherati_agent.py
 
 Installs automatically into ~/.gemini/config/plugins/cipherati-agent/:
-  • plugin.json + rules/AGENTS.md   (4-mode sizer + plain concise writing)
+  • plugin.json + rules/AGENTS.md   (5-mode sizer incl. /goal + Feynman tone)
   • agents/skeptic.md               (read-only checker, cannot edit code)
   • skills/cipherati/SKILL.md (BUILD.md & HANDOFF.md workflow)
   • skills/distill-source/SKILL.md  (reads nested links, filters hype)
+  • skills/feynman/SKILL.md         (/feynman 4-part plain explainer)
   • hooks.json + 3 Python locks:
       1. session_boot.py            (auto-loads HANDOFF.md + BUILD.md)
       2. pre_tool_shield.py         (blocks leaked keys & NEVER files)
