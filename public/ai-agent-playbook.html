@@ -881,7 +881,9 @@ sys.exit(0)`,
           }
         }, null, 2),
         "BUILD.md": `# Build Ticket\n- Goal:\n- OWNS:\n- NEVER:\n- DONE WHEN:\n  - [ ] Main check:\n  - [ ] Edge cases:\n  - [ ] Skeptic: APPROVED`,
-        "HANDOFF.md": `# Handoff Note\n- Goal & status:\n- Key files & launch:\n- Decisions:\n- Checks run & results:\n- Next step:`
+        "HANDOFF.md": `# Handoff Note\n- Goal & status:\n- Key files & launch:\n- Decisions:\n- Checks run & results:\n- Next step:`,
+        ".claude/commands/cipherati.md": `# /cipherati\nSize the job first: small tweak -> edit + 1 check; big/unclear -> ask 2-4 questions with defaults, write BUILD.md (OWNS, NEVER, DONE WHEN), wait for Go, verify via read-only skeptic, and save HANDOFF.md.`,
+        ".claude/commands/feynman.md": `# /feynman\nExplain $ARGUMENTS in 4 crisp parts: 1) What it is (1 plain sentence), 2) Everyday analogy, 3) How it works (3-4 steps), 4) What breaks / why it matters.`
       };
       return `#!/usr/bin/env python3
 """One-command installer for Claude Code (CLAUDE.md + read-only skeptic + secret hook + templates)."""
@@ -930,34 +932,35 @@ Installs automatically into ~/.gemini/config/plugins/cipherati-agent/:
         path: "Project root (CLAUDE.md + .claude/)",
         title: "Claude Code full pack (rules + skeptic + secret hook)",
         desc: "Installs CLAUDE.md, a read-only skeptic subagent, a PreTool secret shield hook, and BUILD.md / HANDOFF.md templates.",
-        file: "install_claude_kitchen.py",
+        file: "install_claude_cipherati.py",
         dlLabel: "Download full installer (.py)",
         mime: "text/x-python;charset=utf-8",
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
           <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong> into your project folder.</div>
-          <div><strong>2.</strong> Run <code>python install_claude_kitchen.py</code> — creates <code>CLAUDE.md</code>, read-only <code>skeptic</code>, secret hook, and templates.</div>
+          <div><strong>2.</strong> Run <code>python install_claude_cipherati.py</code> — creates <code>CLAUDE.md</code>, read-only <code>skeptic</code>, secret hook, and templates.</div>
           <div><strong>3.</strong> Start big tasks with: <em>“Write BUILD.md first and wait for Go.”</em></div>`,
         getDownload: buildClaudeInstaller,
         code: `# Claude Code Full Setup
-# Run inside your repo: python install_claude_kitchen.py
+# Run inside your repo: python install_claude_cipherati.py
 
 Creates:
   • CLAUDE.md                        (sizer, 2-fail rule, plain writing)
   • .claude/agents/skeptic.md        (read-only verifier, no edit tools)
   • .claude/hooks/pre_tool_shield.py (blocks leaked API keys)
   • .claude/settings.json            (wires hook on Write/Edit)
+  • .claude/commands/cipherati.md    (/cipherati & /feynman slash commands)
   • BUILD.md & HANDOFF.md            (1-page ticket + morning memory)`
       },
       cursor: {
-        path: ".cursor/rules/kitchen-method.mdc",
+        path: ".cursor/rules/cipherati-method.mdc",
         title: "Cursor / Windsurf rule",
         desc: "Always-on rule for BUILD.md plans, real test proof, secret safety, handoff notes, and concise plain-English answers.",
-        file: "kitchen-method.mdc",
+        file: "cipherati-method.mdc",
         dlLabel: "Download rule (.mdc)",
         mime: "text/markdown;charset=utf-8",
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
-          <div><strong>1.</strong> Save <code>kitchen-method.mdc</code> inside <code>.cursor/rules/</code>.</div>
-          <div><strong>2.</strong> Drop the 3 blank templates into your project root.</div>
+          <div><strong>1.</strong> Save <code>cipherati-method.mdc</code> inside <code>.cursor/rules/</code>.</div>
+          <div><strong>2.</strong> Start big tasks with: <em>“Ask 2–4 questions and write BUILD.md first.”</em></div>
           <div><strong>3.</strong> Start big tasks with: <em>“Write BUILD.md first.”</em></div>`,
         code: `---
 description: Plan before big edits, verify with real output, keep HANDOFF.md updated, and write plainly.
@@ -981,7 +984,7 @@ alwaysApply: true
         mime: "text/markdown;charset=utf-8",
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
           <div><strong>1.</strong> Save <code>copilot-instructions.md</code> inside <code>.github/</code>.</div>
-          <div><strong>2.</strong> Drop the 3 blank templates into your repo root.</div>
+          <div><strong>2.</strong> Start big tasks with: <em>“Ask 2–4 questions and write BUILD.md first.”</em></div>
           <div><strong>3.</strong> Require real check output on every PR summary.</div>`,
         code: `# Repository Agent Instructions
 
