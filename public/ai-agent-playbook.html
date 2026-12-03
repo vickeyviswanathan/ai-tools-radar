@@ -549,7 +549,7 @@
                 Download full installer (.py)
               </button>
               <button onclick="cp()" id="cp-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition cursor-pointer">
-                Copy text
+                Copy code
               </button>
             </div>
 
@@ -989,7 +989,7 @@ alwaysApply: true
         dlLabel: "Download prompt (.md)",
         mime: "text/markdown;charset=utf-8",
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
-          <div><strong>1.</strong> Click <strong>Copy text</strong>.</div>
+          <div><strong>1.</strong> Click <strong>Copy code</strong>.</div>
           <div><strong>2.</strong> Paste into Custom Instructions (or your first message).</div>
           <div><strong>3.</strong> On big tasks, answer the quick defaults and approve the plan first.</div>`,
         code: `Follow these 5 rules:
@@ -1050,7 +1050,7 @@ alwaysApply: true
       navigator.clipboard.writeText(payload).then(() => {
         const b = document.getElementById('cp-btn');
         b.textContent = "Copied";
-        setTimeout(() => { b.textContent = "Copy text"; }, 1500);
+        setTimeout(() => { b.textContent = "Copy code"; }, 1500);
       });
     }
 
