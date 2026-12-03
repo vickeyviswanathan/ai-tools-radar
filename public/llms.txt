@@ -15,22 +15,22 @@
 - Spam Reporting (Chakshu): https://sancharsaathi.gov.in/
 
 ## Core Sections & Canonical Pages
-- [Cybersecurity News](https://cipherati.com/cybersecurity-news.html): 23 verified reporting stories across Indian banking/BFSI (RBI, CERT-In), enterprise defense, and global crypto heists.
+- [Cybersecurity News](https://cipherati.com/cybersecurity-news.html): 24 verified reporting stories across Indian banking/BFSI (RBI, CERT-In), enterprise defense, and global crypto heists.
 - [Scam Alerts & Citizen Defense](https://cipherati.com/scam-alerts.html): 38 verified playbooks against digital arrest, e-Challan/wedding card APK malware, and UPI financial fraud.
 - [AI Realities in Production](https://cipherati.com/ai-realities.html): 22 hard engineering truths and architecture fixes when deploying AI agents, RAG, and LLMs.
 - [Curated AI Developer Tools Directory](https://cipherati.com/ai-tools.html): 218 production-ready developer tools, coding agents, and local model infrastructure.
 
 ## Latest Verified Cybersecurity News
-- **Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss** (Coin Gabbar, 2026-11-24): Verified cybersecurity reporting.
-- **US files action to recover over $1 billion in cryptocurrency stolen in Binance hack** (Reuters, 2026-11-24): Key updates: US seeks forfeiture of $1B in Binance crypto stolen by North Korean hackers; US moves to recover over $1B in crypto stolen by North Korean hackers in Binance heist.
-- **AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush** (Business Standard, 2026-11-24): Key updates: RBI discusses with NBFCs, HFCs the need to strengthen cybersecurity, manage IT risks and fair practices better; RBI Guv meets UCB Leaders; Stresses Cybersecurity, Prudent Lending.
-- **Law firm K&L Gates notifies clients, state authorities about data security breach** (Reuters, 2026-11-24): Key updates: SBI has told the stock exchanges about its data breach, but not the customers whose data was leaked; After cyberattack, SBI is hiring AI experts at salaries up to ₹1.6 crore - People Matters.
-- **Optimizely Hack Targets Crypto and Card Data** (Briefs Finance, 2026-11-24): Key updates: Optimizely hack swapped crypto wallet addresses; Optimizely Hack: Is Your Crypto Wallet or iPhone at Risk?.
-- **US probes Iran, Russia link after 50 vessels face cyberattack: Report** (The Times of India, 2026-11-24): Key updates: World hockey governing body hit by cyberattack after Russia exclusion.
-- **South Korea probes data breach affecting 1.52 million at KEPCO** (United Press International, 2026-11-24): Key updates: Ethiopian Airlines investigates data breach affecting its loyalty programme; Java Flaw Leaves Systems Open to Hackers, Say US, South Korea, China's Tencent.
-- **US sues to seize $1.1 billion in crypto stolen by North Korean hackers** (Chosunbiz, 2026-11-24): Key updates: South Korean crypto wallet DCENT to shut down app service after September hack; Hackers Plant 'Crypto-Stealing Code' On Websites Worldwide.
-- **Gujarat Cyber Police Bust ₹8.46 Crore Interstate Cyber Fraud Syndicate, Arrest 13. India's Growing Cyber Fraud Crisis** (Inventiva, 2026-11-23): Verified cybersecurity reporting.
-- **CrowdStrike snaps up Zscaler in $44 billion deal as cyber threats mount** (Reuters, 2026-11-23): Key updates: Cybersecurity firms CrowdStrike, Zscaler to merge in deal worth $43.9B; CrowdStrike in talks to acquire Zscaler, sources say.
+- **Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems** (The Hacker News, 2026-12-03): Verified cybersecurity reporting.
+- **Gujarat-based cyber fraud gang busted** (The Times of India, 2026-12-03): Verified cybersecurity reporting.
+- **Binance serves $6.3B hack suspects court orders via Bitcoin dust** (Cryptonews.net, 2026-12-03): Key updates: Binance dusts thousands of bitcoin addresses with court orders tied to $6.4 billion hack; Binance hack recovery - North Korean Crypto Heist Recovers $28M.
+- **​Google Launches AI Security Features in India to Curb Fake Calls and Cyber Fraud** (The 420.in, 2026-12-03): Verified cybersecurity reporting.
+- **ApeCoin Bridge Exploit Reportedly Drains $9.9M From Staking** (Bitcoin Foundation, 2026-12-02): Key updates: ApeCoin staking released $9.87 million in APE after exploit; ApeCoin plunges 17% amid suspected $9.9 million bridge exploit.
+- **DeFi Exploit Loss Report: 12 Steps, 75 Min** (shattered.io, 2026-12-02): Key updates: Krystal to Cover $310K Loss After Ethereum DeFi Exploit.
+- **SEBI warns investors on foreign securities after data breach By Investing.com** (Investing.com, 2026-12-02): Verified cybersecurity reporting.
+- **SBI told to refund Rs 69,000 after cyber fraud in 2020, Ghaziabad consumer commission says banks must pro** (The Times of India, 2026-12-02): Key updates: State Bank of India reports cyberattack involving nearly 3,900 customer records; After cyberattack, SBI is hiring AI experts at salaries up to ₹1.6 crore - People Matters.
+- **HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access** (The Hacker News, 2026-12-02): Verified cybersecurity reporting.
+- **Hackers reportedly breach US Air Force's Cloud One** (TechInformed, 2026-12-02): Key updates: EXCLUSIVE: Hackers breach US Air Force flagship Cloud One computing platform; Hackers breach Air Force's "Cloud One" computing environment.
 
 ## Emergency Cyber Crime Reporting (Golden Hour Protocol)
 If funds are unauthorizedly debited or someone is targeted by online fraud:
@@ -46,35 +46,35 @@ If funds are unauthorizedly debited or someone is targeted by online fraud:
 - **Fake IPO WhatsApp Groups**: SEBI-registered brokerages never conduct institutional IPO bidding or accept investments via WhatsApp groups or personal accounts.
 
 ## Top Curated AI Developer Tools
-- [ECC](https://ecc.tools/): The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.
-- [cc switch](https://ccswitch.io/): A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more.
-- [graphify](https://www.graphify.com/): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing,…
-- [OpenAI Codex](https://openai.com/index/openai-codex/): AI code generation engine powering automated syntax completion, agentic logic, and test synthesis.
-- [VS Code with In-Built AI Agents](https://code.visualstudio.com/docs/copilot/copilot-chat): Visual Studio Code's native agent mode for multi-file workspace editing, terminal command execution, and test fixing.
 - [Understand Anything](https://understand-anything.com/): Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI…
-- [RTK (Rust Token Killer)](https://github.com/rtk-ai/rtk): CLI proxy that condenses command outputs by 60–90% to reduce LLM token consumption and API costs.
-- [OmniRoute](https://omniroute.online/): Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMax. Works with Claude Code, Codex, Cursor, OpenCode, Clin…
-- [headroom](https://docs.headroomlabs.ai/docs): Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.
-- [Claude Code](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code): Anthropic's terminal-based agentic coding tool that navigates codebases, edits files, and manages git commits autonomously.
-- [OpenSpec](https://openspec.dev/): Spec-driven development (SDD) for AI coding assistants.
-- [oh my openagent](https://omo.dev/): OmO: Just type "mass ulw" keyword with your prompt. Now you are the master of graph engineering.
-- [openinterpreter](https://openinterpreter.com/): A coding agent for open models like Kimi K3 and GLM 5.3
 - [litellm](https://docs.litellm.ai/docs/): The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthrop…
-- [Kimi Code](https://kimi.ai): Moonshot AI's long-context reasoning and coding model optimized for repository understanding and multi-file logic.
-- [Umi OCR](https://github.com/hiroi-sora/Umi-OCR): OCR software, free and offline. OCR / PDF / /
+- [OpenAI Codex](https://openai.com/index/openai-codex/): AI code generation engine powering automated syntax completion, agentic logic, and test synthesis.
+- [OpenSpec](https://openspec.dev/): Spec-driven development (SDD) for AI coding assistants.
+- [ECC](https://ecc.tools/): The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.
+- [OmniRoute](https://omniroute.online/): Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMax. Works with Claude Code, Codex, Cursor, OpenCode, Clin…
+- [openinterpreter](https://openinterpreter.com/): A coding agent for open models like Kimi K3 and GLM 5.3
+- [context mode](https://contextmode.ai/): Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and enforces routing across 17 platforms via MCP + hooks.
+- [supermemory](https://supermemory.ai/docs): Memory and context engine + app that is extremely fast, scalable, and can be run fully locally. The Memory API for the AI era.
+- [cc switch](https://ccswitch.io/): A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more.
 - [Amazon Q Developer / Kiro IDE](https://aws.amazon.com/q/developer/): AWS's generative AI coding assistant and spec-driven development environment for code transformation and security scanning.
-- [OpenHands](https://github.com/All-Hands-AI/OpenHands): Autonomous software development agent capable of writing code, running bash commands, and browsing the web.
-- [Codewhale](https://codewhale.net/): Open-source agent for the terminal written in Rust. Use any provider or model. Issues & PRs always welcome
+- [Kimi Code](https://kimi.ai): Moonshot AI's long-context reasoning and coding model optimized for repository understanding and multi-file logic.
+- [Claude Code](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code): Anthropic's terminal-based agentic coding tool that navigates codebases, edits files, and manages git commits autonomously.
+- [headroom](https://docs.headroomlabs.ai/docs): Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.
+- [Umi OCR](https://github.com/hiroi-sora/Umi-OCR): OCR software, free and offline. OCR / PDF / /
+- [graphify](https://www.graphify.com/): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing,…
+- [Cline](https://github.com/cline/cline): Autonomous coding agent inside VS Code with file editing, shell command execution, and browser interaction.
+- [RTK (Rust Token Killer)](https://github.com/rtk-ai/rtk): CLI proxy that condenses command outputs by 60–90% to reduce LLM token consumption and API costs.
 - [next ai draw io](https://next-ai-drawio.jiang.jp/): Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.
 - [Aider](https://github.com/paul-gauthier/aider): AI pair programming in your terminal with git auto-commits, multi-file edits, and tree-sitter context.
-- [context mode](https://contextmode.ai/): Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and enforces routing across 17 platforms via MCP + hooks.
 - [code review graph](https://code-review-graph.com/): Local-first code intelligence graph for MCP and CLI. Builds a persistent map of your codebase so AI coding tools read only what matters, with benchmarked context reductions on reviews and large-repo…
-- [Cline](https://github.com/cline/cline): Autonomous coding agent inside VS Code with file editing, shell command execution, and browser interaction.
-- [supermemory](https://supermemory.ai/docs): Memory and context engine + app that is extremely fast, scalable, and can be run fully locally. The Memory API for the AI era.
-- [serena](https://oraios.github.io/serena): A powerful MCP toolkit for coding, providing semantic retrieval and editing capabilities - the IDE for your agent
-- [qwen code](https://qwenlm.github.io/qwen-code-docs/en/users/overview): An open-source AI coding agent that lives in your terminal.
-- [kilocode](https://kilo.ai/): Kilo is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent.
-- [onlook](https://onlook.com/): The Developer Tool for Visual Engineers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended #1 Developer tool for Desi…
-- [Continue](https://github.com/continuedev/continue): Open-source AI code assistant extension for VS Code and JetBrains supporting custom local and cloud models.
+- [OpenHands](https://github.com/All-Hands-AI/OpenHands): Autonomous software development agent capable of writing code, running bash commands, and browsing the web.
+- [oh my openagent](https://omo.dev/): OmO: Just type "mass ulw" keyword with your prompt. Now you are the master of graph engineering.
+- [Codewhale](https://codewhale.net/): Open-source agent for the terminal written in Rust. Use any provider or model. Issues & PRs always welcome
+- [VS Code with In-Built AI Agents](https://code.visualstudio.com/docs/copilot/copilot-chat): Visual Studio Code's native agent mode for multi-file workspace editing, terminal command execution, and test fixing.
+- [agent skills](https://skills.addy.ie/): Production-grade engineering skills for AI coding agents.
+- [gemini cli](https://geminicli.com/): An open-source AI agent that brings the power of Gemini directly into your terminal.
+- [deepwiki open](https://grok-wiki.com/): Open Source DeepWiki: AI-Powered Wiki Generator for GitHub/Gitlab/Bitbucket Repositories. Join the discord: https://discord.gg/gMwThUMeme
+- [deepeval](https://deepeval.com/): The LLM Evaluation Framework
+- [hermes agent](https://hermes-agent.nousresearch.com/): The agent that grows with you
 
 For complete listings and full data exports, visit https://cipherati.com/llms-full.txt or https://cipherati.com/data/tools.json.

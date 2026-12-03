@@ -113,7 +113,8 @@ function formatSignalText(signals = []) {
   return "Editorially indexed developer tool";
 }
 
-export function renderPageShell({ title, description, canonicalPath, keywords, jsonLd, activeNav, breadcrumbs, mainHtml, extraCss = "", ogType = "article", image = "https://cipherati.com/og-image.png" }) {
+let _navToolCount = 218;
+export function renderPageShell({ title, description, canonicalPath, keywords, jsonLd, activeNav, breadcrumbs, mainHtml, extraCss = "", ogType = "article", image = "https://cipherati.com/og-image.png", toolCount = _navToolCount }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
   const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
@@ -122,7 +123,7 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cipherati.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cipherati.com https://docs.google.com https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; upgrade-insecure-requests;" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YXH14ZGPR"></script>
   <script>
@@ -506,7 +507,7 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
         <a href="/cybersecurity-news.html" class="nav-link${activeNav === "news" ? " active" : ""}">🛡️ Cyber News</a>
         <a href="/scam-alerts.html" class="nav-link${activeNav === "scams" ? " active" : ""}">🚨 Scam Alerts (1930)</a>
         <a href="/ai-realities.html" class="nav-link${activeNav === "realities" ? " active" : ""}">⚡ 22 AI Realities</a>
-        <a href="/ai-tools.html" class="nav-link${activeNav === "tools" ? " active" : ""}">🧭 AI Tools (${223})</a>
+        <a href="/ai-tools.html" class="nav-link${activeNav === "tools" ? " active" : ""}">🧭 AI Tools (${toolCount})</a>
         <a href="/newsletter/today.html" class="nav-link">📬 Daily Briefing</a>
         <button type="button" class="theme-btn" id="theme-toggle-btn" aria-label="Toggle light or dark theme">🌙 Dark</button>
       </nav>
@@ -573,6 +574,7 @@ export function buildToolSlugMap(tools) {
 }
 
 export function generateProgrammaticSeoPages({ tools = [], scams = [], realities = [], updatedAt, guides = [], ledger = null }) {
+  if (tools.length > 0) _navToolCount = tools.length;
   rmSync("./public/tools", { recursive: true, force: true });
   rmSync("./public/compare", { recursive: true, force: true });
   mkdirSync("./public/tools", { recursive: true });
@@ -1145,7 +1147,7 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
       <section class="panel">
         <h2>2. The Initial Contact <span class="pill" style="margin-left:8px;vertical-align:middle;">Simulated Educational Example</span></h2>
         <p style="font-size:13px;color:var(--text-muted);margin:0 0 10px;"><strong>Channel:</strong> ${esc(scam.playbook.initialContact.channel)} · <em>Note: The message below is a simulated educational example showing typical wording used by fraudsters.</em></p>
-        <div style="background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;font-family:var(--mono, ui-monospace, monospace);font-size:13.5px;color:var(--text);line-height:1.65;white-space:pre-wrap;">${esc(scam.playbook.initialContact.message)}</div>
+        <div style="background:var(--surface-subtle);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:13.5px;color:var(--text);line-height:1.65;white-space:pre-wrap;">${esc(scam.playbook.initialContact.message)}</div>
       </section>
 
       <section class="panel">
@@ -1157,9 +1159,9 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
 
       <section class="panel">
         <h2>4. What the Victim Sees <span class="pill" style="margin-left:8px;vertical-align:middle;">Simulated Screen — Educational Example</span></h2>
-        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px;">
+        <div style="background:var(--surface-subtle);border:1px solid var(--line);border-radius:12px;padding:16px;">
           <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:8px;">${esc(scam.playbook.whatVictimSees.screenTitle)}</div>
-          <div style="background:var(--surface);border:1px dashed var(--border);border-radius:8px;padding:14px;font-size:13.5px;color:var(--text);line-height:1.65;white-space:pre-wrap;">${esc(scam.playbook.whatVictimSees.screenBody)}</div>
+          <div style="background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:14px;font-size:13.5px;color:var(--text);line-height:1.65;white-space:pre-wrap;">${esc(scam.playbook.whatVictimSees.screenBody)}</div>
           ${scam.playbook.whatVictimSees.caption ? `<p style="font-size:12.5px;color:var(--text-muted);margin:10px 0 0;">${esc(scam.playbook.whatVictimSees.caption)}</p>` : ""}
         </div>
       </section>
@@ -1478,9 +1480,9 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
     mainHtml: `
       <style>
         @media print {
-          .topbar, .breadcrumbs, .cta-row, .footer, .theme-toggle { display: none !important; }
+          .topbar, .breadcrumbs, .cta-row, footer, .theme-btn { display: none !important; }
           body { background: #fff !important; color: #000 !important; }
-          .page-shell { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+          .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
           .panel, .hero-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
         }
       </style>

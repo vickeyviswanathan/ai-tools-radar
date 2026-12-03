@@ -26,7 +26,8 @@
     "boss-scam-executive-whatsapp-takeover",
     "whatsapp-qr-linked-device-hijack",
     "ai-deepfake-video-sextortion-scam",
-    "india-post-parcel-address-smishing"
+    "india-post-parcel-address-smishing",
+    "fake-google-maps-hotel-booking-scam"
   ],
   "sentRealityIds": [
     4,
@@ -78,7 +79,8 @@
     "VoiceStudio",
     "llamafile",
     "sherpa onnx",
-    "dia"
+    "dia",
+    "firecrawl"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -106,7 +108,8 @@
     "DeFi platform POTS Money loses $5.7 mn in BNB Chain USDT exploit involving 1 bn IBS tokens",
     "Nonprofit College Board investigating possible AI cyberattack",
     "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
-    "ApeCoin Bridge Exploit Reportedly Drains $9.9M From Staking"
+    "ApeCoin Bridge Exploit Reportedly Drains $9.9M From Staking",
+    "Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -159,6 +162,9 @@
     "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
     "SEBI warns investors on foreign securities after data breach By Investing.com",
     "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
-    "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation"
+    "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+    "AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush",
+    "Law firm K&L Gates notifies clients, state authorities about data security breach",
+    "US probes Iran, Russia link after 50 vessels face cyberattack: Report"
   ]
 }

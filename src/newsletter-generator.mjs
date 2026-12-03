@@ -186,12 +186,19 @@ export function generateDailyBriefing() {
   const ledger = loadSentLedger();
   const isSameDay = ledger.lastUpdatedDate === todayStr;
 
-  // If running again on the same day, keep today's already-picked items; otherwise pick strictly from unsent items
-  const prevSentScams = new Set(isSameDay ? ledger.sentScamIds.slice(0, -1) : ledger.sentScamIds);
-  const prevSentRealities = new Set(isSameDay ? ledger.sentRealityIds.slice(0, -1) : ledger.sentRealityIds);
-  const prevSentTools = new Set(isSameDay ? ledger.sentToolNames.slice(0, -1) : ledger.sentToolNames);
-  const prevSentLeads = isSameDay ? ledger.sentLeadTitles.slice(0, -1) : ledger.sentLeadTitles;
-  const prevSentQuickHits = isSameDay ? ledger.sentQuickHitTitles.slice(0, -3) : ledger.sentQuickHitTitles;
+  // If running again on the same day, preserve today's existing briefing picks (never pop yesterday's IDs with slice(0, -1))
+  let existingBriefing = null;
+  if (isSameDay && existsSync("public/data/briefing.json")) {
+    try {
+      const b = JSON.parse(readFileSync("public/data/briefing.json", "utf8"));
+      if (b?.date === todayStr) existingBriefing = b;
+    } catch {}
+  }
+  const prevSentScams = new Set(ledger.sentScamIds);
+  const prevSentRealities = new Set(ledger.sentRealityIds);
+  const prevSentTools = new Set(ledger.sentToolNames);
+  const prevSentLeads = ledger.sentLeadTitles;
+  const prevSentQuickHits = ledger.sentQuickHitTitles;
   const prevNewsHistory = [...prevSentLeads, ...prevSentQuickHits];
 
   // 1. Pick Lead News (must not repeat an already-covered story OR follow-up on the same incident)
@@ -199,7 +206,7 @@ export function generateDailyBriefing() {
     (t) => !prevNewsHistory.some((prevTitle) => isSimilarStory(t.title, prevTitle))
   );
   const exactUnsentLeads = sortedThreats.filter((t) => !prevSentLeads.includes(t.title));
-  const leadThreat = freshUnsentLeads[0] || exactUnsentLeads[0] || sortedThreats[0] || {
+  let leadThreat = freshUnsentLeads[0] || exactUnsentLeads[0] || sortedThreats[0] || {
     title: "Global Cybersecurity Incident Monitoring Active",
     sourceName: "Cipherati Desk",
     sourceUrl: "https://cipherati.com/cybersecurity-news.html",
@@ -207,8 +214,8 @@ export function generateDailyBriefing() {
     incident: "Continuous threat tracking active across banking, enterprise, and critical infrastructure."
   };
 
-  const leadContext = buildLeadContext(leadThreat);
-  const quickHits = [];
+  let leadContext = buildLeadContext(leadThreat);
+  let quickHits = [];
   for (const candidate of sortedThreats) {
     if (quickHits.length >= 3) break;
     if (isSimilarStory(candidate.title, leadThreat.title)) continue;
@@ -226,41 +233,54 @@ export function generateDailyBriefing() {
     }
   }
 
-  // 2. Pick Scam Alert (strictly unsent only — if all scams have been sent, topScam = null and section is skipped!)
+  // 2. Pick Scam Alert (preserve same-day pick if present, else pick strictly unsent)
   const unsentScams = scamsData.filter((s) => !prevSentScams.has(s.id || s.title));
-  const topScam = unsentScams.length > 0 ? unsentScams[dayOfYear % unsentScams.length] : null;
+  const topScam = existingBriefing
+    ? (existingBriefing.topScam ? (scamsData.find((s) => (s.id || s.title) === (existingBriefing.topScam.id || existingBriefing.topScam.title)) || existingBriefing.topScam) : null)
+    : (unsentScams.length > 0 ? unsentScams[dayOfYear % unsentScams.length] : null);
 
-  // 3. Pick AI Tool (strictly unsent only — if all tools have been sent, featuredTool = null and section is skipped!)
+  // 3. Pick AI Tool (preserve same-day pick if present, else pick strictly unsent)
   const unsentTools = toolsData.filter((t) => !prevSentTools.has(t.name));
-  const featuredTool = unsentTools.length > 0 ? unsentTools[dayOfYear % unsentTools.length] : null;
+  const featuredTool = existingBriefing
+    ? (existingBriefing.featuredTool ? (toolsData.find((t) => t.name === existingBriefing.featuredTool.name) || existingBriefing.featuredTool) : null)
+    : (unsentTools.length > 0 ? unsentTools[dayOfYear % unsentTools.length] : null);
 
-  // 4. Pick AI Reality (strictly unsent only — if all realities have been sent, realityPick = null and section is skipped!)
+  // 4. Pick AI Reality (preserve same-day pick if present, else pick strictly unsent)
   const unsentRealities = REALITIES_DATA.filter((r) => !prevSentRealities.has(r.id));
-  const realityPick = unsentRealities.length > 0 ? unsentRealities[dayOfYear % unsentRealities.length] : null;
+  const realityPick = existingBriefing
+    ? (existingBriefing.realityPick ? (REALITIES_DATA.find((r) => r.id === existingBriefing.realityPick.id) || existingBriefing.realityPick) : null)
+    : (unsentRealities.length > 0 ? unsentRealities[dayOfYear % unsentRealities.length] : null);
 
-  // Update persistent ledger for today
-  if (!isSameDay) {
-    ledger.lastUpdatedDate = todayStr;
-    if (leadThreat?.title && !ledger.sentLeadTitles.includes(leadThreat.title)) {
-      ledger.sentLeadTitles.push(leadThreat.title);
+  // Always keep today's lead/quickHits stable on same-day rebuilds if already generated
+  if (existingBriefing?.leadThreat) {
+    leadThreat = existingBriefing.leadThreat;
+    leadContext = existingBriefing.leadThreat.synthesizedContext || buildLeadContext(leadThreat);
+  }
+  if (existingBriefing?.quickHits?.length > 0) {
+    quickHits = existingBriefing.quickHits;
+  }
+
+  // Always sync persistent ledger so briefing.json and sent-ledger never drift
+  ledger.lastUpdatedDate = todayStr;
+  if (leadThreat?.title && !ledger.sentLeadTitles.includes(leadThreat.title)) {
+    ledger.sentLeadTitles.push(leadThreat.title);
+  }
+  for (const qh of quickHits) {
+    if (qh?.title && !ledger.sentQuickHitTitles.includes(qh.title)) {
+      ledger.sentQuickHitTitles.push(qh.title);
     }
-    for (const qh of quickHits) {
-      if (qh?.title && !ledger.sentQuickHitTitles.includes(qh.title)) {
-        ledger.sentQuickHitTitles.push(qh.title);
-      }
-    }
-    if (ledger.sentQuickHitTitles.length > 150) {
-      ledger.sentQuickHitTitles = ledger.sentQuickHitTitles.slice(-150);
-    }
-    if (topScam && !ledger.sentScamIds.includes(topScam.id || topScam.title)) {
-      ledger.sentScamIds.push(topScam.id || topScam.title);
-    }
-    if (featuredTool && !ledger.sentToolNames.includes(featuredTool.name)) {
-      ledger.sentToolNames.push(featuredTool.name);
-    }
-    if (realityPick && !ledger.sentRealityIds.includes(realityPick.id)) {
-      ledger.sentRealityIds.push(realityPick.id);
-    }
+  }
+  if (ledger.sentQuickHitTitles.length > 150) {
+    ledger.sentQuickHitTitles = ledger.sentQuickHitTitles.slice(-150);
+  }
+  if (topScam && !ledger.sentScamIds.includes(topScam.id || topScam.title)) {
+    ledger.sentScamIds.push(topScam.id || topScam.title);
+  }
+  if (featuredTool && !ledger.sentToolNames.includes(featuredTool.name)) {
+    ledger.sentToolNames.push(featuredTool.name);
+  }
+  if (realityPick && !ledger.sentRealityIds.includes(realityPick.id)) {
+    ledger.sentRealityIds.push(realityPick.id);
   }
 
   const briefing = {

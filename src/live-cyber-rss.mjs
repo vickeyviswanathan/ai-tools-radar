@@ -187,7 +187,7 @@ async function fetchRssFeed(url, defaultSource = "") {
 }
 
 // Non-news filter: drops op-eds, PR listicles, corporate alliances, MoUs, and advice columns
-const JUNK_TITLE_REGEX = /\b(influential cisos|top cisos|ciso of the year|awards? 202\d|how to recover|can ai make|why india needs|opinion:|explainer:|sponsored|quiz:|how to avoid|here is how|things to know|key takeaways|expanding its ambitions|join forces to advance|cybersecurity 100|signs mou|signs pact|training program|expert thinks|denies cyber fraud|bond ruling|boost cybersecurity spending|this webinar|webinar explains|aliyev|sec investigation|accounting is a focus|startups you should know|companies you should know)\b|^how to\b/i;
+const JUNK_TITLE_REGEX = /\b(influential cisos|top cisos|ciso of the year|awards? 202\d|how to recover|can ai make|why india needs|opinion:|explainer:|sponsored|quiz:|how to avoid|here is how|things to know|key takeaways|expanding its ambitions|join forces to advance|cybersecurity 100|signs mou|signs pact|training program|expert thinks|denies cyber fraud|bond ruling|boost cybersecurity spending|this webinar|webinar explains|aliyev|sec investigation|accounting is a focus|startups you should know|companies you should know|cybersec connect)\b|^how to\b/i;
 const JUNK_SOURCE_REGEX = /\b(vajiram|drishti|byjus|testbook|clearias|iasbaba|azerbaijan)\b/i;
 const NON_LATIN_SCRIPT_REGEX = /[\u0400-\u04FF\u0600-\u06FF\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/;
 
@@ -560,7 +560,7 @@ export async function getLiveCyberRss() {
     // Check if clusterKey matches existing. If it's a fallback key, check for semantic token similarity
     let targetKey = clusterKey;
     if (!isSpecific && !clusterMap.has(targetKey)) {
-      const STOPWORDS = new Set(["with", "from", "after", "over", "into", "their", "under", "probe", "about", "could", "claims", "group", "probes", "report", "first", "says", "cyber", "cybersecurity", "news", "bank", "banks", "banking", "fraud", "cases", "police", "stolen", "crore", "lakhs", "money", "alert", "alerts", "loss", "losses", "network", "arrested", "arrest"]);
+      const STOPWORDS = new Set(["with", "from", "after", "over", "into", "their", "under", "probe", "about", "could", "claims", "group", "probes", "report", "first", "says", "cyber", "cybersecurity", "cyberattack", "news", "bank", "banks", "banking", "fraud", "cases", "police", "stolen", "crore", "lakhs", "money", "alert", "alerts", "loss", "losses", "network", "arrested", "arrest", "data", "breach", "breaches", "security", "attack", "attacks", "hack", "hacked", "hacker", "hackers", "flaw", "flaws", "vulnerability", "vulnerabilities", "incident", "incidents", "update", "updates", "users", "russia", "russian", "india", "indian", "global", "crypto", "records", "exposed", "million", "billion"]);
       const itemTokens = new Set(
         item.title.toLowerCase()
           .replace(/['’]s\b/g, "")

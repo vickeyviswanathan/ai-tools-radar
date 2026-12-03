@@ -266,7 +266,7 @@ export async function dispatchDailyNewsletter() {
     const todayIsoDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
     if (scheduledAtIso) {
       const ids = [];
-      for (const email of recipients.slice(0, 100)) {
+      for (const email of recipients) {
         const singleRes = await fetch("https://api.resend.com/emails", {
           method: "POST",
           headers: {
@@ -293,37 +293,40 @@ export async function dispatchDailyNewsletter() {
       return { status: "scheduled_for_8am_ist", scheduledAt: scheduledAtIso, count: ids.length, ids };
     }
 
-    const batchPayload = recipients.slice(0, 100).map((email) => ({
-      from: fromEmail,
-      to: [email],
-      subject,
-      html: htmlContent,
-      text: textContent,
-      headers: {
-        "List-Unsubscribe": "<https://cipherati.com/#newsletter-unsubscribe>",
-        "X-Entity-Ref-ID": `cipherati-${todayIsoDate}-${email}`
+    const batchResponses = [];
+    for (let i = 0; i < recipients.length; i += 100) {
+      const chunk = recipients.slice(i, i + 100);
+      const batchPayload = chunk.map((email) => ({
+        from: fromEmail,
+        to: [email],
+        subject,
+        html: htmlContent,
+        text: textContent,
+        headers: {
+          "List-Unsubscribe": "<https://cipherati.com/#newsletter-unsubscribe>",
+          "X-Entity-Ref-ID": `cipherati-${todayIsoDate}-${email}`
+        }
+      }));
+      const res = await fetch("https://api.resend.com/emails/batch", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(batchPayload)
+      });
+      const chunkData = await res.json();
+      if (!res.ok) {
+        console.error("[Newsletter] Resend API Batch Error:", chunkData);
+        throw new Error(`Resend API error ${res.status}: ${JSON.stringify(chunkData)}`);
       }
-    }));
-
-    const res = await fetch("https://api.resend.com/emails/batch", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(batchPayload)
-    });
-
-    const data = await res.json();
-    if (res.ok) {
-      console.log(`[Newsletter] Successfully dispatched morning briefing to ${batchPayload.length} subscriber(s)!`);
-      return { status: "sent", count: batchPayload.length, data };
-    } else {
-      console.warn(`[Newsletter] Resend API responded with status ${res.status}:`, data.message || data);
-      return { status: "error", error: data };
+      batchResponses.push(chunkData);
     }
+    const data = batchResponses[0] || {};
+    console.log(`[Newsletter] Successfully sent today's briefing via Resend Batch API! Recipients: ${recipients.length}`);
+    return { status: "sent", recipients: recipients.length, data };
   } catch (err) {
-    console.warn("[Newsletter] Network error contacting Resend API:", err.message);
+    console.error("[Newsletter] Dispatch failed:", err.message);
     return { status: "error", error: err.message };
   }
 }
