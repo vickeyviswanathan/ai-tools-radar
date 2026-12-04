@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "1d247de7d0ae6887",
+    "hash": "a74ba875af7a1e51",
     "lastmod": "2026-12-04"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -12,7 +12,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "895a5fbd51e2ecd3",
+    "hash": "d594d32cb2645feb",
     "lastmod": "2026-12-04"
   },
   "https://cipherati.com/compare/autogpt-vs-dify.html": {
@@ -248,8 +248,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/compare/stable-diffusion-webui-vs-unsloth.html": {
-    "hash": "a3e42f2043a79f02",
-    "lastmod": "2026-11-13"
+    "hash": "f390cc9f272663fc",
+    "lastmod": "2026-12-04"
   },
   "https://cipherati.com/compare/transformers-vs-llama-cpp.html": {
     "hash": "07d6adab71b60325",
@@ -276,11 +276,11 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "6982ebe73ec353d8",
+    "hash": "c15d22cc116427df",
     "lastmod": "2026-12-04"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "48207efd6de0134a",
+    "hash": "5ab3b30a46edb47a",
     "lastmod": "2026-12-04"
   },
   "https://cipherati.com/poster.html": {
@@ -1159,6 +1159,10 @@
     "hash": "868827f614061afe",
     "lastmod": "2026-12-03"
   },
+  "https://cipherati.com/tools/omnivoice.html": {
+    "hash": "fab318095351d8bf",
+    "lastmod": "2026-12-04"
+  },
   "https://cipherati.com/tools/onediff.html": {
     "hash": "9ff785c8c0d7dc45",
     "lastmod": "2026-11-13"
@@ -1464,8 +1468,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/unsloth.html": {
-    "hash": "a21335b0f2ed3c01",
-    "lastmod": "2026-11-13"
+    "hash": "c870dbb11b3ee314",
+    "lastmod": "2026-12-04"
   },
   "https://cipherati.com/tools/unstructured.html": {
     "hash": "e97727da0fcc05a5",

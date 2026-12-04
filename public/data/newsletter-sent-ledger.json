@@ -28,7 +28,8 @@
     "ai-deepfake-video-sextortion-scam",
     "india-post-parcel-address-smishing",
     "fake-google-maps-hotel-booking-scam",
-    "fake-bank-rekyc-account-freeze-scam"
+    "fake-bank-rekyc-account-freeze-scam",
+    "ussd-call-forwarding-otp-hijack"
   ],
   "sentRealityIds": [
     4,
@@ -82,7 +83,8 @@
     "sherpa onnx",
     "dia",
     "firecrawl",
-    "Kokoro"
+    "Kokoro",
+    "whisperX"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -112,7 +114,8 @@
     "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
     "ApeCoin Bridge Exploit Reportedly Drains $9.9M From Staking",
     "Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss",
-    "ApeChain remains halted nearly 24 hours after exploit as KuCoin suspends ApeCoin transfers"
+    "ApeChain remains halted nearly 24 hours after exploit as KuCoin suspends ApeCoin transfers",
+    "Foxconn Hit by Cyberattack as Hackers Threaten to Leak 55GB of Stolen Data"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -171,6 +174,9 @@
     "US probes Iran, Russia link after 50 vessels face cyberattack: Report",
     "Powai Police arrest man linked to over 28 cyber fraud complaints involving ₹13 lakh across India",
     "Bitcoin sells off, Gold and Silver rally as cybersecurity worries drive the \"can't hack this\" trade",
-    "Globe and Mail says customers' contact info exposed in recent cybersecurity breach"
+    "Globe and Mail says customers' contact info exposed in recent cybersecurity breach",
+    "DefiTuna shuts down after reimbursing exploit victims drains its treasury",
+    "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
+    "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories"
   ]
 }
