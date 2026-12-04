@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-03",
+  "lastUpdatedDate": "2026-12-04",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -27,7 +27,8 @@
     "whatsapp-qr-linked-device-hijack",
     "ai-deepfake-video-sextortion-scam",
     "india-post-parcel-address-smishing",
-    "fake-google-maps-hotel-booking-scam"
+    "fake-google-maps-hotel-booking-scam",
+    "fake-bank-rekyc-account-freeze-scam"
   ],
   "sentRealityIds": [
     4,
@@ -80,7 +81,8 @@
     "llamafile",
     "sherpa onnx",
     "dia",
-    "firecrawl"
+    "firecrawl",
+    "Kokoro"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -109,7 +111,8 @@
     "Nonprofit College Board investigating possible AI cyberattack",
     "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
     "ApeCoin Bridge Exploit Reportedly Drains $9.9M From Staking",
-    "Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss"
+    "Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss",
+    "ApeChain remains halted nearly 24 hours after exploit as KuCoin suspends ApeCoin transfers"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -165,6 +168,9 @@
     "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
     "AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush",
     "Law firm K&L Gates notifies clients, state authorities about data security breach",
-    "US probes Iran, Russia link after 50 vessels face cyberattack: Report"
+    "US probes Iran, Russia link after 50 vessels face cyberattack: Report",
+    "Powai Police arrest man linked to over 28 cyber fraud complaints involving ₹13 lakh across India",
+    "Bitcoin sells off, Gold and Silver rally as cybersecurity worries drive the \"can't hack this\" trade",
+    "Globe and Mail says customers' contact info exposed in recent cybersecurity breach"
   ]
 }
