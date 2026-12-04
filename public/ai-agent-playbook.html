@@ -690,7 +690,7 @@
 4. **4-Tier Ladder & Token Hygiene:** Use $0 scripts first (tests, markitdown, rtk/trimmed logs, hooks), Fast Workers for routine/parallel edits, Planner/Verifier for specs & checks, Deep Specialists for hard bugs. Search before reading; start fresh chats per milestone.
 5. **Scope Lock & 2-Fail Stop Rule:** Pause and ask before editing files outside BUILD.md. If a check fails twice, stop patching and rethink.
 6. **No Receipt, No Credit:** Never claim done without real command output or read-only skeptic approval.
-7. **Zero-Amnesia Handoff:** Update HANDOFF.md after major work.
+7. **Zero-Amnesia Handoff & Memory:** Update HANDOFF.md after major work, and append standing user corrections/preferences (1 line, max 40 lines) to MEMORY.md so the agent remembers next time.
 8. **Plain, Minimalist Writing (Feynman Tone):** Keep all text concise, direct, and free of jargon. Explain complex ideas in plain words with a short real-world analogy when helpful (or use /feynman).`,
         "agents/skeptic.md": `---
 name: skeptic
@@ -743,6 +743,8 @@ description: Explain any codebase, bug, architecture, PDF, or security finding u
 2. Everyday analogy (1 concrete real-life comparison).
 3. How it works (3-4 short numbered steps).
 4. What breaks / why it matters (1 practical takeaway).`,
+        "MEMORY.md": `# Persistent Preferences & Lessons (Max 40 lines)
+# Append 1-line rules whenever the user corrects a mistake or states a standing preference.`,
         "hooks.json": JSON.stringify({
           "cipherati-agent-guards": {
             enabled: true,
@@ -765,6 +767,10 @@ except Exception:
     print("{}"); sys.exit(0)
 roots = [Path(p) for p in (d.get("workspacePaths") or []) if p] or ([Path(d["cwd"])] if d.get("cwd") else [])
 out = []
+pm = Path(__file__).resolve().parent.parent / "MEMORY.md"
+if pm.exists():
+    ms = snip(pm)
+    if ms: out.append(f"### MEMORY.md (Preferences)\\n{ms}")
 for r in roots[:2]:
     for name in ("HANDOFF.md", "BUILD.md"):
         f = r / name
@@ -857,7 +863,7 @@ print("Open a new Antigravity chat — all rules, skeptic agent, and 3 locks are
 
 1. **Size the job first (zero friction on tiny tasks):** Small tweak -> do directly + 1 check. Big or unclear build -> ask 2–4 questions with recommended defaults, write BUILD.md (Goal, OWNS, NEVER, exact DONE WHEN checks), and wait for Go.
 2. **Scope lock & 2-fail rule:** Ask before touching files outside BUILD.md. If a check fails twice, stop patching and rethink.
-3. **Token hygiene:** Search before reading (only needed lines), trim verbose logs, and start a fresh chat per milestone using HANDOFF.md.
+3. **Token hygiene & memory:** Search before reading (only needed lines), save milestone state in HANDOFF.md, and append standing user corrections/preferences (max 40 lines) to MEMORY.md.
 4. **Read-only check ("No receipt, no credit"):** Use the read-only \`skeptic\` agent to verify cited file:line and re-run tests.
 5. **Plain, minimalist writing:** Keep all text concise, direct, and free of jargon.`,
         ".claude/agents/skeptic.md": `---
@@ -882,6 +888,7 @@ sys.exit(0)`,
         }, null, 2),
         "BUILD.md": `# Build Ticket\n- Goal:\n- OWNS:\n- NEVER:\n- DONE WHEN:\n  - [ ] Main check:\n  - [ ] Edge cases:\n  - [ ] Skeptic: APPROVED`,
         "HANDOFF.md": `# Handoff Note\n- Goal & status:\n- Key files & launch:\n- Decisions:\n- Checks run & results:\n- Next step:`,
+        "MEMORY.md": `# Persistent Preferences & Lessons (Max 40 lines)\n# Append 1-line rules whenever the user corrects a mistake or states a standing preference.`,
         ".claude/commands/cipherati.md": `# /cipherati\nSize the job first: small tweak -> edit + 1 check; big/unclear -> ask 2-4 questions with defaults, write BUILD.md (OWNS, NEVER, DONE WHEN), wait for Go, verify via read-only skeptic, and save HANDOFF.md.`,
         ".claude/commands/feynman.md": `# /feynman\nExplain $ARGUMENTS in 4 crisp parts: 1) What it is (1 plain sentence), 2) Everyday analogy, 3) How it works (3-4 steps), 4) What breaks / why it matters.`
       };
@@ -924,7 +931,7 @@ Installs automatically into ~/.gemini/config/plugins/cipherati-agent/:
   • skills/distill-source/SKILL.md  (reads nested links, filters hype)
   • skills/feynman/SKILL.md         (/feynman 4-part plain explainer)
   • hooks.json + 3 Python locks:
-      1. session_boot.py            (auto-loads HANDOFF.md + BUILD.md)
+      1. session_boot.py            (auto-loads MEMORY.md + HANDOFF.md + BUILD.md)
       2. pre_tool_shield.py         (blocks leaked keys & NEVER files)
       3. stop_receipt_gate.py       (blocks fake "Done" without proof)`
       },
@@ -949,7 +956,7 @@ Creates:
   • .claude/hooks/pre_tool_shield.py (blocks leaked API keys)
   • .claude/settings.json            (wires hook on Write/Edit)
   • .claude/commands/cipherati.md    (/cipherati & /feynman slash commands)
-  • BUILD.md & HANDOFF.md            (1-page ticket + morning memory)`
+  • BUILD.md, HANDOFF.md, MEMORY.md  (ticket + session & preference memory)`
       },
       cursor: {
         path: ".cursor/rules/cipherati-method.mdc",
