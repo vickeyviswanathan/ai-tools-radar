@@ -29,7 +29,8 @@
     "india-post-parcel-address-smishing",
     "fake-google-maps-hotel-booking-scam",
     "fake-bank-rekyc-account-freeze-scam",
-    "ussd-call-forwarding-otp-hijack"
+    "ussd-call-forwarding-otp-hijack",
+    "fake-insurance-claim-policy-refund"
   ],
   "sentRealityIds": [
     4,
@@ -84,7 +85,8 @@
     "dia",
     "firecrawl",
     "Kokoro",
-    "whisperX"
+    "whisperX",
+    "Open WebUI"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -115,7 +117,8 @@
     "ApeCoin Bridge Exploit Reportedly Drains $9.9M From Staking",
     "Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss",
     "ApeChain remains halted nearly 24 hours after exploit as KuCoin suspends ApeCoin transfers",
-    "Foxconn Hit by Cyberattack as Hackers Threaten to Leak 55GB of Stolen Data"
+    "Foxconn Hit by Cyberattack as Hackers Threaten to Leak 55GB of Stolen Data",
+    "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -177,6 +180,9 @@
     "Globe and Mail says customers' contact info exposed in recent cybersecurity breach",
     "DefiTuna shuts down after reimbursing exploit victims drains its treasury",
     "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
-    "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories"
+    "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
+    "DeepSeek may stop giving away its smartest AI models for free over cyberattack fears",
+    "Qualysec Earns Forbes India DGEMS 2026 Recognition, Sets Sights on Global Cybersecurity Expansion",
+    "Buzzing Stocks: India's Cybersecurity firms rally up to 20% after Wall Street surge"
   ]
 }
