@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-04",
+  "lastUpdatedDate": "2026-12-05",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -30,7 +30,8 @@
     "fake-google-maps-hotel-booking-scam",
     "fake-bank-rekyc-account-freeze-scam",
     "ussd-call-forwarding-otp-hijack",
-    "fake-insurance-claim-policy-refund"
+    "fake-insurance-claim-policy-refund",
+    "airport-lounge-card-expiry-phishing"
   ],
   "sentRealityIds": [
     4,
@@ -86,7 +87,8 @@
     "firecrawl",
     "Kokoro",
     "whisperX",
-    "Open WebUI"
+    "Open WebUI",
+    "OmniVoice"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -118,7 +120,8 @@
     "Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss",
     "ApeChain remains halted nearly 24 hours after exploit as KuCoin suspends ApeCoin transfers",
     "Foxconn Hit by Cyberattack as Hackers Threaten to Leak 55GB of Stolen Data",
-    "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs"
+    "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
+    "Freezing Satoshi's Bitcoin: Will a Quantum Thief End Up Like the Bitfinex Hacker?"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -183,6 +186,9 @@
     "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
     "DeepSeek may stop giving away its smartest AI models for free over cyberattack fears",
     "Qualysec Earns Forbes India DGEMS 2026 Recognition, Sets Sights on Global Cybersecurity Expansion",
-    "Buzzing Stocks: India's Cybersecurity firms rally up to 20% after Wall Street surge"
+    "Buzzing Stocks: India's Cybersecurity firms rally up to 20% after Wall Street surge",
+    "India's CERT-In advises mapping cryptography and adopting quantum-safe encryption",
+    "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+    "DoorDash says hackers used AI tools to access users' contact information"
   ]
 }
