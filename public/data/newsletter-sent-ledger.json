@@ -33,7 +33,8 @@
     "fake-insurance-claim-policy-refund",
     "airport-lounge-card-expiry-phishing",
     "fake-bank-refund-transaction-reversal",
-    "android-accessibility-overlay-banking-malware"
+    "android-accessibility-overlay-banking-malware",
+    "fake-income-tax-refund-phishing"
   ],
   "sentRealityIds": [
     4,
@@ -92,7 +93,8 @@
     "Open WebUI",
     "OmniVoice",
     "MOVA",
-    "leon"
+    "leon",
+    "MinerU"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -127,7 +129,8 @@
     "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
     "Freezing Satoshi's Bitcoin: Will a Quantum Thief End Up Like the Bitfinex Hacker?",
     "Felix Fan Says Major Exchanges Would Reject Bitcoin Deposits if Satoshi Wallet Were Hacked",
-    "Why bitcoin and crypto are falling due to cybersecurity scare - ABC News & Headlines"
+    "Why bitcoin and crypto are falling due to cybersecurity scare - ABC News & Headlines",
+    "India Talks Cybersecurity. The Numbers Show Where Action Falls Short"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -201,6 +204,9 @@
     "RBI Guv flags AI-driven cybersecurity risks as global market volatility raises financial stability...",
     "BLS E-Services launches 'Chaukas Chacha' Campaign to raise cyber fraud awareness across India",
     "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
-    "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation"
+    "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+    "Digital taxation to cyber fraud: 25 Sri Lankan officials undergo training in India",
+    "China-linked hackers used AI to breach US agencies, NYT reports, China News",
+    "Trump Media transfers $25 million to cover Blockchain.com margin call, source says"
   ]
 }
