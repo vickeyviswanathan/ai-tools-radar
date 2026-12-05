@@ -32,7 +32,8 @@
     "ussd-call-forwarding-otp-hijack",
     "fake-insurance-claim-policy-refund",
     "airport-lounge-card-expiry-phishing",
-    "fake-bank-refund-transaction-reversal"
+    "fake-bank-refund-transaction-reversal",
+    "android-accessibility-overlay-banking-malware"
   ],
   "sentRealityIds": [
     4,
@@ -90,7 +91,8 @@
     "whisperX",
     "Open WebUI",
     "OmniVoice",
-    "MOVA"
+    "MOVA",
+    "leon"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -124,7 +126,8 @@
     "Foxconn Hit by Cyberattack as Hackers Threaten to Leak 55GB of Stolen Data",
     "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
     "Freezing Satoshi's Bitcoin: Will a Quantum Thief End Up Like the Bitfinex Hacker?",
-    "Felix Fan Says Major Exchanges Would Reject Bitcoin Deposits if Satoshi Wallet Were Hacked"
+    "Felix Fan Says Major Exchanges Would Reject Bitcoin Deposits if Satoshi Wallet Were Hacked",
+    "Why bitcoin and crypto are falling due to cybersecurity scare - ABC News & Headlines"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -195,6 +198,9 @@
     "DoorDash says hackers used AI tools to access users' contact information",
     "EXCLUSIVE: Iran-linked hackers steal US inmate data, send bomb threats to jails",
     "Bitcoin dives below $50K for first time in two years on fears AI could hack cryptographic safeguards",
-    "RBI Guv flags AI-driven cybersecurity risks as global market volatility raises financial stability..."
+    "RBI Guv flags AI-driven cybersecurity risks as global market volatility raises financial stability...",
+    "BLS E-Services launches 'Chaukas Chacha' Campaign to raise cyber fraud awareness across India",
+    "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+    "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation"
   ]
 }
