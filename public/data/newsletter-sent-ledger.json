@@ -34,7 +34,8 @@
     "airport-lounge-card-expiry-phishing",
     "fake-bank-refund-transaction-reversal",
     "android-accessibility-overlay-banking-malware",
-    "fake-income-tax-refund-phishing"
+    "fake-income-tax-refund-phishing",
+    "overseas-cyber-slavery-fake-job-scam"
   ],
   "sentRealityIds": [
     4,
@@ -94,7 +95,8 @@
     "OmniVoice",
     "MOVA",
     "leon",
-    "MinerU"
+    "MinerU",
+    "Jan"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -130,7 +132,8 @@
     "Freezing Satoshi's Bitcoin: Will a Quantum Thief End Up Like the Bitfinex Hacker?",
     "Felix Fan Says Major Exchanges Would Reject Bitcoin Deposits if Satoshi Wallet Were Hacked",
     "Why bitcoin and crypto are falling due to cybersecurity scare - ABC News & Headlines",
-    "India Talks Cybersecurity. The Numbers Show Where Action Falls Short"
+    "India Talks Cybersecurity. The Numbers Show Where Action Falls Short",
+    "The State of Cybersecurity in the Age of AI"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -207,6 +210,9 @@
     "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
     "Digital taxation to cyber fraud: 25 Sri Lankan officials undergo training in India",
     "China-linked hackers used AI to breach US agencies, NYT reports, China News",
-    "Trump Media transfers $25 million to cover Blockchain.com margin call, source says"
+    "Trump Media transfers $25 million to cover Blockchain.com margin call, source says",
+    "Arkham hack adds fake labels, no Bitcoin moved from Satoshi wallets",
+    "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+    "Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption"
   ]
 }
