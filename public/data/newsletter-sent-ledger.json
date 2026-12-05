@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-05",
+  "lastUpdatedDate": "2026-12-06",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -35,7 +35,8 @@
     "fake-bank-refund-transaction-reversal",
     "android-accessibility-overlay-banking-malware",
     "fake-income-tax-refund-phishing",
-    "overseas-cyber-slavery-fake-job-scam"
+    "overseas-cyber-slavery-fake-job-scam",
+    "accidental-upi-transfer-trap"
   ],
   "sentRealityIds": [
     4,
@@ -96,7 +97,8 @@
     "MOVA",
     "leon",
     "MinerU",
-    "Jan"
+    "Jan",
+    "Langchain Chatchat"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -133,7 +135,8 @@
     "Felix Fan Says Major Exchanges Would Reject Bitcoin Deposits if Satoshi Wallet Were Hacked",
     "Why bitcoin and crypto are falling due to cybersecurity scare - ABC News & Headlines",
     "India Talks Cybersecurity. The Numbers Show Where Action Falls Short",
-    "The State of Cybersecurity in the Age of AI"
+    "The State of Cybersecurity in the Age of AI",
+    "Cyberattack Alert: Roche Activates Response Protocols After 169 GB Data Theft Claim"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -213,6 +216,9 @@
     "Trump Media transfers $25 million to cover Blockchain.com margin call, source says",
     "Arkham hack adds fake labels, no Bitcoin moved from Satoshi wallets",
     "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
-    "Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption"
+    "Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption",
+    "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+    "Cyber fraud: Facing a digital arrest? How to act swiftly to protect your hard-earned money",
+    "A hacking group's orders named an Indian toll plaza. NPCI, NHAI and CERT-In have not said a word."
   ]
 }
