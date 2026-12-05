@@ -31,7 +31,8 @@
     "fake-bank-rekyc-account-freeze-scam",
     "ussd-call-forwarding-otp-hijack",
     "fake-insurance-claim-policy-refund",
-    "airport-lounge-card-expiry-phishing"
+    "airport-lounge-card-expiry-phishing",
+    "fake-bank-refund-transaction-reversal"
   ],
   "sentRealityIds": [
     4,
@@ -88,7 +89,8 @@
     "Kokoro",
     "whisperX",
     "Open WebUI",
-    "OmniVoice"
+    "OmniVoice",
+    "MOVA"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -121,7 +123,8 @@
     "ApeChain remains halted nearly 24 hours after exploit as KuCoin suspends ApeCoin transfers",
     "Foxconn Hit by Cyberattack as Hackers Threaten to Leak 55GB of Stolen Data",
     "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
-    "Freezing Satoshi's Bitcoin: Will a Quantum Thief End Up Like the Bitfinex Hacker?"
+    "Freezing Satoshi's Bitcoin: Will a Quantum Thief End Up Like the Bitfinex Hacker?",
+    "Felix Fan Says Major Exchanges Would Reject Bitcoin Deposits if Satoshi Wallet Were Hacked"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -189,6 +192,9 @@
     "Buzzing Stocks: India's Cybersecurity firms rally up to 20% after Wall Street surge",
     "India's CERT-In advises mapping cryptography and adopting quantum-safe encryption",
     "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
-    "DoorDash says hackers used AI tools to access users' contact information"
+    "DoorDash says hackers used AI tools to access users' contact information",
+    "EXCLUSIVE: Iran-linked hackers steal US inmate data, send bomb threats to jails",
+    "Bitcoin dives below $50K for first time in two years on fears AI could hack cryptographic safeguards",
+    "RBI Guv flags AI-driven cybersecurity risks as global market volatility raises financial stability..."
   ]
 }
