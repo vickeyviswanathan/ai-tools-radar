@@ -36,7 +36,8 @@
     "android-accessibility-overlay-banking-malware",
     "fake-income-tax-refund-phishing",
     "overseas-cyber-slavery-fake-job-scam",
-    "accidental-upi-transfer-trap"
+    "accidental-upi-transfer-trap",
+    "olx-qr-code-receive-trap"
   ],
   "sentRealityIds": [
     4,
@@ -98,7 +99,8 @@
     "leon",
     "MinerU",
     "Jan",
-    "Langchain Chatchat"
+    "Langchain Chatchat",
+    "NextChat"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -136,7 +138,8 @@
     "Why bitcoin and crypto are falling due to cybersecurity scare - ABC News & Headlines",
     "India Talks Cybersecurity. The Numbers Show Where Action Falls Short",
     "The State of Cybersecurity in the Age of AI",
-    "Cyberattack Alert: Roche Activates Response Protocols After 169 GB Data Theft Claim"
+    "Cyberattack Alert: Roche Activates Response Protocols After 169 GB Data Theft Claim",
+    "Is Arkham Intelligence Hacked ?"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -219,6 +222,9 @@
     "Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption",
     "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
     "Cyber fraud: Facing a digital arrest? How to act swiftly to protect your hard-earned money",
-    "A hacking group's orders named an Indian toll plaza. NPCI, NHAI and CERT-In have not said a word."
+    "A hacking group's orders named an Indian toll plaza. NPCI, NHAI and CERT-In have not said a word.",
+    "Anthropic to launch applied frontier AI lab in India by early 2027, focusing on public services and cybersecurity",
+    "Hackers Exploit GeoVision Camera Software to Disable Microsoft Defender and Install Crypto Miners",
+    "Maverick Protocol suffers suspected $180K exploit across two chains"
   ]
 }
