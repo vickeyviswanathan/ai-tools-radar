@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-06",
+  "lastUpdatedDate": "2026-12-07",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -104,7 +104,8 @@
     "NextChat",
     "docling",
     "LLaVA",
-    "Fabric"
+    "Fabric",
+    "LLamaSharp"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -146,7 +147,8 @@
     "Is Arkham Intelligence Hacked ?",
     "Rs22-crore multi-state cyber fraud unearthed in Nagpur, 3 arrested",
     "Chainflip's Second Exploit in 10 Weeks Hits Its Token Twice as Hard",
-    "Rising to the Challenge: Enterprises across sectors strengthen their cybersecurity capabilities"
+    "Rising to the Challenge: Enterprises across sectors strengthen their cybersecurity capabilities",
+    "After Pulitzer-winning digital arrest investigation in India, only FBI contacted me: journalist Suparna Sharma"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -239,6 +241,8 @@
     "Arkham Hacked: Fake Satoshi Labels Added to Early Bitcoin Wallets",
     "Bitcoin hasn't been hacked, so why is it crashing? - ABC News & Headlines",
     "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
-    "CISA Adds Three Known Exploited Vulnerabilities to Catalog"
+    "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+    "South Africa's Transnet declares force majeure after cybersecurity incident",
+    "Woman held under 'digital arrest' for 5 days, duped of ₹6 lakh"
   ]
 }
