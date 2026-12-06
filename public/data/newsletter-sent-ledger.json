@@ -102,7 +102,8 @@
     "Jan",
     "Langchain Chatchat",
     "NextChat",
-    "docling"
+    "docling",
+    "LLaVA"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -142,7 +143,8 @@
     "The State of Cybersecurity in the Age of AI",
     "Cyberattack Alert: Roche Activates Response Protocols After 169 GB Data Theft Claim",
     "Is Arkham Intelligence Hacked ?",
-    "Rs22-crore multi-state cyber fraud unearthed in Nagpur, 3 arrested"
+    "Rs22-crore multi-state cyber fraud unearthed in Nagpur, 3 arrested",
+    "Chainflip's Second Exploit in 10 Weeks Hits Its Token Twice as Hard"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -231,6 +233,8 @@
     "Maverick Protocol suffers suspected $180K exploit across two chains",
     "Digital Arrest Scam: New RBI Refund Rule From Jan 1, 2027",
     "Robert Kiyosaki Sells All Crypto Holdings Over AI Hacking Fears",
-    "Liquid Restores Full 1:1 Bitcoin Backing for LBTC After September Exploit"
+    "Liquid Restores Full 1:1 Bitcoin Backing for LBTC After September Exploit",
+    "Arkham Hacked: Fake Satoshi Labels Added to Early Bitcoin Wallets",
+    "Bitcoin hasn't been hacked, so why is it crashing? - ABC News & Headlines"
   ]
 }
