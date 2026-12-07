@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "317b4a4c6763528c",
+    "hash": "c625a408e3a36ca3",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -12,7 +12,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "b1ddd0abea7ec964",
+    "hash": "e779ce6c1aa5fcf2",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/compare/autogpt-vs-dify.html": {
@@ -276,11 +276,11 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "56a96ca7e61163b0",
+    "hash": "7620e596052331c7",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "0a1e77cdb5e4129c",
+    "hash": "9781d087db485643",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/poster.html": {
@@ -571,10 +571,6 @@
     "hash": "c1c86c69ff654be1",
     "lastmod": "2026-11-13"
   },
-  "https://cipherati.com/tools/antigravity-sdk-python.html": {
-    "hash": "a15e764d3ac61b63",
-    "lastmod": "2026-12-03"
-  },
   "https://cipherati.com/tools/anythingllm.html": {
     "hash": "9bf5dbb1e105bcf5",
     "lastmod": "2026-11-13"
@@ -628,7 +624,7 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "7502e802f63b7c6e",
+    "hash": "ecc31585e1ddb94d",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
@@ -835,6 +831,10 @@
     "hash": "d32470e7385b1884",
     "lastmod": "2026-12-03"
   },
+  "https://cipherati.com/tools/google-antigravity.html": {
+    "hash": "910e1275e2b75caf",
+    "lastmod": "2026-12-07"
+  },
   "https://cipherati.com/tools/gpt-sovits.html": {
     "hash": "827b5b3252533d92",
     "lastmod": "2026-12-03"
@@ -940,7 +940,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/langchain-chatchat.html": {
-    "hash": "9ac508a450e9d2c7",
+    "hash": "6b54e24da8c548bc",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/tools/langchain4j.html": {
@@ -1320,7 +1320,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "2ea3290843dbf6cf",
+    "hash": "c4e1652b2381240e",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/tools/rea.html": {

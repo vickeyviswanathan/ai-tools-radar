@@ -108,7 +108,8 @@
     "LLamaSharp",
     "Mem0",
     "unstructured",
-    "memobase"
+    "memobase",
+    "maid"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -154,7 +155,8 @@
     "After Pulitzer-winning digital arrest investigation in India, only FBI contacted me: journalist Suparna Sharma",
     "NSA weighs security clearances for AI encryption research, sources say",
     "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-    "Sarvam AI's Vision for India's Sovereign AI Future: Cybersecurity, Frontier Models and Universal Basic Intelligence"
+    "Sarvam AI's Vision for India's Sovereign AI Future: Cybersecurity, Frontier Models and Universal Basic Intelligence",
+    "JNR Management Recognised in Forbes India DGEMS 2026 Select 200 for Cybersecurity Excellence"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -257,6 +259,9 @@
     "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
     "Cyberattacks hit global companies from factory floors to IPO",
     "BeBop Says $5.24 Million Remains Frozen After December 5 Exploit",
-    "DeFi : France wants to make platforms pay in case of hacking"
+    "DeFi : France wants to make platforms pay in case of hacking",
+    "Poland's PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
+    "ARUSA Technologies Arrives: A New Era for Indian Cybersecurity and AI",
+    "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned"
   ]
 }
