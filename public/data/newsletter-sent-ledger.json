@@ -105,7 +105,8 @@
     "docling",
     "LLaVA",
     "Fabric",
-    "LLamaSharp"
+    "LLamaSharp",
+    "Mem0"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -148,7 +149,8 @@
     "Rs22-crore multi-state cyber fraud unearthed in Nagpur, 3 arrested",
     "Chainflip's Second Exploit in 10 Weeks Hits Its Token Twice as Hard",
     "Rising to the Challenge: Enterprises across sectors strengthen their cybersecurity capabilities",
-    "After Pulitzer-winning digital arrest investigation in India, only FBI contacted me: journalist Suparna Sharma"
+    "After Pulitzer-winning digital arrest investigation in India, only FBI contacted me: journalist Suparna Sharma",
+    "NSA weighs security clearances for AI encryption research, sources say"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -243,6 +245,8 @@
     "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
     "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
     "South Africa's Transnet declares force majeure after cybersecurity incident",
-    "Woman held under 'digital arrest' for 5 days, duped of ₹6 lakh"
+    "Woman held under 'digital arrest' for 5 days, duped of ₹6 lakh",
+    "Dory Exploit on Arbitrum: Attacker Sweeps 2,250 Wallets, Mints 1M DORY in $2.31M Attack",
+    "ApeChain Exploit Turns 1 APE Into 268M in One Transaction"
   ]
 }
