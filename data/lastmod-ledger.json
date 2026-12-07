@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "e004a2bb659ec64c",
+    "hash": "e7d3639bb014ddb0",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -12,7 +12,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "d7d0fd59fd571b7e",
+    "hash": "3c8926dee21e3c15",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/compare/autogpt-vs-dify.html": {
@@ -276,11 +276,11 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "6c16fb37e15ff674",
+    "hash": "ec2e4406ed6a9211",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "d43233bd62e84b6c",
+    "hash": "e15b0bd89a1c89dc",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/poster.html": {
@@ -940,8 +940,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/langchain-chatchat.html": {
-    "hash": "9ac508a450e9d2c7",
-    "lastmod": "2026-12-05"
+    "hash": "6b54e24da8c548bc",
+    "lastmod": "2026-12-07"
   },
   "https://cipherati.com/tools/langchain4j.html": {
     "hash": "2b0d489667304797",
@@ -1087,6 +1087,10 @@
     "hash": "023be17de0f36277",
     "lastmod": "2026-11-13"
   },
+  "https://cipherati.com/tools/minimax-h3-image.html": {
+    "hash": "84b7da3729d1721d",
+    "lastmod": "2026-12-07"
+  },
   "https://cipherati.com/tools/mlflow.html": {
     "hash": "fe8d6cc923e58a2c",
     "lastmod": "2026-11-13"
@@ -1156,7 +1160,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/omniroute.html": {
-    "hash": "58d833f5d4e0f5d8",
+    "hash": "340d04ab55a2b1eb",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/tools/onediff.html": {
@@ -1312,7 +1316,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "c9169765568bc4da",
+    "hash": "da71843f178dbefb",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/tools/rea.html": {
@@ -1432,7 +1436,7 @@
     "lastmod": "2026-12-06"
   },
   "https://cipherati.com/tools/trendradar.html": {
-    "hash": "a605cc4814639f49",
+    "hash": "190f8d379ba926d2",
     "lastmod": "2026-12-07"
   },
   "https://cipherati.com/tools/trivy.html": {

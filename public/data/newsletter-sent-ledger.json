@@ -106,7 +106,8 @@
     "LLaVA",
     "Fabric",
     "LLamaSharp",
-    "Mem0"
+    "Mem0",
+    "unstructured"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -150,7 +151,8 @@
     "Chainflip's Second Exploit in 10 Weeks Hits Its Token Twice as Hard",
     "Rising to the Challenge: Enterprises across sectors strengthen their cybersecurity capabilities",
     "After Pulitzer-winning digital arrest investigation in India, only FBI contacted me: journalist Suparna Sharma",
-    "NSA weighs security clearances for AI encryption research, sources say"
+    "NSA weighs security clearances for AI encryption research, sources say",
+    "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -247,6 +249,9 @@
     "South Africa's Transnet declares force majeure after cybersecurity incident",
     "Woman held under 'digital arrest' for 5 days, duped of ₹6 lakh",
     "Dory Exploit on Arbitrum: Attacker Sweeps 2,250 Wallets, Mints 1M DORY in $2.31M Attack",
-    "ApeChain Exploit Turns 1 APE Into 268M in One Transaction"
+    "ApeChain Exploit Turns 1 APE Into 268M in One Transaction",
+    "LG Energy Solution hit by cyberattack, halts production worldwide",
+    "EXCLUSIVE: Bain-backed software firm WHI pulls IPO after cyberattack",
+    "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor"
   ]
 }
