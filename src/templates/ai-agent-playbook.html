@@ -691,7 +691,8 @@
 5. **Scope Lock & 2-Fail Stop Rule:** Pause and ask before editing files outside BUILD.md. If a check fails twice, stop patching and rethink.
 6. **No Receipt, No Credit:** Never claim done without real command output or read-only skeptic approval.
 7. **Zero-Amnesia Handoff & Memory:** Update HANDOFF.md after major work, and append standing user corrections/preferences (1 line, max 40 lines) to MEMORY.md so the agent remembers next time.
-8. **Plain, Minimalist Writing (Feynman Tone):** Keep all text concise, direct, and free of jargon. Explain complex ideas in plain words with a short real-world analogy when helpful (or use /feynman).`,
+8. **Plain, Minimalist Writing (Feynman Tone):** Keep all text concise, direct, and free of jargon. Explain complex ideas in plain words with a short real-world analogy when helpful (or use /feynman).
+9. **Smallest Complete Change:** Check in order: Needed? -> In repo? -> Stdlib/native? -> Installed dep? -> 1-liner? -> Minimum code. Grep all callers before fixing shared functions. Tag shortcuts ('shortcut: <limit>, <when to upgrade>') and end big changes with 1 line on what wasn't checked.`,
         "agents/skeptic.md": `---
 name: skeptic
 description: Read-only verifier ("No receipt, no credit"). Checks cited file:line, re-runs tests, replies APPROVED or BOUNCED without editing files.
@@ -865,7 +866,8 @@ print("Open a new Antigravity chat — all rules, skeptic agent, and 3 locks are
 2. **Scope lock & 2-fail rule:** Ask before touching files outside BUILD.md. If a check fails twice, stop patching and rethink.
 3. **Token hygiene & memory:** Search before reading (only needed lines), save milestone state in HANDOFF.md, and append standing user corrections/preferences (max 40 lines) to MEMORY.md.
 4. **Read-only check ("No receipt, no credit"):** Use the read-only \`skeptic\` agent to verify cited file:line and re-run tests.
-5. **Plain, minimalist writing:** Keep all text concise, direct, and free of jargon.`,
+5. **Plain, minimalist writing:** Keep all text concise, direct, and free of jargon.
+6. **Smallest complete change:** Check Needed -> In repo -> Stdlib/native -> Installed dep -> Minimum code. Grep callers before bug fixes. Tag shortcuts ('shortcut: <limit>, <when to upgrade>') and note 1 line on anything unverified.`,
         ".claude/agents/skeptic.md": `---
 name: skeptic
 description: Read-only verifier. Inspects cited file:line, re-runs checks, replies APPROVED or BOUNCED without editing files.
