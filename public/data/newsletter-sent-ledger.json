@@ -110,7 +110,8 @@
     "unstructured",
     "memobase",
     "maid",
-    "RAGFlow"
+    "RAGFlow",
+    "yogurt"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -158,7 +159,8 @@
     "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
     "Sarvam AI's Vision for India's Sovereign AI Future: Cybersecurity, Frontier Models and Universal Basic Intelligence",
     "JNR Management Recognised in Forbes India DGEMS 2026 Select 200 for Cybersecurity Excellence",
-    "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More"
+    "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+    "From freezers shut down to crypto stolen: How AI is causing a cybersecurity crisis"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -267,6 +269,9 @@
     "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
     "Can Bitcoin Be Hacked? Quantum Computing, AI and the Real Risks",
     "Canadian cyber agency warned Thomson Reuters of possible hack by China in 2024",
-    "State Department payment tool shuts down after hack, sources say"
+    "State Department payment tool shuts down after hack, sources say",
+    "Nestlé probing cyberattack after hackers demand $80 million ransom",
+    "Cyber fraud: Former Haryana DGP releases survival guide from forthcoming book | India News",
+    "EXCLUSIVE: Chinese experts installed machinery at Iranian factory run by US-sanctioned aerospace firm, sources say"
   ]
 }
