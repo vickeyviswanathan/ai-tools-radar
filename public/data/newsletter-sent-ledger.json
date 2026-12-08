@@ -111,7 +111,8 @@
     "memobase",
     "maid",
     "RAGFlow",
-    "yogurt"
+    "yogurt",
+    "tesseract"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -160,7 +161,8 @@
     "Sarvam AI's Vision for India's Sovereign AI Future: Cybersecurity, Frontier Models and Universal Basic Intelligence",
     "JNR Management Recognised in Forbes India DGEMS 2026 Select 200 for Cybersecurity Excellence",
     "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
-    "From freezers shut down to crypto stolen: How AI is causing a cybersecurity crisis"
+    "From freezers shut down to crypto stolen: How AI is causing a cybersecurity crisis",
+    "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -272,6 +274,9 @@
     "State Department payment tool shuts down after hack, sources say",
     "Nestlé probing cyberattack after hackers demand $80 million ransom",
     "Cyber fraud: Former Haryana DGP releases survival guide from forthcoming book | India News",
-    "EXCLUSIVE: Chinese experts installed machinery at Iranian factory run by US-sanctioned aerospace firm, sources say"
+    "EXCLUSIVE: Chinese experts installed machinery at Iranian factory run by US-sanctioned aerospace firm, sources say",
+    "Crypto Hacks and Scams: Every Case and How to Stay Safe",
+    "India's space sector gets cybersecurity boost as CERT-In, SIA-India release joint guidelines",
+    "LG Energy Solution restarts 13 plants after cyberattack"
   ]
 }
