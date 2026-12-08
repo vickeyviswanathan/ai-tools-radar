@@ -38,7 +38,7 @@ const CYBER_SECURITY_KEYWORDS = [
   "zero-day", "vulnerability", "cve-", "exploit", "drained", "compromised",
   "digital arrest", "deepfake", "e-sim", "sim swap", "infostealer",
   "dark web", "cert-in", "cisa", "crypto heist",
-  "online fraud", "upi fraud", "apk", "botnet", "rce", "auth bypass", "backdoor", "flaw", "flaws"
+  "online fraud", "upi fraud", "apk", "botnet", "remote code execution", "auth bypass", "backdoor", "flaw", "flaws"
 ];
 
 // Colloquial "hack" ("shares a hack", "life hack", agriculture/solar "food security") & physical crime "hacked to death"
@@ -87,6 +87,7 @@ function isCyberRelevant(title) {
   if (COLLOQUIAL_HACK_OR_NON_CYBER_RE.test(lower)) return false;
   if (JUNK_NOISE_KEYWORDS.some(k => lower.includes(k))) return false;
   if (CYBER_SECURITY_KEYWORDS.some(k => lower.includes(k))) return true;
+  if (/\brce\b/i.test(lower)) return true;
   // Only allow bare "hack" or "hacks" when paired with genuine cyber/tech/financial/security context
   if (/\bhacks?\b/i.test(lower) && /\b(cyber|breach|data|bank|crypto|bitcoin|exchange|wallet|system|network|server|account|cloud|ai\b|software|app\b|firm|company|agency|government|cisa|cert-in|rbi|police|stolen|million|billion|crore|lakh|fridge|supermarket|iran|china|russia|korea|espionage)\b/i.test(lower)) {
     return true;
@@ -540,12 +541,22 @@ export async function getLiveCyberRss() {
   const clusterMap = new Map();
 
   for (const item of rawCandidatePool) {
-    // 1. Skip non-news (advice columns, PR listicles, how-tos, exam-prep blogs, non-English outlets)
+    const cleanTitleStr = (item.title || "").trim();
+    // 1. Skip short/stub headlines (<4 words or <22 chars, e.g. "CISA Malcolm") & non-news noise
     if (
+      cleanTitleStr.split(/\s+/).length < 4 ||
+      cleanTitleStr.length < 22 ||
       JUNK_TITLE_REGEX.test(item.title) ||
       JUNK_SOURCE_REGEX.test(`${item.source || ""} ${item.link || ""}`) ||
       NON_LATIN_SCRIPT_REGEX.test(`${item.title || ""} ${item.source || ""}`)
     ) {
+      continue;
+    }
+
+    // 1b. Enforce cyber-relevance across general wire/crypto/India feeds (blocks geopolitics/sanctions noise)
+    const srcCheck = (item.source || "").toLowerCase();
+    const isPureCyberWire = srcCheck.includes("bleeping") || srcCheck.includes("hacker news") || srcCheck.includes("cisa");
+    if (!isPureCyberWire && !isCyberRelevant(cleanTitleStr)) {
       continue;
     }
 

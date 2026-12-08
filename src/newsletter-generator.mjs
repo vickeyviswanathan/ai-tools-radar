@@ -106,7 +106,9 @@ function buildLeadContext(item) {
   const sector = item.entities || "Enterprise & Critical Infrastructure";
   const desk = item.sourceName || "Primary Security Desk";
   const root =
-    item.rootCause && !item.rootCause.includes("Verified reporting confirmed")
+    item.rootCause &&
+    !item.rootCause.includes("Verified reporting confirmed") &&
+    !item.rootCause.includes("Primary source reporting")
       ? item.rootCause
       : `Confirmed by ${desk}; security teams across ${sector} should assess exposure, review access controls, and monitor vendor advisories.`;
   return root;
@@ -226,8 +228,8 @@ export function generateDailyBriefing() {
   if (quickHits.length < 3) {
     for (const candidate of sortedThreats) {
       if (quickHits.length >= 3) break;
-      if (candidate.title === leadThreat.title) continue;
-      if (quickHits.some((picked) => picked.title === candidate.title)) continue;
+      if (isSimilarStory(candidate.title, leadThreat.title)) continue;
+      if (quickHits.some((picked) => isSimilarStory(candidate.title, picked.title))) continue;
       if (prevSentLeads.includes(candidate.title)) continue;
       quickHits.push(candidate);
     }
