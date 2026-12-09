@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-09",
+  "lastUpdatedDate": "2026-12-10",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -116,7 +116,8 @@
     "tesseract.js",
     "pdf oxide",
     "Dolphin",
-    "meilisearch"
+    "meilisearch",
+    "docling api"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -170,7 +171,8 @@
     "CISA Malcolm",
     "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
     "Megaport confirms five Latitude.sh servers breached, crypto wallets drained",
-    "Positive Technologies Brings Free Cybersecurity Conference to Goa as India's Digital Economy Passes One Billion Users"
+    "Positive Technologies Brings Free Cybersecurity Conference to Goa as India's Digital Economy Passes One Billion Users",
+    "International Cyber Fraud Racket Targeting US Citizens Busted in Bhubaneswar, 25 Arrested"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -295,6 +297,9 @@
     "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
     "Google's 21-second Bitcoin hack warning comes with a catch",
     "Supreme Court Tightens Rules for Banks Holding Cyber Fraud Money, Sets 48-Hour Deadline and 8 Percent Interest Penalty",
-    "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure"
+    "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
+    "NBC News working to restore an isolated editing environment after cyber incident, company says",
+    "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
+    "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian"
   ]
 }
