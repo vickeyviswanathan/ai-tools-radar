@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-08",
+  "lastUpdatedDate": "2026-12-09",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -113,7 +113,8 @@
     "RAGFlow",
     "yogurt",
     "tesseract",
-    "tesseract.js"
+    "tesseract.js",
+    "pdf oxide"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -164,7 +165,8 @@
     "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
     "From freezers shut down to crypto stolen: How AI is causing a cybersecurity crisis",
     "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
-    "CISA Malcolm"
+    "CISA Malcolm",
+    "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -280,6 +282,9 @@
     "Crypto Hacks and Scams: Every Case and How to Stay Safe",
     "India's space sector gets cybersecurity boost as CERT-In, SIA-India release joint guidelines",
     "LG Energy Solution restarts 13 plants after cyberattack",
-    "UIDAI Bug Bounty Program to Boost Aadhaar Cybersecurity"
+    "UIDAI Bug Bounty Program to Boost Aadhaar Cybersecurity",
+    "Delta Air Lines data breach - 430K Customer Records Exposed in Cyber Attack",
+    "Australia Post says hack exposes data of 5 million customers",
+    "MST Finance Exploit Drains $2.6M From PancakeSwap Pool on BNB Chain"
   ]
 }
