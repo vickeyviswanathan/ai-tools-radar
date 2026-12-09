@@ -115,7 +115,8 @@
     "tesseract",
     "tesseract.js",
     "pdf oxide",
-    "Dolphin"
+    "Dolphin",
+    "meilisearch"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -168,7 +169,8 @@
     "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
     "CISA Malcolm",
     "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
-    "Megaport confirms five Latitude.sh servers breached, crypto wallets drained"
+    "Megaport confirms five Latitude.sh servers breached, crypto wallets drained",
+    "Positive Technologies Brings Free Cybersecurity Conference to Goa as India's Digital Economy Passes One Billion Users"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -290,6 +292,9 @@
     "MST Finance Exploit Drains $2.6M From PancakeSwap Pool on BNB Chain",
     "Iran 'highly likely' behind global cyberattack that disrupted UK industrial firm",
     "Qualysec Technologies Achieves CERT-In Empanelment, Expands Cybersecurity Opportunities Across Indias Government and Enterprise Sectors",
-    "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root"
+    "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
+    "Google's 21-second Bitcoin hack warning comes with a catch",
+    "Supreme Court Tightens Rules for Banks Holding Cyber Fraud Money, Sets 48-Hour Deadline and 8 Percent Interest Penalty",
+    "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure"
   ]
 }
