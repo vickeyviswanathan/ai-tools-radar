@@ -114,7 +114,8 @@
     "yogurt",
     "tesseract",
     "tesseract.js",
-    "pdf oxide"
+    "pdf oxide",
+    "Dolphin"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -166,7 +167,8 @@
     "From freezers shut down to crypto stolen: How AI is causing a cybersecurity crisis",
     "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw",
     "CISA Malcolm",
-    "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack"
+    "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
+    "Megaport confirms five Latitude.sh servers breached, crypto wallets drained"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -285,6 +287,9 @@
     "UIDAI Bug Bounty Program to Boost Aadhaar Cybersecurity",
     "Delta Air Lines data breach - 430K Customer Records Exposed in Cyber Attack",
     "Australia Post says hack exposes data of 5 million customers",
-    "MST Finance Exploit Drains $2.6M From PancakeSwap Pool on BNB Chain"
+    "MST Finance Exploit Drains $2.6M From PancakeSwap Pool on BNB Chain",
+    "Iran 'highly likely' behind global cyberattack that disrupted UK industrial firm",
+    "Qualysec Technologies Achieves CERT-In Empanelment, Expands Cybersecurity Opportunities Across Indias Government and Enterprise Sectors",
+    "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root"
   ]
 }
