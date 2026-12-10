@@ -119,7 +119,8 @@
     "meilisearch",
     "docling api",
     "serviette",
-    "public-apis"
+    "public-apis",
+    "Frida"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -176,7 +177,8 @@
     "Positive Technologies Brings Free Cybersecurity Conference to Goa as India's Digital Economy Passes One Billion Users",
     "International Cyber Fraud Racket Targeting US Citizens Busted in Bhubaneswar, 25 Arrested",
     "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
-    "Binance Starts Moving Funds From Hacked Hot Wallet, Weeks After The $6.3 Billion Heist"
+    "Binance Starts Moving Funds From Hacked Hot Wallet, Weeks After The $6.3 Billion Heist",
+    "SBI denies website hacking claims after Pakistan-linked group alleges cyberattack"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -310,6 +312,9 @@
     "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
     "India's cybersecurity services market estimated to reach $21.29 billion in FY2026",
     "India's Cybersecurity Boom Gains Momentum, AI And Rising Cyber Threats To Drive $26.65 Billion Market By",
-    "Unemployment insurance websites down in several states after suspected cyberattack"
+    "Unemployment insurance websites down in several states after suspected cyberattack",
+    "Singapore's Changi Airport says data of 1.7 million passengers stolen in cyberattack",
+    "India arrests 49 in crackdown on cyber fraud network using fake Android apps across 8 states",
+    "A Staggering Number of AI Cyberattacks Are Hitting Right Now"
   ]
 }
