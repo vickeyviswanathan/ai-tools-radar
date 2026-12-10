@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "2a042a1ae6733268",
+    "hash": "e2089efb23d467ae",
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -12,7 +12,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "a6ce5ce7ed25c6a9",
+    "hash": "bdcf19025d2aa2fb",
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/compare/autogpt-vs-orca.html": {
@@ -276,11 +276,11 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "d21a690ffb4aa09c",
+    "hash": "c13ebaad677d1e1b",
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "2742c1f8b15e225c",
+    "hash": "a17f95c5bec043bd",
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/poster.html": {
@@ -747,6 +747,10 @@
     "hash": "5ccbd1ec514813d3",
     "lastmod": "2026-11-13"
   },
+  "https://cipherati.com/tools/dsh-go.html": {
+    "hash": "655505f6873f0fd4",
+    "lastmod": "2026-12-10"
+  },
   "https://cipherati.com/tools/duix-avatar.html": {
     "hash": "c6b1d7c151591231",
     "lastmod": "2026-11-13"
@@ -821,10 +825,6 @@
   },
   "https://cipherati.com/tools/giskard-oss.html": {
     "hash": "6b2a10a5867fc59a",
-    "lastmod": "2026-12-03"
-  },
-  "https://cipherati.com/tools/gogs.html": {
-    "hash": "d32470e7385b1884",
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/google-antigravity.html": {
@@ -1132,7 +1132,7 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "f53afdd57521321e",
+    "hash": "2909a1f3519dd400",
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
@@ -1192,8 +1192,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/opendataloader-pdf.html": {
-    "hash": "02e374d8e69e65f6",
-    "lastmod": "2026-11-13"
+    "hash": "fd25ebe91f6aa5ae",
+    "lastmod": "2026-12-10"
   },
   "https://cipherati.com/tools/openhands.html": {
     "hash": "d1c257186571f4e7",
@@ -1324,7 +1324,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "995775dac8fb2172",
+    "hash": "3d976236b08639e6",
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/tools/rea.html": {
@@ -1548,7 +1548,7 @@
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/tools/yft-design.html": {
-    "hash": "5bdf05711f103381",
+    "hash": "20405c7980fd31fa",
     "lastmod": "2026-12-10"
   },
   "https://cipherati.com/tools/yogurt.html": {

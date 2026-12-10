@@ -118,7 +118,8 @@
     "Dolphin",
     "meilisearch",
     "docling api",
-    "serviette"
+    "serviette",
+    "public-apis"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -174,7 +175,8 @@
     "Megaport confirms five Latitude.sh servers breached, crypto wallets drained",
     "Positive Technologies Brings Free Cybersecurity Conference to Goa as India's Digital Economy Passes One Billion Users",
     "International Cyber Fraud Racket Targeting US Citizens Busted in Bhubaneswar, 25 Arrested",
-    "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups"
+    "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+    "Binance Starts Moving Funds From Hacked Hot Wallet, Weeks After The $6.3 Billion Heist"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -305,6 +307,9 @@
     "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
     "Nagarbera Police Arrest Four in ₹30,000 SBI Cyber Fraud Case in Kamrup - The Sentinel",
     "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
-    "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access"
+    "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
+    "India's cybersecurity services market estimated to reach $21.29 billion in FY2026",
+    "India's Cybersecurity Boom Gains Momentum, AI And Rising Cyber Threats To Drive $26.65 Billion Market By",
+    "Unemployment insurance websites down in several states after suspected cyberattack"
   ]
 }
