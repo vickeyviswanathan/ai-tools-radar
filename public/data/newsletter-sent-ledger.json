@@ -117,7 +117,8 @@
     "pdf oxide",
     "Dolphin",
     "meilisearch",
-    "docling api"
+    "docling api",
+    "serviette"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -172,7 +173,8 @@
     "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
     "Megaport confirms five Latitude.sh servers breached, crypto wallets drained",
     "Positive Technologies Brings Free Cybersecurity Conference to Goa as India's Digital Economy Passes One Billion Users",
-    "International Cyber Fraud Racket Targeting US Citizens Busted in Bhubaneswar, 25 Arrested"
+    "International Cyber Fraud Racket Targeting US Citizens Busted in Bhubaneswar, 25 Arrested",
+    "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -300,6 +302,9 @@
     "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
     "NBC News working to restore an isolated editing environment after cyber incident, company says",
     "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
-    "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian"
+    "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
+    "Nagarbera Police Arrest Four in ₹30,000 SBI Cyber Fraud Case in Kamrup - The Sentinel",
+    "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
+    "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access"
   ]
 }
