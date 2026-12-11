@@ -123,7 +123,8 @@
     "Frida",
     "marker",
     "ludwig",
-    "Kiln"
+    "Kiln",
+    "LongMemory"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -184,7 +185,8 @@
     "SBI denies website hacking claims after Pakistan-linked group alleges cyberattack",
     "Ledger Legacy Firmware Suspected of Leaking Taproot Private Keys; Multiple Bitcoin Addresses Drained",
     "Bitcoin May Have to Freeze Satoshi's $52 Billion Fortune to Outrun Quantum Hackers",
-    "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data"
+    "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+    "NITI Aayog to seek RBI, SEBI and TRAI intervention on quantum cybersecurity risks"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -330,6 +332,9 @@
     "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
     "675 SIM cards, just 3 phones: 61 held in pan-India cyber fraud racket",
     "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
-    "Global data breach exposes passport information of PM Modi, other world leaders"
+    "Global data breach exposes passport information of PM Modi, other world leaders",
+    "UK Urgently Investigates Potential Passport Data Breach Linked to Prince Harry and Meghan: 15 outlets compared",
+    "AI could reshape India's cybersecurity jobs, threaten entry-level hiring: Report",
+    "Fake Cloudflare Hack Sends Company Shares Down 10% - What Does Bitcoin Have to Do With It?"
   ]
 }
