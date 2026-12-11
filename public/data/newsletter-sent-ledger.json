@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-11",
+  "lastUpdatedDate": "2026-12-12",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -122,7 +122,8 @@
     "public-apis",
     "Frida",
     "marker",
-    "ludwig"
+    "ludwig",
+    "Kiln"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -182,7 +183,8 @@
     "Binance Starts Moving Funds From Hacked Hot Wallet, Weeks After The $6.3 Billion Heist",
     "SBI denies website hacking claims after Pakistan-linked group alleges cyberattack",
     "Ledger Legacy Firmware Suspected of Leaking Taproot Private Keys; Multiple Bitcoin Addresses Drained",
-    "Bitcoin May Have to Freeze Satoshi's $52 Billion Fortune to Outrun Quantum Hackers"
+    "Bitcoin May Have to Freeze Satoshi's $52 Billion Fortune to Outrun Quantum Hackers",
+    "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -325,6 +327,9 @@
     "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw",
     "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
     "61, Including 4 Bank Staff, Arrested In Cyber Fraud Crackdown In Hyderabad",
-    "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates"
+    "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
+    "675 SIM cards, just 3 phones: 61 held in pan-India cyber fraud racket",
+    "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+    "Global data breach exposes passport information of PM Modi, other world leaders"
   ]
 }
