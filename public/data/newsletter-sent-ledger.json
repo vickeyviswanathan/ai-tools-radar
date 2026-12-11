@@ -121,7 +121,8 @@
     "serviette",
     "public-apis",
     "Frida",
-    "marker"
+    "marker",
+    "ludwig"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -180,7 +181,8 @@
     "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
     "Binance Starts Moving Funds From Hacked Hot Wallet, Weeks After The $6.3 Billion Heist",
     "SBI denies website hacking claims after Pakistan-linked group alleges cyberattack",
-    "Ledger Legacy Firmware Suspected of Leaking Taproot Private Keys; Multiple Bitcoin Addresses Drained"
+    "Ledger Legacy Firmware Suspected of Leaking Taproot Private Keys; Multiple Bitcoin Addresses Drained",
+    "Bitcoin May Have to Freeze Satoshi's $52 Billion Fortune to Outrun Quantum Hackers"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -320,6 +322,9 @@
     "A Staggering Number of AI Cyberattacks Are Hitting Right Now",
     "Ransomware attacks now hit 31 victims a day",
     "Foreign adversary hacked two US Cyber Command networks, NBC reports",
-    "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw"
+    "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw",
+    "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
+    "61, Including 4 Bank Staff, Arrested In Cyber Fraud Crackdown In Hyderabad",
+    "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates"
   ]
 }
