@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-10",
+  "lastUpdatedDate": "2026-12-11",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -120,7 +120,8 @@
     "docling api",
     "serviette",
     "public-apis",
-    "Frida"
+    "Frida",
+    "marker"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -178,7 +179,8 @@
     "International Cyber Fraud Racket Targeting US Citizens Busted in Bhubaneswar, 25 Arrested",
     "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
     "Binance Starts Moving Funds From Hacked Hot Wallet, Weeks After The $6.3 Billion Heist",
-    "SBI denies website hacking claims after Pakistan-linked group alleges cyberattack"
+    "SBI denies website hacking claims after Pakistan-linked group alleges cyberattack",
+    "Ledger Legacy Firmware Suspected of Leaking Taproot Private Keys; Multiple Bitcoin Addresses Drained"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -315,6 +317,9 @@
     "Unemployment insurance websites down in several states after suspected cyberattack",
     "Singapore's Changi Airport says data of 1.7 million passengers stolen in cyberattack",
     "India arrests 49 in crackdown on cyber fraud network using fake Android apps across 8 states",
-    "A Staggering Number of AI Cyberattacks Are Hitting Right Now"
+    "A Staggering Number of AI Cyberattacks Are Hitting Right Now",
+    "Ransomware attacks now hit 31 victims a day",
+    "Foreign adversary hacked two US Cyber Command networks, NBC reports",
+    "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw"
   ]
 }
