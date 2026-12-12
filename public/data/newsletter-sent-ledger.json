@@ -124,7 +124,8 @@
     "marker",
     "ludwig",
     "Kiln",
-    "LongMemory"
+    "LongMemory",
+    "memvid"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -186,7 +187,8 @@
     "Ledger Legacy Firmware Suspected of Leaking Taproot Private Keys; Multiple Bitcoin Addresses Drained",
     "Bitcoin May Have to Freeze Satoshi's $52 Billion Fortune to Outrun Quantum Hackers",
     "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
-    "NITI Aayog to seek RBI, SEBI and TRAI intervention on quantum cybersecurity risks"
+    "NITI Aayog to seek RBI, SEBI and TRAI intervention on quantum cybersecurity risks",
+    "CBI conducts searches across 9 states; 3 held for AI-enabled cyberattack on a FinTech firm"
   ],
   "sentQuickHitTitles": [
     "Lighter Crypto Exchange Traders Hacked: Keys Computed From Public Signatures, $5M Returned",
@@ -335,6 +337,9 @@
     "Global data breach exposes passport information of PM Modi, other world leaders",
     "UK Urgently Investigates Potential Passport Data Breach Linked to Prince Harry and Meghan: 15 outlets compared",
     "AI could reshape India's cybersecurity jobs, threaten entry-level hiring: Report",
-    "Fake Cloudflare Hack Sends Company Shares Down 10% - What Does Bitcoin Have to Do With It?"
+    "Fake Cloudflare Hack Sends Company Shares Down 10% - What Does Bitcoin Have to Do With It?",
+    "Solana DeFi Protocol Hylo Loses $9.86M in Flash Loan Exploit",
+    "Maryland declares emergency after cyberattack shuts unemployment insurance system",
+    "Users reportedly exploit XBT Bitcoin fork via Coinbase, claiming $2 million in coins"
   ]
 }

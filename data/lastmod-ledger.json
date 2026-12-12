@@ -1,7 +1,7 @@
 {
   "https://cipherati.com/": {
-    "hash": "f2e03fb0f0c6936f",
-    "lastmod": "2026-12-11"
+    "hash": "285c0dbff04f4587",
+    "lastmod": "2026-12-12"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
     "hash": "51ad5c044f4a2925",
@@ -12,8 +12,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "8c2942dfe4d073b4",
-    "lastmod": "2026-12-11"
+    "hash": "6b7fcf399a34a5c1",
+    "lastmod": "2026-12-12"
   },
   "https://cipherati.com/compare/autogpt-vs-orca.html": {
     "hash": "dc67a08c4297041e",
@@ -276,12 +276,12 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "0a8a7683606b6853",
-    "lastmod": "2026-12-11"
+    "hash": "07cb30d806c80dc6",
+    "lastmod": "2026-12-12"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "ef0ce9750ccbfe93",
-    "lastmod": "2026-12-11"
+    "hash": "d4dcc7d424c8c60e",
+    "lastmod": "2026-12-12"
   },
   "https://cipherati.com/poster.html": {
     "hash": "0dacff9eac90c1f9",
@@ -620,8 +620,8 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "7502e802f63b7c6e",
-    "lastmod": "2026-12-11"
+    "hash": "ecc31585e1ddb94d",
+    "lastmod": "2026-12-12"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
     "hash": "1605d8770d18fc73",
@@ -1026,10 +1026,6 @@
   "https://cipherati.com/tools/longmemory.html": {
     "hash": "a362866bb0f8847b",
     "lastmod": "2026-11-13"
-  },
-  "https://cipherati.com/tools/ltx-2-3-10eros-image-to-video.html": {
-    "hash": "7f153dc57a2279de",
-    "lastmod": "2026-12-11"
   },
   "https://cipherati.com/tools/ludwig.html": {
     "hash": "9c68b8c672cf0931",
@@ -1448,8 +1444,8 @@
     "lastmod": "2026-12-11"
   },
   "https://cipherati.com/tools/trendradar.html": {
-    "hash": "a605cc4814639f49",
-    "lastmod": "2026-12-11"
+    "hash": "190f8d379ba926d2",
+    "lastmod": "2026-12-12"
   },
   "https://cipherati.com/tools/trivy.html": {
     "hash": "079997c20adde102",
