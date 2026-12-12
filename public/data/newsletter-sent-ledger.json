@@ -126,7 +126,8 @@
     "Kiln",
     "LongMemory",
     "memvid",
-    "extractous"
+    "extractous",
+    "liteparse"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -190,12 +191,10 @@
     "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
     "NITI Aayog to seek RBI, SEBI and TRAI intervention on quantum cybersecurity risks",
     "CBI conducts searches across 9 states; 3 held for AI-enabled cyberattack on a FinTech firm",
-    "Cloudflare denies it has been hacked after cryptobros spread rumors online"
+    "Cloudflare denies it has been hacked after cryptobros spread rumors online",
+    "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access"
   ],
   "sentQuickHitTitles": [
-    "America's spy agency goes dark: NSA's classified internal network goes down; no cyberattack evidence yet",
-    "Lighter Reopens Withdrawals, Hands 5 Million USDC Back to Drained Trader",
-    "Hackers behind record Binance breach move $63 million in ether following DOJ seizures",
     "Delhi Police busts Rs 2 crore 'digital arrest' cyber fraud; three arrested",
     "A Hacker Who Stole $270 Million Is Moving It Into Tornado Cash. Can Stolen Crypto Ever Be Recovered?",
     "RBI asks lenders to tighten API security amid rising cyberattack risks",
@@ -342,6 +341,9 @@
     "Users reportedly exploit XBT Bitcoin fork via Coinbase, claiming $2 million in coins",
     "CBI launches pan-India crackdown on AI-enabled fintech cyber fraud, arrests three in nine-state raids",
     "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
-    "India Reaches Out To Nigerian Government To Trace PM Modi's Visa Data Breach"
+    "India Reaches Out To Nigerian Government To Trace PM Modi's Visa Data Breach",
+    "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
+    "Cybersecurity gaps expose weak links across India's automotive supply chain",
+    "Data breach hits European airlines including Ryanair and Wizz Air"
   ]
 }
