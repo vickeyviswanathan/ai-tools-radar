@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-12",
+  "lastUpdatedDate": "2026-12-13",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -127,7 +127,8 @@
     "LongMemory",
     "memvid",
     "extractous",
-    "liteparse"
+    "liteparse",
+    "transformers"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -192,12 +193,10 @@
     "NITI Aayog to seek RBI, SEBI and TRAI intervention on quantum cybersecurity risks",
     "CBI conducts searches across 9 states; 3 held for AI-enabled cyberattack on a FinTech firm",
     "Cloudflare denies it has been hacked after cryptobros spread rumors online",
-    "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access"
+    "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
+    "UK Atomic Energy Authority hit by cyber incident"
   ],
   "sentQuickHitTitles": [
-    "Delhi Police busts Rs 2 crore 'digital arrest' cyber fraud; three arrested",
-    "A Hacker Who Stole $270 Million Is Moving It Into Tornado Cash. Can Stolen Crypto Ever Be Recovered?",
-    "RBI asks lenders to tighten API security amid rising cyberattack risks",
     "As cyberattack hits European Commission, FBI's AI tool warning in focus",
     "Equinor says cyberattack still ongoing but output unaffected",
     "43 Soldiers Re-Enlisted In The Army In Exchange For Time Off To Play Grand Theft Auto 6: 'I'm All About The Heist'",
@@ -344,6 +343,9 @@
     "India Reaches Out To Nigerian Government To Trace PM Modi's Visa Data Breach",
     "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
     "Cybersecurity gaps expose weak links across India's automotive supply chain",
-    "Data breach hits European airlines including Ryanair and Wizz Air"
+    "Data breach hits European airlines including Ryanair and Wizz Air",
+    "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
+    "Hylo offers 10% bounty after exploit burns 9.86M hyUSD",
+    "Odisha Partners with SEBI to Launch 'Project Jagrook' Against Cyber Fraud"
   ]
 }
