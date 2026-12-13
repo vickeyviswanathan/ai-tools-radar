@@ -129,7 +129,8 @@
     "extractous",
     "liteparse",
     "transformers",
-    "weaviate"
+    "weaviate",
+    "xiaoyaosearch"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -196,12 +197,10 @@
     "Cloudflare denies it has been hacked after cryptobros spread rumors online",
     "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
     "UK Atomic Energy Authority hit by cyber incident",
-    "Binance sees outflows stabilising as exchange returns online after $6.3 billion heist"
+    "Binance sees outflows stabilising as exchange returns online after $6.3 billion heist",
+    "India-Canada CEPA to expand cooperation in AI, quantum and cybersecurity"
   ],
   "sentQuickHitTitles": [
-    "Hard Lessons To Learn From Crypto Heist",
-    "WhatsApp Patches 3 Security Flaws, Including Android Bug Suspected of Use in Scams",
-    "Bazuka Android Malware Uses Fake Screen Overlays to Hide Credential Theft and Device Control",
     "XMR1 Hack News Today: Did a Deleted Server Hold the Stolen Key?",
     "FBI's criminal database hacked in another cyberattack targeting the agency: Report",
     "How a group-chat crypto scam drained $37M from Americans",
@@ -348,6 +347,9 @@
     "Odisha Partners with SEBI to Launch 'Project Jagrook' Against Cyber Fraud",
     "Nationwide operation against cyber fraud on NBFCs: IFSO, Delhi Police arrest 41; Rs 27 crore frozen",
     "Reflect pauses eHYUSD market after $9.86 million exploit",
-    "Bitcoin Developer Warns of Private Key Hack Risk by 2027"
+    "Bitcoin Developer Warns of Private Key Hack Risk by 2027",
+    "Ledger says private key flaw in eight apps drained some Bitcoin Taproot accounts",
+    "₹26 Crore AI Cyberattack on Fintech Firm: CBI Raids 9 State…",
+    "CBI conducts raids across 9 states in AI-enabled cyberattack case, arrests 3"
   ]
 }
