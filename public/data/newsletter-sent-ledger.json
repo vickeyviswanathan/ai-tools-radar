@@ -128,7 +128,8 @@
     "memvid",
     "extractous",
     "liteparse",
-    "transformers"
+    "transformers",
+    "weaviate"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -194,12 +195,10 @@
     "CBI conducts searches across 9 states; 3 held for AI-enabled cyberattack on a FinTech firm",
     "Cloudflare denies it has been hacked after cryptobros spread rumors online",
     "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access",
-    "UK Atomic Energy Authority hit by cyber incident"
+    "UK Atomic Energy Authority hit by cyber incident",
+    "Binance sees outflows stabilising as exchange returns online after $6.3 billion heist"
   ],
   "sentQuickHitTitles": [
-    "As cyberattack hits European Commission, FBI's AI tool warning in focus",
-    "Equinor says cyberattack still ongoing but output unaffected",
-    "43 Soldiers Re-Enlisted In The Army In Exchange For Time Off To Play Grand Theft Auto 6: 'I'm All About The Heist'",
     "Hard Lessons To Learn From Crypto Heist",
     "WhatsApp Patches 3 Security Flaws, Including Android Bug Suspected of Use in Scams",
     "Bazuka Android Malware Uses Fake Screen Overlays to Hide Credential Theft and Device Control",
@@ -346,6 +345,9 @@
     "Data breach hits European airlines including Ryanair and Wizz Air",
     "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
     "Hylo offers 10% bounty after exploit burns 9.86M hyUSD",
-    "Odisha Partners with SEBI to Launch 'Project Jagrook' Against Cyber Fraud"
+    "Odisha Partners with SEBI to Launch 'Project Jagrook' Against Cyber Fraud",
+    "Nationwide operation against cyber fraud on NBFCs: IFSO, Delhi Police arrest 41; Rs 27 crore frozen",
+    "Reflect pauses eHYUSD market after $9.86 million exploit",
+    "Bitcoin Developer Warns of Private Key Hack Risk by 2027"
   ]
 }
