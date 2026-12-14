@@ -131,7 +131,8 @@
     "transformers",
     "weaviate",
     "xiaoyaosearch",
-    "langfuse"
+    "langfuse",
+    "airllm"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -200,12 +201,10 @@
     "UK Atomic Energy Authority hit by cyber incident",
     "Binance sees outflows stabilising as exchange returns online after $6.3 billion heist",
     "India-Canada CEPA to expand cooperation in AI, quantum and cybersecurity",
-    "Senior Citizen Loses Rs 1.37 Crore In Cyber Fraud, Bombay High Court Seeks Report Involving ICICI, Yes, Three More Banks And Jio MD"
+    "Senior Citizen Loses Rs 1.37 Crore In Cyber Fraud, Bombay High Court Seeks Report Involving ICICI, Yes, Three More Banks And Jio MD",
+    "Bank network outage or cyberattack? How to stay prepared and protect your money"
   ],
   "sentQuickHitTitles": [
-    "How a group-chat crypto scam drained $37M from Americans",
-    "Researchers Demonstrate Ghostscript Sandbox-Escape RCE via Crafted File Uploads in Popular Apps",
-    "AI Finds Bitcoin Core Security Flaw That Could Temporarily Freeze Nodes",
     "India's cyber security agency Cert-IN flags payment fraud in govt-linked platforms",
     "One cyberattack, thousands of claims: Could a cloud outage overwhelm India's insurance industry?",
     "Chainflip Hack : $12M Stolen In Bitcoin, Ethereum And Stablecoins, 10% Bounty Offered",
@@ -352,6 +351,9 @@
     "₹26 Crore AI Cyberattack on Fintech Firm: CBI Raids 9 State…",
     "CBI conducts raids across 9 states in AI-enabled cyberattack case, arrests 3",
     "UK nuclear agency hit by major cyber incident as it's forced to close systems - www.the",
-    "Delhi Lt Governor Meets Maryland Counterpart, Discusses AI, Cybersecurity"
+    "Delhi Lt Governor Meets Maryland Counterpart, Discusses AI, Cybersecurity",
+    "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+    "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+    "CBI arrests three people over ₹26 crore fintech cyberattack"
   ]
 }
