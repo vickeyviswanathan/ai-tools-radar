@@ -133,7 +133,8 @@
     "xiaoyaosearch",
     "langfuse",
     "airllm",
-    "llmfit"
+    "llmfit",
+    "axolotl"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -204,12 +205,10 @@
     "India-Canada CEPA to expand cooperation in AI, quantum and cybersecurity",
     "Senior Citizen Loses Rs 1.37 Crore In Cyber Fraud, Bombay High Court Seeks Report Involving ICICI, Yes, Three More Banks And Jio MD",
     "Bank network outage or cyberattack? How to stay prepared and protect your money",
-    "Crypto hacks hit a record of nearly $9 billion in 2026 as AI speeds up attacks"
+    "Crypto hacks hit a record of nearly $9 billion in 2026 as AI speeds up attacks",
+    "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More"
   ],
   "sentQuickHitTitles": [
-    "RBI discusses with NBFCs, HFCs the need to strengthen cybersecurity, manage IT risks and fair practices better",
-    "Hackers Exploit N-able MailAssure Flaw While AI Agents Exploit MONAI Label Zero-Day",
-    "US sues to seize $1.1 billion in crypto stolen by North Korean hackers",
     "Crypto trader Ansem says his wallet was hacked as $2 million in memecoins were sold",
     "'Digital Dacoity': CJI Surya Kant Warns Courts Against Emerging AI Threats, Cyber Fraud",
     "RBI governor asks NBFCs and housing finance companies to strengthen cybersecurity oversight",
@@ -356,6 +355,9 @@
     "CBI arrests three people over ₹26 crore fintech cyberattack",
     "From $285M Exploit to Shutdown: Drift Winds Down Velocity Exchange",
     "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
-    "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS"
+    "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
+    "Multinational operation disrupts Akira ransomware group, police say",
+    "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows",
+    "81 US agencies hit by AI hack exploiting Microsoft vulnerability - what we know"
   ]
 }
