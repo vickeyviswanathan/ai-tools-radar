@@ -132,7 +132,8 @@
     "weaviate",
     "xiaoyaosearch",
     "langfuse",
-    "airllm"
+    "airllm",
+    "llmfit"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -202,12 +203,10 @@
     "Binance sees outflows stabilising as exchange returns online after $6.3 billion heist",
     "India-Canada CEPA to expand cooperation in AI, quantum and cybersecurity",
     "Senior Citizen Loses Rs 1.37 Crore In Cyber Fraud, Bombay High Court Seeks Report Involving ICICI, Yes, Three More Banks And Jio MD",
-    "Bank network outage or cyberattack? How to stay prepared and protect your money"
+    "Bank network outage or cyberattack? How to stay prepared and protect your money",
+    "Crypto hacks hit a record of nearly $9 billion in 2026 as AI speeds up attacks"
   ],
   "sentQuickHitTitles": [
-    "India's cyber security agency Cert-IN flags payment fraud in govt-linked platforms",
-    "One cyberattack, thousands of claims: Could a cloud outage overwhelm India's insurance industry?",
-    "Chainflip Hack : $12M Stolen In Bitcoin, Ethereum And Stablecoins, 10% Bounty Offered",
     "RBI discusses with NBFCs, HFCs the need to strengthen cybersecurity, manage IT risks and fair practices better",
     "Hackers Exploit N-able MailAssure Flaw While AI Agents Exploit MONAI Label Zero-Day",
     "US sues to seize $1.1 billion in crypto stolen by North Korean hackers",
@@ -354,6 +353,9 @@
     "Delhi Lt Governor Meets Maryland Counterpart, Discusses AI, Cybersecurity",
     "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
     "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
-    "CBI arrests three people over ₹26 crore fintech cyberattack"
+    "CBI arrests three people over ₹26 crore fintech cyberattack",
+    "From $285M Exploit to Shutdown: Drift Winds Down Velocity Exchange",
+    "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
+    "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS"
   ]
 }
