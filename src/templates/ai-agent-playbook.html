@@ -502,7 +502,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs pt-2 border-t border-slate-200/70">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs pt-2 border-t border-slate-200/70">
           <div class="glass-card rounded-2xl p-4 space-y-1">
             <div class="font-bold text-slate-950">Search before reading</div>
             <p class="text-slate-600 leading-relaxed">Find the exact line first instead of loading whole large files.</p>
@@ -514,6 +514,10 @@
           <div class="glass-card rounded-2xl p-4 space-y-1">
             <div class="font-bold text-slate-950">Ask before adding files</div>
             <p class="text-slate-600 leading-relaxed">Pause and ask before changing any file outside the agreed plan.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-1">
+            <div class="font-bold text-slate-950">Less is More UI/UX</div>
+            <p class="text-slate-600 leading-relaxed">Every UI build audits first: 1 clear primary action, minimum clicks, WCAG 2.2 AA, and balanced DPDP consent.</p>
           </div>
         </div>
       </div>
@@ -558,7 +562,7 @@
               <div class="font-bold text-slate-950">How to use this in 60 seconds</div>
               <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong>.</div>
               <div><strong>2.</strong> Run <code>python install_cipherati_agent.py</code> — installs rules, read-only checker, link learner, and all 3 automatic locks.</div>
-              <div><strong>3.</strong> Open a new chat and start big tasks with: <em>“Write BUILD.md first.”</em></div>
+              <div><strong>3.</strong> Open a new chat — tiny tweaks run directly; big or unclear tasks ask 2–4 questions and write <code>BUILD.md</code> first automatically.</div>
             </div>
           </div>
 
@@ -692,7 +696,8 @@
 6. **No Receipt, No Credit:** Never claim done without real command output or read-only skeptic approval.
 7. **Zero-Amnesia Handoff & Memory:** Update HANDOFF.md after major work, and append standing user corrections/preferences (1 line, max 40 lines) to MEMORY.md so the agent remembers next time.
 8. **Plain, Minimalist Writing (Feynman Tone):** Keep all text concise, direct, and free of jargon. Explain complex ideas in plain words with a short real-world analogy when helpful (or use /feynman).
-9. **Smallest Complete Change:** Check in order: Needed? -> In repo? -> Stdlib/native? -> Installed dep? -> 1-liner? -> Minimum code. Grep all callers before fixing shared functions. Tag shortcuts ('shortcut: <limit>, <when to upgrade>') and end big changes with 1 line on what wasn't checked.`,
+9. **Smallest Complete Change:** Check in order: Needed? -> In repo? -> Stdlib/native? -> Installed dep? -> 1-liner? -> Minimum code. Grep all callers before fixing shared functions. Tag shortcuts ('shortcut: <limit>, <when to upgrade>') and end big changes with 1 line on what wasn't checked.
+10. **Less is More UI/UX Default (All UI & Workflows):** Load and enforce \`less-is-more-ux\` on every UI/workflow build, redesign, or audit: mini-audit first, 1 dominant primary action per screen, minimum fields/clicks, plain language, visible loading/empty/success/error states, WCAG 2.2 AA, balanced India DPDP Act 2023 consent, evidence-labelled claims, and acceptance gate.`,
         "agents/skeptic.md": `---
 name: skeptic
 description: Read-only verifier ("No receipt, no credit"). Checks cited file:line, re-runs tests, replies APPROVED or BOUNCED without editing files.
@@ -744,6 +749,19 @@ description: Explain any codebase, bug, architecture, PDF, or security finding u
 2. Everyday analogy (1 concrete real-life comparison).
 3. How it works (3-4 short numbered steps).
 4. What breaks / why it matters (1 practical takeaway).`,
+        "skills/less-is-more-ux/SKILL.md": `---
+name: less-is-more-ux
+description: Less is More UI/UX methodology. Use whenever auditing, redesigning, or building any user interface or workflow for intuitive, minimalist, zero-training usability. Audits first; produces evidence-based findings or simplified implementations.
+---
+
+# Less is More UI/UX
+
+Goal: a first-time user completes core tasks without training or help. Hide engineering complexity, never necessary functionality. Simple for the user, sophisticated underneath.
+
+- Modes: AUDIT (read code & run app, do not change code unless asked) | BUILD (mini-audit first, reuse existing components/tokens, implement & test).
+- Rules: (1) 1 dominant primary action per screen, (2) minimum fields/clicks/typing (prefill/default/suggest), (3) plain language & labelled icons, (4) progressive disclosure, (5) prevent errors (undo for reversible; proportionate confirm for irreversible), (6) visible loading/empty/success/error states with next steps, (7) consistent UI & contextual help over onboarding tours, (8) rethink responsive layout, (9) WCAG 2.2 AA baseline, (10) never colour alone; minimal is not stripped.
+- Privacy (India DPDP Act 2023): plain itemised purpose notices, visually balanced Accept/Decline, no preselected/bundled consent, easy withdrawal, verifiable parental consent (<18), flag for legal counsel.
+- Evidence & Acceptance: label claims as verified/observed/inferred/assumed; never claim unrun tests; ship only when critical flows, recovery, accessibility, privacy, tests, and validation gaps pass.`,
         "MEMORY.md": `# Persistent Preferences & Lessons (Max 40 lines)
 # Append 1-line rules whenever the user corrects a mistake or states a standing preference.`,
         "hooks.json": JSON.stringify({
@@ -867,7 +885,8 @@ print("Open a new Antigravity chat — all rules, skeptic agent, and 3 locks are
 3. **Token hygiene & memory:** Search before reading (only needed lines), save milestone state in HANDOFF.md, and append standing user corrections/preferences (max 40 lines) to MEMORY.md.
 4. **Read-only check ("No receipt, no credit"):** Use the read-only \`skeptic\` agent to verify cited file:line and re-run tests.
 5. **Plain, minimalist writing:** Keep all text concise, direct, and free of jargon.
-6. **Smallest complete change:** Check Needed -> In repo -> Stdlib/native -> Installed dep -> Minimum code. Grep callers before bug fixes. Tag shortcuts ('shortcut: <limit>, <when to upgrade>') and note 1 line on anything unverified.`,
+6. **Smallest complete change:** Check Needed -> In repo -> Stdlib/native -> Installed dep -> Minimum code. Grep callers before bug fixes. Tag shortcuts ('shortcut: <limit>, <when to upgrade>') and note 1 line on anything unverified.
+7. **Less is More UI/UX default:** For any UI or workflow build/redesign, mini-audit first: 1 dominant primary action per screen, minimum clicks/fields, plain language, visible loading/empty/success/error states, WCAG 2.2 AA, balanced India DPDP Act 2023 consent, and evidence-labelled claims.`,
         ".claude/agents/skeptic.md": `---
 name: skeptic
 description: Read-only verifier. Inspects cited file:line, re-runs checks, replies APPROVED or BOUNCED without editing files.
@@ -892,7 +911,8 @@ sys.exit(0)`,
         "HANDOFF.md": `# Handoff Note\n- Goal & status:\n- Key files & launch:\n- Decisions:\n- Checks run & results:\n- Next step:`,
         "MEMORY.md": `# Persistent Preferences & Lessons (Max 40 lines)\n# Append 1-line rules whenever the user corrects a mistake or states a standing preference.`,
         ".claude/commands/cipherati.md": `# /cipherati\nSize the job first: small tweak -> edit + 1 check; big/unclear -> ask 2-4 questions with defaults, write BUILD.md (OWNS, NEVER, DONE WHEN), wait for Go, verify via read-only skeptic, and save HANDOFF.md.`,
-        ".claude/commands/feynman.md": `# /feynman\nExplain $ARGUMENTS in 4 crisp parts: 1) What it is (1 plain sentence), 2) Everyday analogy, 3) How it works (3-4 steps), 4) What breaks / why it matters.`
+        ".claude/commands/feynman.md": `# /feynman\nExplain $ARGUMENTS in 4 crisp parts: 1) What it is (1 plain sentence), 2) Everyday analogy, 3) How it works (3-4 steps), 4) What breaks / why it matters.`,
+        ".claude/commands/less-is-more-ux.md": `# /less-is-more-ux\nAudit or build $ARGUMENTS for zero-training usability: mini-audit first, 1 dominant primary action per screen, minimum fields/clicks, plain language, visible loading/empty/success/error states, WCAG 2.2 AA, balanced India DPDP Act 2023 consent, and evidence-labelled findings (verified/observed/inferred/assumed).`
       };
       return `#!/usr/bin/env python3
 """One-command installer for Claude Code (CLAUDE.md + read-only skeptic + secret hook + templates)."""
@@ -920,18 +940,19 @@ print(f"Installed full Claude Code setup in: {BASE}")
         mime: "text/x-python;charset=utf-8",
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
           <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong>.</div>
-          <div><strong>2.</strong> Run <code>python install_cipherati_agent.py</code> — installs rules, skeptic, link learner, and all 3 locks.</div>
-          <div><strong>3.</strong> Open a new chat and start big tasks with: <em>“Write BUILD.md first.”</em></div>`,
+          <div><strong>2.</strong> Run <code>python install_cipherati_agent.py</code> — installs rules, skeptic, link learner, Less is More UI/UX, and all 3 locks.</div>
+          <div><strong>3.</strong> Open a new chat — tiny tweaks run directly; big or unclear tasks ask 2–4 questions and write <code>BUILD.md</code> first automatically.</div>`,
         getDownload: buildAntigravityInstaller,
         code: `# Cipherati Agent Skill by Vivek (Full Antigravity Plugin)
 # Run: python install_cipherati_agent.py
 
 Installs automatically into ~/.gemini/config/plugins/cipherati-agent/:
-  • plugin.json + rules/AGENTS.md   (5-mode sizer incl. /goal + Feynman tone)
+  • plugin.json + rules/AGENTS.md   (5-mode sizer, Feynman tone, Less is More UX)
   • agents/skeptic.md               (read-only checker, cannot edit code)
-  • skills/cipherati/SKILL.md (BUILD.md & HANDOFF.md workflow)
+  • skills/cipherati/SKILL.md       (BUILD.md & HANDOFF.md workflow)
   • skills/distill-source/SKILL.md  (reads nested links, filters hype)
   • skills/feynman/SKILL.md         (/feynman 4-part plain explainer)
+  • skills/less-is-more-ux/SKILL.md (Less is More UI/UX default for all UI builds)
   • hooks.json + 3 Python locks:
       1. session_boot.py            (auto-loads MEMORY.md + HANDOFF.md + BUILD.md)
       2. pre_tool_shield.py         (blocks leaked keys & NEVER files)
@@ -957,7 +978,7 @@ Creates:
   • .claude/agents/skeptic.md        (read-only verifier, no edit tools)
   • .claude/hooks/pre_tool_shield.py (blocks leaked API keys)
   • .claude/settings.json            (wires hook on Write/Edit)
-  • .claude/commands/cipherati.md    (/cipherati & /feynman slash commands)
+  • .claude/commands/                (/cipherati, /feynman & /less-is-more-ux)
   • BUILD.md, HANDOFF.md, MEMORY.md  (ticket + session & preference memory)`
       },
       cursor: {
@@ -982,7 +1003,8 @@ alwaysApply: true
 4. Trim noisy terminal logs and never claim done without real test output.
 5. Never hardcode API keys, tokens, or secrets.
 6. Update HANDOFF.md after milestones and start a fresh chat for the next one.
-7. Keep all explanations concise, direct, and free of jargon.`
+7. Keep all explanations concise, direct, and free of jargon.
+8. Less is More UI/UX: for any UI/workflow, audit first, keep 1 primary action per screen, minimize clicks/fields, meet WCAG 2.2 AA, and use balanced DPDP consent.`
       },
       copilot: {
         path: ".github/copilot-instructions.md",
@@ -1003,7 +1025,8 @@ alwaysApply: true
 - If a check fails twice, stop patching and reassess.
 - Attach real command output for every claimed fix.
 - Update HANDOFF.md with verified results and next steps.
-- Keep all writing concise, direct, and jargon-free.`
+- Keep all writing concise, direct, and jargon-free.
+- Less is More UI/UX: for any UI/workflow, audit first, keep 1 primary action per screen, minimize clicks/fields, meet WCAG 2.2 AA, and use balanced DPDP consent.`
       },
       any: {
         path: "ChatGPT · Codex · Gemini · Any Chat AI",
@@ -1032,8 +1055,9 @@ alwaysApply: true
 4. Leave a short handoff:
    - End multi-step work with a 6-line summary (Done, Proof, Gaps, Next step) so the next chat starts fresh.
 
-5. Write plainly:
-   - Be concise, direct, and minimalist — no buzzwords or jargon.`
+5. Write plainly & design simply (Less is More UI/UX):
+   - Be concise, direct, and minimalist — no buzzwords or jargon.
+   - For any UI or workflow: 1 dominant primary action per screen, minimum clicks/fields, visible error/loading states, WCAG 2.2 AA, and balanced privacy consent.`
       }
     };
 
