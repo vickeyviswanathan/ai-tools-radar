@@ -29,7 +29,8 @@
   .px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
   .px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
   .py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
-  .py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}
+  .py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}
+  .hover\:text-slate-950:hover{color:#020617}.hover\:text-slate-800:hover{color:#1e293b}
   .pt-10{padding-top:2.5rem}.pb-4{padding-bottom:1rem}.m-0{margin:0}.mb-1{margin-bottom:0.25rem}
   .mb-3{margin-bottom:0.75rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}
   .-my-0\.5{margin-top:-0.125rem;margin-bottom:-0.125rem}.-my-1{margin-top:-0.25rem;margin-bottom:-0.25rem}.-my-1\.5{margin-top:-0.375rem;margin-bottom:-0.375rem}
@@ -199,6 +200,15 @@
     @keyframes dash { to { stroke-dashoffset: -20; } }
     .pipe { stroke-dasharray: 5 5; animation: dash 0.9s linear infinite; }
     .tight { letter-spacing: -0.03em; }
+    a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html, body { scroll-behavior: auto; }
+      .pipe { animation: none; }
+      .glass-card, .tab, .transition { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -213,6 +223,7 @@
 
     <!-- ==================== HEADER ==================== -->
     <header class="glass-stage rounded-3xl p-7 md:p-10 space-y-4">
+      <a href="/" class="inline-block text-xs font-semibold text-slate-600 hover:text-slate-950 transition">← Back to Cipherati</a>
       <h1 class="tight text-3xl md:text-5xl font-bold text-slate-950 leading-[1.1] max-w-3xl">
         Get reliable work from AI agents — without wasting time or money.
       </h1>
@@ -301,16 +312,16 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <div class="tabs">
-            <button onclick="setView('visual')" id="v-visual" class="tab on">Diagram</button>
-            <button onclick="setView('text')" id="v-text" class="tab">Plain text</button>
+          <div class="tabs" role="tablist" aria-label="Workflow view">
+            <button type="button" role="tab" aria-selected="true" onclick="setView('visual')" id="v-visual" class="tab on">Diagram</button>
+            <button type="button" role="tab" aria-selected="false" onclick="setView('text')" id="v-text" class="tab">Plain text</button>
           </div>
-          <div class="tabs" id="filter-tabs">
-            <button onclick="filter('all')" id="f-all" class="tab on">All</button>
-            <button onclick="filter('toast')" id="f-toast" class="tab">Small</button>
-            <button onclick="filter('dinner')" id="f-dinner" class="tab">Big</button>
+          <div class="tabs" id="filter-tabs" role="tablist" aria-label="Task size filter">
+            <button type="button" role="tab" aria-selected="true" onclick="filter('all')" id="f-all" class="tab on">All</button>
+            <button type="button" role="tab" aria-selected="false" onclick="filter('toast')" id="f-toast" class="tab">Small</button>
+            <button type="button" role="tab" aria-selected="false" onclick="filter('dinner')" id="f-dinner" class="tab">Big</button>
           </div>
-          <button onclick="toggleTour()" id="tour-btn"
+          <button type="button" onclick="toggleTour()" id="tour-btn"
             class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-950 text-white hover:bg-slate-800 transition cursor-pointer shadow-sm">
             ▶ Play
           </button>
@@ -320,7 +331,7 @@
       <!-- DIAGRAM VIEW (Details expand INSIDE each card) -->
       <div id="view-visual" class="glass-stage rounded-3xl p-5 md:p-7 space-y-5">
 
-        <div id="live-bar" class="hidden flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200/80 text-xs text-slate-700">
+        <div id="live-bar" aria-live="polite" class="hidden flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200/80 text-xs text-slate-700">
           <span id="dot" class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
           <span id="status"></span>
         </div>
@@ -328,7 +339,7 @@
         <!-- TOP ROW: 1 -> 2 -> Small Change -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-3.5 items-start">
 
-          <div onclick="pick(0)" id="c-0" class="glass-card is-active md:col-span-4 rounded-2xl p-4 cursor-pointer">
+          <div role="button" tabindex="0" aria-expanded="true" onclick="pick(0)" onkeydown="cardKey(event,0)" id="c-0" class="glass-card is-active md:col-span-4 rounded-2xl p-4 cursor-pointer">
             <div class="text-[11px] font-bold text-blue-600 mb-1">1. Start</div>
             <div class="text-sm font-bold text-slate-950">Load last note</div>
             <p class="text-xs text-slate-600 mt-1">Reads <code>HANDOFF.md</code> and converts PDFs or Excel files to plain text.</p>
@@ -351,7 +362,7 @@
             </svg>
           </div>
 
-          <div onclick="pick(1)" id="c-1" class="glass-card md:col-span-3 rounded-2xl p-4 cursor-pointer" style="border-color: rgba(245,158,11,0.45);">
+          <div role="button" tabindex="0" aria-expanded="false" onclick="pick(1)" onkeydown="cardKey(event,1)" id="c-1" class="glass-card md:col-span-3 rounded-2xl p-4 cursor-pointer" style="border-color: rgba(245,158,11,0.45);">
             <div class="text-[11px] font-bold text-amber-700 mb-1">2. Decide</div>
             <div class="text-sm font-bold text-slate-950">Check the size</div>
             <p class="text-xs text-slate-600 mt-1">Small edit, multiple parts, hard bug, overnight run, or multi-day build.</p>
@@ -371,7 +382,7 @@
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">↓ Small task</span>
           </div>
 
-          <div onclick="pick(2)" id="c-2" class="glass-card md:col-span-3 rounded-2xl p-4 cursor-pointer" style="background: rgba(240,253,244,0.78); border-color: rgba(16,185,129,0.35);">
+          <div role="button" tabindex="0" aria-expanded="false" onclick="pick(2)" onkeydown="cardKey(event,2)" id="c-2" class="glass-card md:col-span-3 rounded-2xl p-4 cursor-pointer" style="background: rgba(240,253,244,0.78); border-color: rgba(16,185,129,0.35);">
             <div class="text-[11px] font-bold text-emerald-700 mb-1">Small task</div>
             <div class="text-sm font-bold text-emerald-950">Do it directly</div>
             <p class="text-xs text-emerald-800/80 mt-1">One edit, one check, finished.</p>
@@ -406,7 +417,7 @@
         <!-- BOTTOM ROW: 3 -> 4 -> 5 -> 6 -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-3.5 items-start">
 
-          <div onclick="pick(3)" id="c-3" class="glass-card rounded-2xl p-4 cursor-pointer">
+          <div role="button" tabindex="0" aria-expanded="false" onclick="pick(3)" onkeydown="cardKey(event,3)" id="c-3" class="glass-card rounded-2xl p-4 cursor-pointer">
             <div class="text-[11px] font-bold text-indigo-600 mb-1">3. Ask &amp; Plan</div>
             <div class="text-sm font-bold text-slate-950">Confirm plan</div>
             <p class="text-xs text-slate-600 mt-1">Asks 2–4 questions with suggested answers, writes <code>BUILD.md</code>, waits for approval.</p>
@@ -422,7 +433,7 @@
             </svg>
           </div>
 
-          <div onclick="pick(4)" id="c-4" class="glass-card rounded-2xl p-4 cursor-pointer">
+          <div role="button" tabindex="0" aria-expanded="false" onclick="pick(4)" onkeydown="cardKey(event,4)" id="c-4" class="glass-card rounded-2xl p-4 cursor-pointer">
             <div class="text-[11px] font-bold text-sky-700 mb-1">4. Build</div>
             <div class="text-sm font-bold text-slate-950">Make changes</div>
             <p class="text-xs text-slate-600 mt-1">Keeps files separate, blocks accidental keys/passwords, asks before editing extra files.</p>
@@ -436,7 +447,7 @@
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">↑ Fail? Back to 4</span>
           </div>
 
-          <div onclick="pick(5)" id="c-5" class="glass-card rounded-2xl p-4 cursor-pointer" style="border-color: rgba(225,29,72,0.35);">
+          <div role="button" tabindex="0" aria-expanded="false" onclick="pick(5)" onkeydown="cardKey(event,5)" id="c-5" class="glass-card rounded-2xl p-4 cursor-pointer" style="border-color: rgba(225,29,72,0.35);">
             <div class="text-[11px] font-bold text-rose-600 mb-1">5. Check</div>
             <div class="text-sm font-bold text-slate-950">Separate review</div>
             <p class="text-xs text-slate-600 mt-1">A second AI that cannot edit files runs the tests and checks the changes.</p>
@@ -449,7 +460,7 @@
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">↓ Passed</span>
           </div>
 
-          <div onclick="pick(6)" id="c-6" class="glass-card rounded-2xl p-4 cursor-pointer" style="border-color: rgba(16,185,129,0.35);">
+          <div role="button" tabindex="0" aria-expanded="false" onclick="pick(6)" onkeydown="cardKey(event,6)" id="c-6" class="glass-card rounded-2xl p-4 cursor-pointer" style="border-color: rgba(16,185,129,0.35);">
             <div class="text-[11px] font-bold text-emerald-700 mb-1">6. Finish</div>
             <div class="text-sm font-bold text-slate-950">Save note</div>
             <p class="text-xs text-slate-600 mt-1">Updates <code>HANDOFF.md</code> once tests pass so the next session has context.</p>
@@ -479,45 +490,47 @@
     <section class="space-y-4">
       <div class="space-y-1">
         <h2 class="tight text-2xl font-bold text-slate-950">Choosing the right tool</h2>
-        <p class="text-sm text-slate-600">Use scripts for exact checks, fast AI for routine edits, and heavier AI only for hard problems.</p>
+        <p class="text-sm text-slate-600">You pick the AI model in your app. The skill handles the rest automatically.</p>
       </div>
 
       <div class="glass-stage rounded-3xl p-5 md:p-7 space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-emerald-700">1. Code &amp; Scripts (Free)</div>
-            <p class="text-slate-700 leading-relaxed">Run tests, read PDFs/Excel, shorten long logs, and block leaked keys automatically.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-sky-700">2. Fast Model (Low Cost)</div>
-            <p class="text-slate-700 leading-relaxed">Simple edits, file searches, formatting, and parallel work (e.g. Gemini 4 Hydrogen, Claude Sonnet).</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-indigo-600">3. Everyday Planner (Balanced)</div>
-            <p class="text-slate-700 leading-relaxed">Writing 1-page plans, combining changes, and checking results (e.g. Gemini 4 Neon, Orchestrator).</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-rose-600">4. Deep Reasoning Model (High Cost)</div>
-            <p class="text-slate-700 leading-relaxed">Only for hard design calls, stubborn bugs, or second opinions (e.g. Gemini 4 Carbon, Claude Opus).</p>
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-slate-700">You pick the AI model</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+              <div class="font-bold text-sky-700">Fast (Low Cost)</div>
+              <p class="text-slate-700 leading-relaxed">Routine edits, searches, formatting, and parallel work (e.g. Gemini 4 Hydrogen, Claude Sonnet).</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+              <div class="font-bold text-indigo-600">Balanced (Everyday)</div>
+              <p class="text-slate-700 leading-relaxed">Writing 1-page plans, normal coding, and checking results (e.g. Gemini 4 Neon, Orchestrator).</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+              <div class="font-bold text-rose-600">Deep Reasoning (High Cost)</div>
+              <p class="text-slate-700 leading-relaxed">Only for stubborn bugs, hard design calls, or second opinions (e.g. Gemini 4 Carbon, Claude Opus).</p>
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs pt-2 border-t border-slate-200/70">
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-slate-950">Search before reading</div>
-            <p class="text-slate-600 leading-relaxed">Find the exact line first instead of loading whole large files.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-slate-950">Short logs &amp; fresh chats</div>
-            <p class="text-slate-600 leading-relaxed">Trim long command output and start a new chat after each finished part.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-slate-950">Ask before adding files</div>
-            <p class="text-slate-600 leading-relaxed">Pause and ask before changing any file outside the agreed plan.</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 space-y-1">
-            <div class="font-bold text-slate-950">Less is More UI/UX</div>
-            <p class="text-slate-600 leading-relaxed">Every UI build audits first: 1 clear primary action, minimum clicks, WCAG 2.2 AA, and balanced DPDP consent.</p>
+        <div class="space-y-3 pt-4 border-t border-slate-200/70">
+          <div class="text-xs font-bold text-emerald-700">The skill handles automatically</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+              <div class="font-bold text-slate-950">Free scripts &amp; safety locks</div>
+              <p class="text-slate-600 leading-relaxed">Runs tests, reads PDFs/Excel, trims noisy logs, and blocks leaked keys automatically.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+              <div class="font-bold text-slate-950">Search before reading</div>
+              <p class="text-slate-600 leading-relaxed">Finds the exact line first instead of loading whole files; starts fresh chats per milestone.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+              <div class="font-bold text-slate-950">Scope lock &amp; 2-fail stop</div>
+              <p class="text-slate-600 leading-relaxed">Asks before editing extra files and stops to rethink after two failed checks.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 space-y-1">
+              <div class="font-bold text-slate-950">Less is More UI/UX</div>
+              <p class="text-slate-600 leading-relaxed">Audits first: 1 clear primary action, minimum clicks, WCAG 2.2 AA, and balanced DPDP consent.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -531,12 +544,12 @@
       </div>
 
       <div class="glass-stage rounded-3xl p-5 md:p-7 space-y-5">
-        <div class="tabs">
-          <button onclick="setTool('antigravity')" id="t-antigravity" class="tab on">Antigravity</button>
-          <button onclick="setTool('claude')" id="t-claude" class="tab">Claude Code</button>
-          <button onclick="setTool('cursor')" id="t-cursor" class="tab">Cursor / Windsurf</button>
-          <button onclick="setTool('copilot')" id="t-copilot" class="tab">GitHub Copilot</button>
-          <button onclick="setTool('any')" id="t-any" class="tab">ChatGPT / Any LLM</button>
+        <div class="tabs" role="tablist" aria-label="AI tool setup files">
+          <button type="button" role="tab" aria-selected="true" onclick="setTool('antigravity')" id="t-antigravity" class="tab on">Antigravity</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setTool('claude')" id="t-claude" class="tab">Claude Code</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setTool('cursor')" id="t-cursor" class="tab">Cursor / Windsurf</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setTool('copilot')" id="t-copilot" class="tab">GitHub Copilot</button>
+          <button type="button" role="tab" aria-selected="false" onclick="setTool('any')" id="t-any" class="tab">ChatGPT / Any LLM</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -549,11 +562,11 @@
               Sets the job sizer (Orchestrator / /swarm / /boost / /teamwork), 4-line worker brief, read-only checker rule, and handoff note.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <button onclick="dl()" id="dl-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-950 text-white hover:bg-slate-800 transition cursor-pointer">
+              <button type="button" onclick="dl()" id="dl-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-950 text-white hover:bg-slate-800 transition cursor-pointer">
                 Download full installer (.py)
               </button>
-              <button onclick="cp()" id="cp-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition cursor-pointer">
-                Copy code
+              <button type="button" onclick="cp()" id="cp-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition cursor-pointer">
+                Copy installer (.py)
               </button>
             </div>
 
@@ -596,7 +609,9 @@
       </div>
     </section>
 
-    <footer class="text-center text-xs text-slate-500 pt-1 pb-4">Cipherati Agent Skill by Vivek</footer>
+    <footer class="text-center text-xs text-slate-500 pt-1 pb-4">
+      <a href="/" class="hover:text-slate-800 transition">← Back to Cipherati</a> · Cipherati Agent Skill by Vivek
+    </footer>
   </main>
 
   <script>
@@ -604,21 +619,34 @@
       stopTour();
       document.getElementById('v-visual').className = (v === 'visual') ? 'tab on' : 'tab';
       document.getElementById('v-text').className = (v === 'text') ? 'tab on' : 'tab';
+      document.getElementById('v-visual').setAttribute('aria-selected', String(v === 'visual'));
+      document.getElementById('v-text').setAttribute('aria-selected', String(v === 'text'));
       document.getElementById('view-visual').classList.toggle('hidden', v !== 'visual');
       document.getElementById('view-text').classList.toggle('hidden', v !== 'text');
       document.getElementById('filter-tabs').classList.toggle('hidden', v !== 'visual');
     }
 
+    function cardKey(e, i) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pick(i);
+      }
+    }
+
     function clearCards() {
       for (let i = 0; i <= 6; i++) {
-        document.getElementById('c-' + i).classList.remove('is-active', 'is-bounce', 'is-pass', 'is-dim');
+        const el = document.getElementById('c-' + i);
+        el.classList.remove('is-active', 'is-bounce', 'is-pass', 'is-dim');
+        el.setAttribute('aria-expanded', 'false');
         document.getElementById('ex-' + i).classList.add('hidden');
       }
     }
 
     function pick(i, cls = 'is-active') {
       clearCards();
-      document.getElementById('c-' + i).classList.add(cls);
+      const el = document.getElementById('c-' + i);
+      el.classList.add(cls);
+      el.setAttribute('aria-expanded', 'true');
       document.getElementById('ex-' + i).classList.remove('hidden');
     }
 
@@ -626,7 +654,9 @@
     function filter(g) {
       stopTour();
       ['all','toast','dinner'].forEach(k => {
-        document.getElementById('f-' + k).className = (k === g) ? 'tab on' : 'tab';
+        const btn = document.getElementById('f-' + k);
+        btn.className = (k === g) ? 'tab on' : 'tab';
+        btn.setAttribute('aria-selected', String(k === g));
       });
       clearCards();
       for (let i = 0; i <= 6; i++) {
@@ -634,6 +664,7 @@
           document.getElementById('c-' + i).classList.add(groups[g].includes(i) ? 'is-active' : 'is-dim');
         } else if (i === 0) {
           document.getElementById('c-0').classList.add('is-active');
+          document.getElementById('c-0').setAttribute('aria-expanded', 'true');
           document.getElementById('ex-0').classList.remove('hidden');
         }
       }
@@ -937,6 +968,7 @@ print(f"Installed full Claude Code setup in: {BASE}")
         desc: "Installs the exact full plugin: job sizer, read-only skeptic, link learner, templates, and all 3 automatic Python locks.",
         file: "install_cipherati_agent.py",
         dlLabel: "Download full installer (.py)",
+        cpLabel: "Copy installer (.py)",
         mime: "text/x-python;charset=utf-8",
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
           <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong>.</div>
@@ -964,6 +996,7 @@ Installs automatically into ~/.gemini/config/plugins/cipherati-agent/:
         desc: "Installs CLAUDE.md, a read-only skeptic subagent, a PreTool secret shield hook, and BUILD.md / HANDOFF.md templates.",
         file: "install_claude_cipherati.py",
         dlLabel: "Download full installer (.py)",
+        cpLabel: "Copy installer (.py)",
         mime: "text/x-python;charset=utf-8",
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
           <div><strong>1.</strong> Click <strong>Download full installer (.py)</strong> into your project folder.</div>
@@ -991,7 +1024,7 @@ Creates:
         steps: `<div class="font-bold text-slate-950">How to use this in 60 seconds</div>
           <div><strong>1.</strong> Save <code>cipherati-method.mdc</code> inside <code>.cursor/rules/</code>.</div>
           <div><strong>2.</strong> Start big tasks with: <em>“Ask 2–4 questions and write BUILD.md first.”</em></div>
-          <div><strong>3.</strong> Start big tasks with: <em>“Write BUILD.md first.”</em></div>`,
+          <div><strong>3.</strong> For small tweaks, ask directly — no plan file needed.</div>`,
         code: `---
 description: Plan before big edits, verify with real output, keep HANDOFF.md updated, and write plainly.
 alwaysApply: true
@@ -1065,7 +1098,9 @@ alwaysApply: true
     function setTool(k) {
       active = k;
       ['antigravity','claude','cursor','copilot','any'].forEach(id => {
-        document.getElementById('t-' + id).className = (id === k) ? 'tab on' : 'tab';
+        const btn = document.getElementById('t-' + id);
+        btn.className = (id === k) ? 'tab on' : 'tab';
+        btn.setAttribute('aria-selected', String(id === k));
       });
       const t = tools[k];
       document.getElementById('t-path').textContent = t.path;
@@ -1074,6 +1109,7 @@ alwaysApply: true
       document.getElementById('t-file').textContent = t.file;
       document.getElementById('t-code').textContent = t.code;
       document.getElementById('dl-btn').textContent = t.dlLabel;
+      document.getElementById('cp-btn').textContent = t.cpLabel || "Copy code";
       document.getElementById('t-steps').innerHTML = t.steps;
     }
 
@@ -1091,14 +1127,26 @@ alwaysApply: true
       const t = tools[active];
       const payload = t.getDownload ? t.getDownload() : t.code;
       save(t.file, payload, t.mime);
+      const b = document.getElementById('dl-btn');
+      b.textContent = "Downloaded";
+      setTimeout(() => { b.textContent = tools[active].dlLabel; }, 1500);
     }
     function cp() {
       const t = tools[active];
       const payload = t.getDownload ? t.getDownload() : t.code;
+      const b = document.getElementById('cp-btn');
+      const reset = () => { b.textContent = tools[active].cpLabel || "Copy code"; };
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        b.textContent = "Use Download instead";
+        setTimeout(reset, 2000);
+        return;
+      }
       navigator.clipboard.writeText(payload).then(() => {
-        const b = document.getElementById('cp-btn');
         b.textContent = "Copied";
-        setTimeout(() => { b.textContent = "Copy code"; }, 1500);
+        setTimeout(reset, 1500);
+      }).catch(() => {
+        b.textContent = "Use Download instead";
+        setTimeout(reset, 2000);
       });
     }
 
