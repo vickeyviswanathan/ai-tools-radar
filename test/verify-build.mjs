@@ -255,7 +255,7 @@ assert(!dispatcherCode.includes("2PACX-") && !dispatcherCode.includes("1KLX1pqtE
 
 const ghaCode = readFileSync(".github/workflows/deploy.yml", "utf8");
 assert(!/uses:\s*actions\/[a-z-]+@v\d+/i.test(ghaCode), "All GitHub Actions in deploy.yml are pinned to immutable 40-char commit SHAs");
-assert(ghaCode.includes('cron: "30 2 * * *"'), "GitHub Actions workflow schedules exact 8:00 AM IST (02:30 UTC) morning briefing run");
+assert(ghaCode.includes('cron: "17 1 * * *"') && ghaCode.includes('cron: "37 2 * * *"'), "GitHub Actions workflow schedules off-peak morning briefing runs (01:17 UTC compile & 02:37 UTC backup)");
 
 const rssCode = readFileSync("src/live-cyber-rss.mjs", "utf8");
 assert(rssCode.includes("cleanUrl(link"), "src/live-cyber-rss.mjs enforces SSRF & protocol validation via cleanUrl() on all RSS article links");
