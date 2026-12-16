@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-14",
+  "lastUpdatedDate": "2026-12-16",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -134,7 +134,8 @@
     "langfuse",
     "airllm",
     "llmfit",
-    "axolotl"
+    "axolotl",
+    "OpenLLM"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -206,12 +207,10 @@
     "Senior Citizen Loses Rs 1.37 Crore In Cyber Fraud, Bombay High Court Seeks Report Involving ICICI, Yes, Three More Banks And Jio MD",
     "Bank network outage or cyberattack? How to stay prepared and protect your money",
     "Crypto hacks hit a record of nearly $9 billion in 2026 as AI speeds up attacks",
-    "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More"
+    "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
+    "Solana hacking spree sees over $6M stolen during past ten days"
   ],
   "sentQuickHitTitles": [
-    "Crypto trader Ansem says his wallet was hacked as $2 million in memecoins were sold",
-    "'Digital Dacoity': CJI Surya Kant Warns Courts Against Emerging AI Threats, Cyber Fraud",
-    "RBI governor asks NBFCs and housing finance companies to strengthen cybersecurity oversight",
     "Bithumb Says October Hack Exposed Passports, Bank Accounts and Wallet Addresses",
     "FIFA targeted in cyberattack, hackers access personal and business data",
     "EXCLUSIVE: StanChart's crypto unit Zodia Custody hit by security breach, some client data exposed",
@@ -358,6 +357,9 @@
     "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
     "Multinational operation disrupts Akira ransomware group, police say",
     "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows",
-    "81 US agencies hit by AI hack exploiting Microsoft vulnerability - what we know"
+    "81 US agencies hit by AI hack exploiting Microsoft vulnerability - what we know",
+    "Sean Hagan Says Bitcoin Remains Safe as 532 Servers Are Hacked",
+    "Drake Announces Christmastime Livestream Giving Away $500K: 'Mission Crypto Heist'",
+    "Spain's Redsys says November cyberattack may have affected 500,000 bank cards"
   ]
 }
