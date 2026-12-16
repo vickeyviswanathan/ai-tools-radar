@@ -138,7 +138,8 @@
     "OpenLLM",
     "next ai draw io",
     "phoenix",
-    "oumi"
+    "oumi",
+    "peft"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -214,12 +215,10 @@
     "Solana hacking spree sees over $6M stolen during past ten days",
     "Crypto theft surges 210% in 2026 as hackers steal nearly $9B - Report",
     "Tom Lee Says It's 'Very Reckless' To Claim Bitcoin Can Be Hacked After Bill Gates' AI Warning - Calls October Sell-Off 'Engineered'",
-    "Cybersecurity company Cyera valued at $20 billion in latest funding round"
+    "Cybersecurity company Cyera valued at $20 billion in latest funding round",
+    "After 13 years on the run, US-deported cyber fraud fugitive convicted within three months"
   ],
   "sentQuickHitTitles": [
-    "Hackers breach key US Air Force cloud platform - Reuters",
-    "South Korea confirms data breach affecting 113,855 postal customers",
-    "Mann Ki Baat episode 140: From cyber fraud to AI, what PM Modi said",
     "Sanchar Saathi helped recover over 14 lakh lost phones, prevented cyber fraud worth crores, says PM Modi",
     "Krystal reports $310,000 drained in targeted attack on DeFi platform",
     "Bitcoin edges up to $59,815 as hackers move stolen funds",
@@ -366,6 +365,9 @@
     "Schaeffler India, IISc and FSID collaborate on quantum-safe automotive cybersecurity",
     "Cisco's Jeetu Patel on the Future of AI, Agentic AI & Cybersecurity | Fortune India: In Conversation",
     "Indian IT Wants to Turn AI's Cybersecurity Problem Into a Business",
-    "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts"
+    "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+    "Initia halts layer 1 after exploit reportedly lets attacker impersonate addresses and take $2.7 million",
+    "Major Cyberattacks And Data Breaches Of 2026: SBI, Tata Electronics, Canvas And Others",
+    "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection"
   ]
 }
