@@ -136,7 +136,8 @@
     "llmfit",
     "axolotl",
     "OpenLLM",
-    "next ai draw io"
+    "next ai draw io",
+    "phoenix"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -210,12 +211,10 @@
     "Crypto hacks hit a record of nearly $9 billion in 2026 as AI speeds up attacks",
     "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
     "Solana hacking spree sees over $6M stolen during past ten days",
-    "Crypto theft surges 210% in 2026 as hackers steal nearly $9B - Report"
+    "Crypto theft surges 210% in 2026 as hackers steal nearly $9B - Report",
+    "Tom Lee Says It's 'Very Reckless' To Claim Bitcoin Can Be Hacked After Bill Gates' AI Warning - Calls October Sell-Off 'Engineered'"
   ],
   "sentQuickHitTitles": [
-    "7th Suspect Arrested From Bihar In Cyber Fraud Case In Assam",
-    "Can a Crypto Wallet Keep Funds Safe Even If Its Provider Gets Hacked?",
-    "1Password Hacked, Customer Data and Source Code Stolen in GitHub Account Breach",
     "India Inc tightens third-party vendor checks over data breach liability ahead of DPDP Act deadline",
     "Cyberattack hits UK's biggest-spending govt department handling pensions, benefits",
     "Bajaj Finance spreads cyber fraud awareness in rural Odisha",
@@ -362,6 +361,9 @@
     "Spain's Redsys says November cyberattack may have affected 500,000 bank cards",
     "Gram (GRAM) DEX STON.fi Reopens 967 Frozen Pools After Exploit",
     "Rethinking CERT-In's AI cybersecurity role",
-    "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027"
+    "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
+    "Lavarage Hack: Stolen SOL and USDC Moved to Ethereum via Tornado Cash",
+    "DeFi Exploits: 6 Since Mid-November, Mostly Stolen Keys",
+    "Schaeffler India, IISc and FSID collaborate on quantum-safe automotive cybersecurity"
   ]
 }
