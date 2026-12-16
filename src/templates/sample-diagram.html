@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONLINE ORDER TO TAX INVOICE ARCHITECTURE</title>
+<style>
+  :root {
+    --bg: #0b0b12;
+    --bg-radial: #151524;
+    --surface: #14141f;
+    --surface-2: #1c1c2c;
+    --text: #f9fafb;
+    --muted: #9ca3af;
+    --gold: #fbbf24;
+    --gold-dim: rgba(251, 191, 36, 0.72);
+    --gold-glow: rgba(251, 191, 36, 0.28);
+    --teal: #14b8a6;
+    --teal-soft: rgba(20, 184, 166, 0.08);
+    --amber-soft: rgba(245, 158, 11, 0.08);
+    --navy-soft: rgba(59, 130, 246, 0.08);
+    --red: #f87171;
+    --red-soft: rgba(239, 68, 68, 0.08);
+    --slate-soft: rgba(148, 163, 184, 0.08);
+    --border: rgba(255, 255, 255, 0.11);
+    --ai: #16a34a;
+    --human: #2563eb;
+    --system: #475569;
+    --journey-bg: #111827;
+    --journey-text: #f3f4f6;
+    --card-shadow: 0 0 18px rgba(251, 191, 36, 0.14), inset 0 0 8px rgba(251, 191, 36, 0.04);
+    --popover-bg: rgba(17, 19, 31, 0.97);
+    --drawer-bg: #11131f;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-radial: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --gold: #d97706;
+    --gold-dim: rgba(217, 119, 6, 0.65);
+    --gold-glow: rgba(217, 119, 6, 0.18);
+    --teal: #0d9488;
+    --teal-soft: rgba(20, 184, 166, 0.09);
+    --amber-soft: rgba(245, 158, 11, 0.11);
+    --navy-soft: rgba(30, 58, 138, 0.06);
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.07);
+    --slate-soft: rgba(100, 116, 139, 0.08);
+    --border: rgba(15, 23, 42, 0.13);
+    --journey-bg: #0f172a;
+    --journey-text: #f8fafc;
+    --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --popover-bg: rgba(255, 255, 255, 0.98);
+    --drawer-bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: radial-gradient(ellipse at 50% 25%, var(--bg-radial) 0%, var(--bg) 70%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    max-width: 100vw;
+    overflow-x: hidden;
+    padding: 20px 26px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header */
+  header.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+  }
+
+  .header-spacer { flex: 0 1 40px; min-width: 0; }
+  .header-center { flex: 1 1 360px; text-align: center; min-width: 0; }
+
+  .title-banner {
+    display: inline-block;
+    padding: 10px 34px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #102048 0%, #1c3166 100%);
+    border: 1.5px solid var(--gold-dim);
+    box-shadow: 0 0 24px var(--gold-glow);
+  }
+
+  .title-banner h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #ffffff;
+  }
+
+  .title-banner h1 .accent { color: #fbbf24; }
+
+  .pipeline-header { text-align: left; }
+  .pipeline-header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -0.4px;
+  }
+  .pipeline-header h1 .accent { color: var(--gold); }
+
+  .subtitle {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .theme-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .theme-btn:hover,
+  .theme-btn:focus-visible {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+    outline: none;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .mode-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .mode-btn:hover,
+  .mode-btn:focus-visible {
+    color: var(--text);
+    outline: none;
+  }
+
+  .mode-btn.active {
+    background: var(--gold);
+    color: #111827;
+  }
+
+  .card-body p.tech-sub {
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--gold);
+    opacity: 0.92;
+  }
+
+  .tech-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tech-toggle-btn:hover,
+  .tech-toggle-btn:focus-visible {
+    border-color: var(--gold);
+    background: var(--amber-soft);
+    outline: none;
+  }
+
+  .tech-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--gold-dim);
+  }
+
+  .tech-panel.hidden { display: none; }
+
+  .tech-panel .sec-title { color: var(--gold); }
+
+  /* Auto-fit diagram container (zero scrollbars at any pane width) */
+  .fit-outer {
+    width: 100%;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .fit-inner {
+    width: 100%;
+    transform-origin: top left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .canvas {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .canvas.has-rails {
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  svg.wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+    overflow: visible;
+  }
+
+  .wire {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+    animation: dash 1.3s linear infinite;
+  }
+
+  .wire.gold  { stroke: var(--gold); }
+  .wire.teal  { stroke: var(--teal); }
+  .wire.red   { stroke: var(--red); stroke-dasharray: 7 5; }
+  .wire.muted { stroke: var(--muted); stroke-dasharray: 5 5; opacity: 0.85; }
+  .dot { fill: var(--gold); stroke: var(--bg); stroke-width: 2.5; }
+
+  @keyframes dash { to { stroke-dashoffset: -22; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wire { animation: none; }
+    .j-arrow { animation: none !important; }
+    .card { animation: none !important; transition: none !important; }
+  }
+
+  /* Responsive mobile reflow (rethink layout instead of shrinking text) */
+  @media (max-width: 760px) {
+    body { padding: 14px 12px 24px; }
+    .header-spacer { display: none; }
+    header.top-bar { justify-content: center; }
+    .title-banner { padding: 8px 18px; }
+    .title-banner h1 { font-size: 18px; }
+    .canvas.has-rails { display: flex; flex-direction: column; }
+    .rail, svg.wires, .edge-pill, .layer-row > div:empty { display: none !important; }
+    .layer-row { grid-template-columns: 1fr !important; gap: 12px !important; }
+    .pipeline-board { flex-direction: column; gap: 16px; padding: 8px 0; }
+    .pipe-col { min-width: 0; max-width: none; gap: 12px; }
+    .layers { gap: 16px; }
+  }
+
+  .edge-pill {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 7;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.2px;
+  }
+
+  .edge-pill.teal  { background: #0f2e2c; color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.5); }
+  .edge-pill.gold  { background: #2c220a; color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.55); }
+  .edge-pill.red   { background: #2c1215; color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.55); }
+  .edge-pill.muted { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+  html[data-theme="light"] .edge-pill.teal { background: #ecfdf5; color: #0f766e; }
+  html[data-theme="light"] .edge-pill.gold { background: #fffbeb; color: #b45309; }
+  html[data-theme="light"] .edge-pill.red  { background: #fef2f2; color: #b91c1c; }
+
+  /* Side rails */
+  .rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 8;
+  }
+
+  .rail-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rail-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 10px 5px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .rail.teal .rail-label { color: var(--teal); }
+  .rail.gold .rail-label { color: var(--gold); }
+  .rail.red  .rail-label { color: var(--red); }
+
+  /* Layered layout */
+  .layers {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    z-index: 2;
+  }
+
+  .layer {
+    position: relative;
+    border-radius: 14px;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--border);
+  }
+
+  .layer.tone-teal  { background: var(--teal-soft);  border-color: rgba(20, 184, 166, 0.28); }
+  .layer.tone-amber { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.30); }
+  .layer.tone-navy  { background: var(--navy-soft);  border-color: rgba(96, 165, 250, 0.30); }
+  .layer.tone-red   { background: var(--red-soft);   border-color: rgba(248, 113, 113, 0.28); }
+  .layer.tone-slate { background: var(--slate-soft); border-color: var(--border); }
+
+  .layer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .layer-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .layer-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #fff;
+  }
+
+  .layer-pill.tone-teal  { background: #0d9488; }
+  .layer-pill.tone-amber { background: #d97706; }
+  .layer-pill.tone-navy  { background: #1e3a8a; }
+  .layer-pill.tone-red   { background: #dc2626; }
+  .layer-pill.tone-slate { background: #475569; }
+
+  .tag-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--gold-dim);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .layer-note { font-size: 12px; font-style: italic; color: var(--muted); }
+
+  .layer-row {
+    display: grid;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .container-shell {
+    position: relative;
+    border: 1.5px solid var(--gold-dim);
+    border-radius: 12px;
+    padding: 14px;
+    background: rgba(15, 23, 42, 0.35);
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  html[data-theme="light"] .container-shell {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: #1e3a8a;
+  }
+
+  .container-shell.active {
+    border-color: var(--gold);
+    box-shadow: 0 0 26px rgba(251, 191, 36, 0.45);
+  }
+
+  /* Pipeline layout */
+  .pipeline-board {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 80px;
+    padding: 20px 8px;
+    z-index: 2;
+  }
+
+  .pipe-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 44px;
+    z-index: 2;
+    min-width: 190px;
+    max-width: 260px;
+  }
+
+  /* Cards */
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1.5px solid var(--gold-dim);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+
+  .card:hover,
+  .card:focus-visible,
+  .card.active {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
+    outline: none;
+  }
+
+  .card.variant-navy {
+    background: linear-gradient(135deg, #102048 0%, #1c3166 100%);
+    border-color: #fbbf24;
+    color: #ffffff;
+  }
+  .card.variant-navy p { color: #cbd5e1; }
+
+  .card.variant-amber {
+    background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+    border-color: #fde68a;
+    color: #111827;
+  }
+  .card.variant-amber h3 { color: #111827; }
+  .card.variant-amber p  { color: #1f2937; font-weight: 500; }
+
+  .card.variant-teal {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+    border-color: #fde68a;
+    color: #ffffff;
+  }
+  .card.variant-teal p { color: #e2f8f5; }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fbbf24;
+  }
+
+  .icon.teal  { background: #0d9488; color: #fff; }
+  .icon.green { background: #16a34a; color: #fff; }
+  .icon.red   { background: #dc2626; color: #fff; }
+  .icon.amber { background: #d97706; color: #fff; }
+  .icon.blue  { background: #2563eb; color: #fff; }
+  .icon.dark  { background: rgba(0, 0, 0, 0.22); color: #fff; }
+
+  .card-body { min-width: 0; flex: 1; }
+  .card h3 { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .card p  { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+  .badge-pill {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--ai);
+  }
+  .badge-pill.inline { margin-top: 0; margin-left: 6px; vertical-align: middle; }
+  .badge-pill.human  { background: var(--human); }
+  .badge-pill.system { background: var(--system); }
+
+  .detail-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.75;
+  }
+
+  /* Numbered callouts */
+  .step-num {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f59e0b;
+    color: #111827;
+    font-size: 11.5px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+    z-index: 4;
+  }
+
+  .step-num.rail-badge { position: static; }
+
+  /* Footer / Journey */
+  footer.journey {
+    background: var(--journey-bg);
+    color: var(--journey-text);
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+
+  .journey-title { font-weight: 800; letter-spacing: 0.6px; color: #fbbf24; margin-right: 4px; flex-shrink: 0; }
+
+  .j-step {
+    background: transparent;
+    border: 1px solid transparent;
+    color: inherit;
+    font: inherit;
+    padding: 3px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .j-step:hover,
+  .j-step:focus-visible,
+  .j-step.active {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: rgba(251, 191, 36, 0.55);
+    outline: none;
+  }
+
+  .j-num   { color: #fbbf24; font-weight: 800; }
+  .j-arrow {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 800;
+    opacity: 0.35;
+    animation: jWave 2.6s ease-in-out infinite;
+  }
+
+  @keyframes jWave {
+    0%, 100% { opacity: 0.32; transform: translateX(-2px); color: #94a3b8; }
+    35%, 55% { opacity: 1; transform: translateX(3px); color: #fbbf24; text-shadow: 0 0 8px rgba(251, 191, 36, 0.75); }
+  }
+
+  footer.pipe-footer {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    padding: 4px 8px;
+  }
+
+  /* Hover Preview Popover */
+  .popover {
+    position: fixed;
+    z-index: 40;
+    width: 336px;
+    max-width: calc(100vw - 24px);
+    background: var(--popover-bg);
+    color: var(--text);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+
+  .popover.visible { opacity: 1; transform: translateY(0); }
+
+  .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pop-title { font-size: 13.5px; font-weight: 800; }
+  .pop-owner { font-size: 10.5px; color: var(--gold); font-weight: 700; }
+  .pop-summary { margin-top: 5px; font-size: 11.8px; color: var(--muted); line-height: 1.42; }
+  .pop-bullets { margin-top: 7px; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; line-height: 1.4; color: var(--text); }
+  .pop-bullets li::marker { color: var(--gold); }
+  .pop-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pop-metric {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .pop-metric strong { color: var(--gold); }
+  .pop-hint { margin-top: 8px; font-size: 10.5px; color: var(--teal); font-weight: 600; }
+
+  /* Slide-over Detail Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 15, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 440px;
+    max-width: 100vw;
+    background: var(--drawer-bg);
+    border-left: 1.5px solid var(--gold-dim);
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .drawer.open { transform: translateX(0); }
+
+  .drawer-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .drawer-header h2 { font-size: 19px; font-weight: 800; line-height: 1.2; }
+  .drawer-sub { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+
+  .close-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { border-color: var(--gold); }
+
+  .drawer-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .meta-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .metric-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .metric-box .m-val { font-size: 18px; font-weight: 800; color: var(--gold); }
+  .metric-box .m-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .sec-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .summary-text { font-size: 13.5px; line-height: 1.6; }
+
+  .bullet-list { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; }
+
+  .conn-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .conn-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .conn-btn:hover { border-color: var(--gold); }
+
+  .links-list { display: flex; flex-direction: column; gap: 8px; }
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .ext-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  .drawer-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+
+  .primary-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: var(--gold);
+    color: #111827;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .primary-btn:hover { filter: brightness(1.06); }
+
+  /* Standalone Full-Page Mode (#page=<id>) */
+  .full-page-shell {
+    max-width: 820px;
+    width: 100%;
+    margin: 24px auto;
+    background: var(--surface);
+    border: 1.5px solid var(--gold-dim);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    body { padding: 14px 12px; }
+    .title-banner { padding: 8px 18px; }
+    .title-banner h1 { font-size: 18px; }
+  }
+</style>
+
+<style>
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .node.amber .node-tech, .node.teal .node-tech, .node.amber .tech-sub, .node.teal .tech-sub { color: #0f172a !important; opacity: 0.9 !important; }
+  html[data-theme="dark"] .node.amber .node-tech, html[data-theme="dark"] .node.teal .node-tech,
+  html[data-theme="dark"] .node.amber .tech-sub, html[data-theme="dark"] .node.teal .tech-sub { color: #f8fafc !important; }
+  @media (max-width: 760px) {
+    header, .topbar, .hdr, .top-controls { flex-wrap: wrap !important; gap: 8px !important; max-width: 100% !important; justify-content: flex-start !important; }
+    .mode-switch, .controls, .actions { flex-wrap: wrap !important; max-width: 100% !important; }
+    .mode-btn { padding: 6px 8px !important; font-size: 11px !important; }
+    .journey, .journey-bar, footer { flex-wrap: wrap !important; gap: 6px !important; max-width: 100% !important; overflow-x: hidden !important; }
+    .drawer, [role="dialog"] { max-width: 100vw !important; width: 100% !important; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="popover" id="popover" role="tooltip" aria-hidden="true"></div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-header">
+    <div>
+      <h2 id="drawerTitle"></h2>
+      <p class="drawer-sub" id="drawerSub"></p>
+    </div>
+    <button class="close-btn" id="drawerClose" type="button" aria-label="Close details">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-footer" id="drawerFooter"></div>
+</aside>
+
+<script>
+const SPEC = {"layout": "layered", "title": "ONLINE ORDER TO TAX INVOICE ARCHITECTURE", "accent": ["ORDER", "INVOICE"], "subtitle": "Checkout to final accounting on one connected flow — every order checked, every box tracked, every rupee settled.", "theme": "light", "rails": {"left": {"label": "Double-charge blocker · Audit trail", "from_layer": "fulfillment", "to_layer": "checkout", "tone": "muted"}, "right": {"label": "Live tracking → customer", "from_layer": "settlement", "to_layer": "checkout", "tone": "teal", "step": 6}}, "journey_title": "THE ORDER JOURNEY", "journey": [{"step": 1, "label": "Order Placed", "target_id": "customer_checkout"}, {"step": 2, "label": "Stock Reserved", "target_id": "order_router"}, {"step": 3, "label": "Packed & Stamped", "target_id": "tax_stamp"}, {"step": 4, "label": "Delivered & Settled", "target_id": "final_accounts"}], "layers": [{"id": "checkout", "label": "LAYER 1 · CUSTOMER & CHECKOUT", "tone": "teal", "gutter_px": 130, "nodes": [{"id": "customer_checkout", "title": "1. Customer Checkout", "subtitle": "Checks address and collects payment", "tech_subtitle": "POST /v2/orders · Payment webhook + idempotency key", "step": 1, "span": 1.2, "variant": "navy", "icon": "bag", "badge": "Verified", "badge_kind": "human", "details": {"summary": "Collects the customer's shipping address and payment safely while blocking duplicate clicks.", "owner": "Storefront", "status": "Live", "metrics": [{"label": "Speed", "value": "< 1.5 sec"}, {"label": "Duplicates", "value": "0"}], "bullets": ["Validates pin code and phone number before taking payment", "Uses a unique order key so double-tapping Pay never charges twice"], "technical": {"summary": "Checkout API validates address schema, verifies Razorpay/Stripe HMAC signature, and enforces idempotency.", "metrics": [{"label": "Endpoint", "value": "POST /v2/orders"}, {"label": "Lock", "value": "Idempotency-Key"}], "bullets": ["Signature: HMAC-SHA256 webhook verification", "Dedup: sha256(cart_id + user_id) 24h Redis key"]}}}, {"id": "order_router", "title": "2. Order Router", "subtitle": "Picks the closest warehouse with stock", "tech_subtitle": "Inventory Service · Reserves SKU for 15m (Redis lock)", "step": 2, "span": 1.2, "variant": "amber", "icon": "route", "badge": "Auto-Routed", "badge_kind": "ai", "details": {"summary": "Checks live warehouse stock and locks the exact items so two buyers cannot buy the last unit.", "owner": "Operations", "status": "Live", "metrics": [{"label": "Hold TTL", "value": "15 mins"}, {"label": "Auto-Routed", "value": "96%"}], "bullets": ["Selects the nearest warehouse with available inventory", "Triggers an automatic refund if an item sells out mid-checkout"], "technical": {"summary": "Distributed SKU reservation RPC with 15-minute TTL and automatic compensation refund on stockout.", "metrics": [{"label": "Service", "value": "OMS Router"}, {"label": "Timeout", "value": "3s Circuit Breaker"}], "bullets": ["Stock lock: atomic DECRBY in Redis + Postgres ledger", "Fallback: emits order.stockout -> Refund Trigger"]}}}]}, {"id": "fulfillment", "label": "LAYER 2 · WAREHOUSE & COMPLIANCE", "tone": "amber", "gutter_px": 130, "nodes": [{"id": "pick_pack", "title": "3. Pick & Pack", "subtitle": "Scans items and prints shipping label", "tech_subtitle": "WMS Picklist · Barcode scan -> Weight check", "step": 3, "span": 1.2, "variant": "default", "icon": "warehouse", "details": {"summary": "Guides warehouse staff to scan each item barcode and confirms box weight before sealing.", "owner": "Warehouse", "status": "Live", "metrics": [{"label": "Error Rate", "value": "< 0.2%"}, {"label": "Pack Time", "value": "4 min"}], "bullets": ["Barcode scan blocks wrong-color or wrong-size items", "Weighs the sealed parcel before printing the shipping label"], "technical": {"summary": "Warehouse Management System (WMS) enforces EAN/SKU barcode scan parity and scale tolerance check.", "metrics": [{"label": "Event", "value": "wms.parcel.packed"}, {"label": "Tolerance", "value": "+/- 25g"}], "bullets": ["Scanner: compares scanned_ean against order_lines", "Label: generates ZPL thermal shipping label"]}}}, {"id": "tax_stamp", "title": "4. Govt Tax Stamp", "subtitle": "Gets official tax QR code for invoice", "tech_subtitle": "GST IRP API · Returns IRN + signed QR payload", "step": 4, "span": 1.2, "variant": "teal", "icon": "file", "badge": "Compliance", "badge_kind": "system", "details": {"summary": "Registers the invoice with the tax portal and attaches the official QR stamp to the PDF.", "owner": "Finance & Tax", "status": "Live", "metrics": [{"label": "Latency", "value": "650 ms"}, {"label": "Compliance", "value": "100%"}], "bullets": ["Generates the signed tax QR code automatically before dispatch", "Queues safely for retry if the government portal slows down"], "technical": {"summary": "Calls GST Invoice Registration Portal (IRP) to mint IRN and signed QR, with exponential backoff queue.", "metrics": [{"label": "API", "value": "POST /eicore/v1.03/Invoice"}, {"label": "Retry", "value": "SQS DLQ"}], "bullets": ["Output: 64-char IRN hash + base64 QR embedded in PDF", "Tax rules: HSN + CGST/SGST or IGST split by state"]}}}]}, {"id": "settlement", "label": "LAYER 3 · DELIVERY & SETTLEMENT", "tone": "navy", "gutter_px": 130, "nodes": [{"id": "courier_dispatch", "title": "5. Courier Dispatch", "subtitle": "Hands box to courier & texts tracking", "tech_subtitle": "Courier AWB API · Triggers WhatsApp/SMS tracking", "step": 5, "span": 1.2, "variant": "navy", "icon": "truck", "details": {"summary": "Books the courier pickup, prints the airway bill, and sends the live tracking link to the buyer.", "owner": "Logistics", "status": "Live", "metrics": [{"label": "Pickup SLA", "value": "Same Day"}, {"label": "Updates", "value": "WhatsApp + SMS"}], "bullets": ["Assigns the fastest courier for the buyer's pin code", "Sends automatic out-for-delivery and delivered alerts"], "technical": {"summary": "Generates courier AWB via carrier API and subscribes to webhook status updates for customer notifications.", "metrics": [{"label": "Webhook", "value": "POST /webhooks/awb"}, {"label": "Channels", "value": "WhatsApp / SMS"}], "bullets": ["Carrier selection: lowest RTO rate + fastest lane", "Events: picked_up -> in_transit -> out_for_delivery -> delivered"]}}}, {"id": "final_accounts", "title": "6. Final Accounts", "subtitle": "Matches payout and closes order books", "tech_subtitle": "Settlement Ledger · Reconciles payout - fee", "step": 6, "span": 1.2, "variant": "default", "icon": "coins", "details": {"summary": "Matches bank payout against the invoice, records gateway fees, and marks the order settled.", "owner": "Accounting", "status": "Live", "metrics": [{"label": "Auto-Match", "value": "99.4%"}, {"label": "Close", "value": "T+2 Days"}], "bullets": ["Reconciles every rupee received minus payment & courier fees", "Flags any mismatched payout for finance review"], "technical": {"summary": "Nightly settlement job matches gateway UTRs and courier COD remittances against posted invoices.", "metrics": [{"label": "Schedule", "value": "02:00 IST Daily"}, {"label": "Ledger", "value": "Double-Entry"}], "bullets": ["Reconciles: gross_order - gateway_fee - shipping = bank_utr", "Alerts Slack/finance on variance > Rs 1"]}}}]}], "edges": [{"from": "customer_checkout", "to": "order_router", "route": "right", "tone": "teal", "label": "Paid order"}, {"from": "customer_checkout", "to": "pick_pack", "route": "down", "tone": "teal", "label": "Stock locked"}, {"from": "pick_pack", "to": "tax_stamp", "route": "right", "tone": "gold", "label": "Box sealed"}, {"from": "pick_pack", "to": "courier_dispatch", "route": "down", "tone": "teal", "label": "Packed"}, {"from": "courier_dispatch", "to": "final_accounts", "route": "right", "tone": "teal", "label": "Delivered"}, {"from": "tax_stamp", "to": "order_router", "route": "feedback", "tone": "red", "label": "Stockout → Refund"}]};
+const HAS_STATIC_PAGES = false;
+const NS = "http://www.w3.org/2000/svg";
+
+const ICONS = {
+  bag: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+  bolt: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+  star: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/></svg>',
+  gift: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>',
+  phone: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>',
+  chat: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>',
+  chart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+  route: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.5 16.5L15.5 7.5"/></svg>',
+  store: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M4 9h16v11H4z"/></svg>',
+  warehouse: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-6 9 6v10H3V10z"/><path d="M9 20v-6h6v6"/></svg>',
+  coins: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
+  truck: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7V9z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  database: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>',
+  cpu: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+  user: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  file: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  check: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>'
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function formatTitle(title, accents) {
+  const list = accents || [];
+  return String(title || "").split(/(\s+)/).map(w =>
+    list.includes(w.trim()) && w.trim() ? `<span class="accent">${esc(w)}</span>` : esc(w)
+  ).join("");
+}
+
+// Build lookup map of all nodes + context (layer/column)
+const nodeMap = new Map();
+function indexNodes() {
+  if (SPEC.layers) {
+    SPEC.layers.forEach(layer => {
+      const list = layer.container ? (layer.container.nodes || []) : (layer.nodes || []);
+      if (layer.container) {
+        nodeMap.set(layer.container.id, {
+          id: layer.container.id,
+          title: layer.container.title || (layer.tags && layer.tags[0]) || layer.label,
+          subtitle: layer.note || layer.label,
+          step: layer.container.step,
+          group: layer.label,
+          details: layer.container.details || null
+        });
+      }
+      list.forEach(n => nodeMap.set(n.id, { ...n, group: layer.label }));
+    });
+  }
+  if (SPEC.columns) {
+    SPEC.columns.forEach((col, ci) => {
+      col.forEach(n => nodeMap.set(n.id, { ...n, group: `Stage ${ci + 1}` }));
+    });
+  }
+}
+indexNodes();
+
+function getConnections(nodeId) {
+  const incoming = [], outgoing = [];
+  (SPEC.edges || []).forEach(e => {
+    if (e.to === nodeId) incoming.push(e);
+    if (e.from === nodeId) outgoing.push(e);
+  });
+  return { incoming, outgoing };
+}
+
+function pageUrlFor(nodeId) {
+  const modeSuffix = viewMode !== "plain" ? `?mode=${encodeURIComponent(viewMode)}` : "";
+  if (HAS_STATIC_PAGES) return `details/${encodeURIComponent(nodeId)}.html${modeSuffix}`;
+  const base = window.location.href.split("#")[0].split("?")[0];
+  return `${base}${modeSuffix}#page=${encodeURIComponent(nodeId)}`;
+}
+
+// View Mode: "plain" (default Feynman), "both" (+ Technical), "tech" (Technical Only)
+let viewMode = "plain";
+let activeDrawerNodeId = null;
+
+function initViewMode() {
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const m = params.get("mode");
+    if (m === "plain" || m === "both" || m === "tech") viewMode = m;
+  } catch (_) {}
+}
+initViewMode();
+
+function hasAnyTechnical() {
+  for (const n of nodeMap.values()) {
+    if (n.tech_subtitle || (n.details && n.details.technical)) return true;
+  }
+  return false;
+}
+
+function renderModeSwitchHtml() {
+  if (!hasAnyTechnical()) return "";
+  const opts = [
+    ["plain", "Plain English"],
+    ["both", "+ Technical"],
+    ["tech", "Technical Only"]
+  ];
+  return `<div class="mode-switch" role="group" aria-label="Detail view mode">
+    ${opts.map(([id, lbl]) => `<button class="mode-btn${viewMode === id ? " active" : ""}" type="button" data-mode="${id}" aria-pressed="${viewMode === id}">${lbl}</button>`).join("")}
+  </div>`;
+}
+
+function renderCardSubtitleHtml(node) {
+  const plain = node.subtitle ? `<p>${esc(node.subtitle)}</p>` : "";
+  const tech = node.tech_subtitle ? `<p class="tech-sub">${esc(node.tech_subtitle)}</p>` : "";
+  if (viewMode === "tech") {
+    return tech || plain;
+  }
+  if (viewMode === "both") {
+    return `${plain}${tech}`;
+  }
+  return plain;
+}
+
+function setViewMode(nextMode) {
+  if (nextMode !== "plain" && nextMode !== "both" && nextMode !== "tech") return;
+  viewMode = nextMode;
+  document.querySelectorAll(".mode-btn[data-mode]").forEach(btn => {
+    const active = btn.dataset.mode === viewMode;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  const hash = window.location.hash || "";
+  if (hash.startsWith("#page=")) {
+    renderFullPage(decodeURIComponent(hash.slice(6)));
+    return;
+  }
+  document.querySelectorAll(".card[data-node-id]").forEach(el => {
+    const node = nodeMap.get(el.dataset.nodeId);
+    if (!node) return;
+    const subWrap = el.querySelector(".card-sub-wrap");
+    if (subWrap) subWrap.innerHTML = renderCardSubtitleHtml(node);
+  });
+  requestAnimationFrame(fitAndDraw);
+  if (activeDrawerNodeId && drawer.classList.contains("open")) {
+    openDrawer(activeDrawerNodeId);
+  }
+}
+
+function bindModeSwitch() {
+  document.querySelectorAll(".mode-btn[data-mode]").forEach(btn => {
+    btn.addEventListener("click", () => setViewMode(btn.dataset.mode));
+  });
+}
+
+function renderTechBlockHtml(tech) {
+  if (!tech) return "";
+  const tMetrics = (tech.metrics || []).length ? `
+    <div class="metric-grid">
+      ${tech.metrics.map(m => `<div class="metric-box"><div class="m-val">${esc(m.value)}</div><div class="m-lbl">${esc(m.label)}</div></div>`).join("")}
+    </div>` : "";
+  const tBullets = (tech.bullets || []).length ? `
+    <ul class="bullet-list">${tech.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+  return `
+    <div class="sec-title">Technical Details</div>
+    ${tech.summary ? `<p class="summary-text">${esc(tech.summary)}</p>` : ""}
+    ${tMetrics}
+    ${tBullets}`;
+}
+
+function buildDetailSectionsHtml(d, toggleId) {
+  const plainMetrics = (d.metrics || []).length ? `
+    <div class="metric-grid">
+      ${d.metrics.map(m => `<div class="metric-box"><div class="m-val">${esc(m.value)}</div><div class="m-lbl">${esc(m.label)}</div></div>`).join("")}
+    </div>` : "";
+  const plainBullets = (d.bullets || []).length ? `
+    <div>
+      <div class="sec-title">How It Works (Plain English)</div>
+      <ul class="bullet-list">${d.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+    </div>` : "";
+  const plainBlock = `
+    ${d.summary ? `<p class="summary-text">${esc(d.summary)}</p>` : ""}
+    ${plainMetrics}
+    ${plainBullets}`;
+
+  const tech = d.technical;
+  if (!tech) return plainBlock;
+
+  if (viewMode === "tech") {
+    return `
+      <div class="tech-panel">${renderTechBlockHtml(tech)}</div>
+      <button class="tech-toggle-btn" type="button" data-tech-toggle="${esc(toggleId)}" data-show-label="Show plain-English summary" data-hide-label="Hide plain-English summary" aria-expanded="false">Show plain-English summary</button>
+      <div class="tech-panel hidden" id="${esc(toggleId)}">${plainBlock}</div>`;
+  }
+  if (viewMode === "both") {
+    return `${plainBlock}<div class="tech-panel">${renderTechBlockHtml(tech)}</div>`;
+  }
+  // Default: "plain"
+  return `
+    ${plainBlock}
+    <button class="tech-toggle-btn" type="button" data-tech-toggle="${esc(toggleId)}" data-show-label="Show technical details" data-hide-label="Hide technical details" aria-expanded="false">Show technical details</button>
+    <div class="tech-panel hidden" id="${esc(toggleId)}">${renderTechBlockHtml(tech)}</div>`;
+}
+
+function bindTechToggles(root) {
+  root.querySelectorAll("[data-tech-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.dataset.techToggle);
+      if (!panel) return;
+      const isHidden = panel.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+      btn.textContent = isHidden ? (btn.dataset.showLabel || "Show technical details") : (btn.dataset.hideLabel || "Hide technical details");
+    });
+  });
+}
+
+// Theme persistence
+function initTheme() {
+  try {
+    const saved = localStorage.getItem("iflow_theme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+  } catch (_) {}
+}
+initTheme();
+
+function toggleTheme(btn) {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("iflow_theme", next); } catch (_) {}
+  if (btn) btn.textContent = next === "dark" ? "Light mode" : "Dark mode";
+}
+
+function themeLabel() {
+  return (document.documentElement.getAttribute("data-theme") || "dark") === "dark"
+    ? "Light mode" : "Dark mode";
+}
+
+function renderCardHTML(node, inlineBadge) {
+  const variant = node.variant ? ` variant-${esc(node.variant)}` : "";
+  const iconTone = node.icon_tone ? ` ${esc(node.icon_tone)}` : (node.variant ? " dark" : " teal");
+  const iconSvg = node.icon && ICONS[node.icon]
+    ? `<div class="icon${iconTone}" aria-hidden="true">${ICONS[node.icon]}</div>` : "";
+  const stepHtml = node.step !== undefined && node.step !== null
+    ? `<span class="step-num">${esc(node.step)}</span>` : "";
+  let badgeHtml = "";
+  if (node.badge) {
+    const style = node.badge_color ? ` style="background:${esc(node.badge_color)}"` : "";
+    const kind = esc(node.badge_kind || "ai");
+    badgeHtml = `<span class="badge-pill ${kind}${inlineBadge ? " inline" : ""}"${style}>${esc(node.badge)}</span>`;
+  }
+  const hasDetails = Boolean(node.details);
+  const dotHtml = hasDetails ? `<span class="detail-dot" title="Hover or click for details"></span>` : "";
+  const titleRow = inlineBadge ? `<h3>${esc(node.title)}${badgeHtml}</h3>` : `<h3>${esc(node.title)}</h3>`;
+  const bottomBadge = inlineBadge ? "" : badgeHtml;
+
+  return `
+    <article class="card${variant}" id="node-${esc(node.id)}" data-node-id="${esc(node.id)}"
+      ${node.step !== undefined ? `data-step="${esc(node.step)}"` : ""}
+      tabindex="0" role="button" aria-label="${esc(node.title)} — view details">
+      ${stepHtml}
+      ${dotHtml}
+      ${iconSvg}
+      <div class="card-body">
+        ${titleRow}
+        <div class="card-sub-wrap">${renderCardSubtitleHtml(node)}</div>
+        ${bottomBadge}
+      </div>
+    </article>`;
+}
+
+// Render standalone full-page view when URL has #page=<id>
+function renderFullPage(nodeId) {
+  const node = nodeMap.get(nodeId);
+  const app = document.getElementById("app");
+  if (!node) {
+    app.innerHTML = `<div class="full-page-shell">
+      <a class="back-link" href="${esc(window.location.href.split("#")[0])}">← Back to diagram</a>
+      <h1>Node not found</h1>
+      <p class="summary-text">No node with id <code>${esc(nodeId)}</code> exists in this diagram.</p>
+    </div>`;
+    return;
+  }
+  const d = node.details || {};
+  const conns = getConnections(node.id);
+  const detailSectionsHtml = buildDetailSectionsHtml(d, `full-tech-${node.id}`);
+  const linksHtml = (d.links || []).length ? `
+    <div>
+      <div class="sec-title">Resources &amp; Links</div>
+      <div class="links-list">${d.links.map(l => `<a class="ext-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)}</span><span>↗</span></a>`).join("")}</div>
+    </div>` : "";
+  const connHtml = (conns.incoming.length || conns.outgoing.length) ? `
+    <div>
+      <div class="sec-title">Connected Flow</div>
+      <div class="conn-list">
+        ${conns.incoming.map(e => {
+          const src = nodeMap.get(e.from);
+          return `<a class="conn-btn" style="text-decoration:none" href="${esc(pageUrlFor(e.from))}">← From ${esc(src ? src.title : e.from)}${e.label ? ` (${esc(e.label)})` : ""}</a>`;
+        }).join("")}
+        ${conns.outgoing.map(e => {
+          const dst = nodeMap.get(e.to);
+          return `<a class="conn-btn" style="text-decoration:none" href="${esc(pageUrlFor(e.to))}">→ To ${esc(dst ? dst.title : e.to)}${e.label ? ` (${esc(e.label)})` : ""}</a>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const displaySub = viewMode === "tech" ? (node.tech_subtitle || node.subtitle || "") : (node.subtitle || "");
+  app.innerHTML = `
+    <div class="full-page-shell">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <a class="back-link" href="${esc(window.location.href.split("#")[0].split("?")[0])}">← Back to ${esc(SPEC.title || "diagram")}</a>
+        <div class="top-controls">
+          ${renderModeSwitchHtml()}
+          <button class="theme-btn" id="themeBtn" type="button">${themeLabel()}</button>
+        </div>
+      </div>
+      <div>
+        <div class="meta-row" style="margin-bottom:10px;">
+          ${node.group ? `<span class="meta-chip">${esc(node.group)}</span>` : ""}
+          ${d.owner ? `<span class="meta-chip">Owner: ${esc(d.owner)}</span>` : ""}
+          ${d.status ? `<span class="meta-chip">Status: ${esc(d.status)}</span>` : ""}
+        </div>
+        <h1 style="font-size:28px;font-weight:800;">${esc(node.title)}</h1>
+        ${displaySub ? `<p class="subtitle">${esc(displaySub)}</p>` : ""}
+      </div>
+      ${detailSectionsHtml}
+      ${connHtml}
+      ${linksHtml}
+      ${d.url ? `<div><a class="primary-btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Open Live Tool / Dashboard ↗</a></div>` : ""}
+    </div>`;
+
+  document.getElementById("themeBtn").addEventListener("click", e => toggleTheme(e.currentTarget));
+  bindModeSwitch();
+  bindTechToggles(app);
+}
+
+// Render Main Diagram
+function renderDiagram() {
+  const isLayered = (SPEC.layout || (SPEC.layers ? "layered" : "pipeline")) === "layered";
+  const app = document.getElementById("app");
+  const hasRails = isLayered && SPEC.rails && (SPEC.rails.left || SPEC.rails.right);
+
+  const controlsHtml = `<div class="top-controls">${renderModeSwitchHtml()}<button class="theme-btn" id="themeBtn" type="button">${themeLabel()}</button></div>`;
+  const headerHtml = isLayered ? `
+    <header class="top-bar">
+      <div class="header-spacer"></div>
+      <div class="header-center">
+        <div class="title-banner"><h1>${formatTitle(SPEC.title, SPEC.accent)}</h1></div>
+        ${SPEC.subtitle ? `<p class="subtitle">${esc(SPEC.subtitle)}</p>` : ""}
+      </div>
+      ${controlsHtml}
+    </header>` : `
+    <header class="top-bar">
+      <div class="pipeline-header">
+        <h1>${formatTitle(SPEC.title, SPEC.accent)}</h1>
+        ${SPEC.subtitle ? `<p class="subtitle">${esc(SPEC.subtitle)}</p>` : ""}
+      </div>
+      ${controlsHtml}
+    </header>`;
+
+  let bodyHtml = "";
+  if (isLayered) {
+    const leftRail = SPEC.rails && SPEC.rails.left ? `
+      <div class="rail ${esc(SPEC.rails.left.tone || "muted")}" id="rail-left">
+        <div class="rail-inner">
+          ${SPEC.rails.left.step !== undefined ? `<span class="step-num rail-badge">${esc(SPEC.rails.left.step)}</span>` : ""}
+          <span class="rail-label">${esc(SPEC.rails.left.label)}</span>
+        </div>
+      </div>` : (hasRails ? `<div class="rail"></div>` : "");
+
+    const rightRail = SPEC.rails && SPEC.rails.right ? `
+      <div class="rail ${esc(SPEC.rails.right.tone || "teal")}" id="rail-right"
+        ${SPEC.rails.right.step !== undefined ? `data-step="${esc(SPEC.rails.right.step)}"` : ""}>
+        <div class="rail-inner">
+          ${SPEC.rails.right.step !== undefined ? `<span class="step-num rail-badge">${esc(SPEC.rails.right.step)}</span>` : ""}
+          <span class="rail-label">${esc(SPEC.rails.right.label)}</span>
+        </div>
+      </div>` : (hasRails ? `<div class="rail"></div>` : "");
+
+    const layersHtml = (SPEC.layers || []).map(layer => {
+      const tone = esc(layer.tone || "slate");
+      const tagsHtml = (layer.tags || []).map(t => `<span class="tag-pill">${esc(t)}</span>`).join("");
+      const renderRow = (nodes, gutterPx) => {
+        if (gutterPx && nodes.length >= 2) {
+          const cols = nodes.map(n => `${n.span || 1}fr`).join(` ${gutterPx}px `);
+          const items = nodes.map(n => renderCardHTML(n, true)).join("<div></div>");
+          return `<div class="layer-row" style="grid-template-columns:${cols};align-items:stretch;">
+            ${items}
+          </div>`;
+        }
+        const cols = nodes.map(n => `${n.span || 1}fr`).join(" ");
+        return `<div class="layer-row" style="grid-template-columns:${cols};">
+          ${nodes.map(n => renderCardHTML(n, true)).join("")}
+        </div>`;
+      };
+
+      let inner = "";
+      if (layer.container) {
+        const c = layer.container;
+        inner = `<div class="container-shell" id="node-${esc(c.id)}" data-node-id="${esc(c.id)}"
+          ${c.step !== undefined ? `data-step="${esc(c.step)}"` : ""}>
+          ${c.step !== undefined ? `<span class="step-num">${esc(c.step)}</span>` : ""}
+          ${renderRow(c.nodes || [], c.gutter_px)}
+        </div>`;
+      } else {
+        inner = renderRow(layer.nodes || [], layer.gutter_px);
+      }
+
+      return `<section class="layer tone-${tone}" id="layer-${esc(layer.id)}">
+        <div class="layer-head">
+          <div class="layer-tags">
+            <span class="layer-pill tone-${tone}">${esc(layer.label)}</span>
+            ${tagsHtml}
+          </div>
+          ${layer.note ? `<span class="layer-note">${esc(layer.note)}</span>` : ""}
+        </div>
+        ${inner}
+      </section>`;
+    }).join("");
+
+    bodyHtml = `<div class="canvas is-layered${hasRails ? " has-rails" : ""}" id="canvas">
+      <svg class="wires" id="wires"></svg>
+      ${leftRail}
+      <div class="layers">${layersHtml}</div>
+      ${rightRail}
+    </div>`;
+  } else {
+    const colsHtml = (SPEC.columns || []).map(col => `
+      <div class="pipe-col">
+        ${col.map(n => renderCardHTML(n, false)).join("")}
+      </div>`).join("");
+    bodyHtml = `<div class="canvas is-pipeline" id="canvas">
+      <svg class="wires" id="wires"></svg>
+      <div class="pipeline-board">${colsHtml}</div>
+    </div>`;
+  }
+
+  let footerHtml = "";
+  if (SPEC.journey && SPEC.journey.length) {
+    footerHtml = `<footer class="journey" aria-label="Journey steps">
+      <span class="journey-title">${esc(SPEC.journey_title || "THE JOURNEY")}</span>
+      ${SPEC.journey.map((j, idx) => `
+        ${idx > 0 ? `<span class="j-arrow" style="animation-delay:${((idx - 1) * 0.28).toFixed(2)}s">→</span>` : ""}
+        <button class="j-step" type="button" data-target="${esc(j.step)}" data-node="${esc(j.target_id || "")}">
+          <span class="j-num">${esc(j.step)}</span> ${esc(j.label)}
+        </button>`).join("")}
+    </footer>`;
+  } else if (SPEC.footer) {
+    footerHtml = `<footer class="pipe-footer">${esc(SPEC.footer)}</footer>`;
+  }
+
+  app.innerHTML = `${headerHtml}<div class="fit-outer" id="fitOuter"><div class="fit-inner" id="fitInner">${bodyHtml}${footerHtml}</div></div>`;
+
+  document.getElementById("themeBtn").addEventListener("click", e => toggleTheme(e.currentTarget));
+  bindModeSwitch();
+  bindInteractions();
+  requestAnimationFrame(() => setTimeout(fitAndDraw, 60));
+}
+
+let currentScale = 1;
+
+function fitAndDraw() {
+  const outer = document.getElementById("fitOuter");
+  const inner = document.getElementById("fitInner");
+  if (!outer || !inner) return;
+  const isLayered = (SPEC.layout || (SPEC.layers ? "layered" : "pipeline")) === "layered";
+  if (window.innerWidth <= 760) {
+    currentScale = 1;
+    inner.style.width = "100%";
+    inner.style.transform = "none";
+    outer.style.height = "auto";
+    const svg = document.getElementById("wires");
+    if (svg) svg.innerHTML = "";
+    const canvas = document.getElementById("canvas");
+    if (canvas) canvas.querySelectorAll(".edge-pill").forEach(e => e.remove());
+    return;
+  }
+
+  const designW = isLayered ? 1240 : 860;
+  const availW = Math.min(outer.clientWidth, Math.max(320, document.documentElement.clientWidth - 52));
+
+  if (availW > 0 && availW < designW) {
+    currentScale = availW / designW;
+    inner.style.width = `${designW}px`;
+    inner.style.transform = `scale(${currentScale})`;
+    outer.style.height = `${Math.ceil(inner.offsetHeight * currentScale) + 6}px`;
+  } else {
+    currentScale = 1;
+    inner.style.width = "100%";
+    inner.style.transform = "none";
+    outer.style.height = "auto";
+  }
+  drawWires();
+}
+
+function drawWires() {
+  const canvas = document.getElementById("canvas");
+  const svg = document.getElementById("wires");
+  if (!canvas || !svg) return;
+  svg.innerHTML = "";
+  canvas.querySelectorAll(".edge-pill").forEach(e => e.remove());
+
+  const isLayered = (SPEC.layout || (SPEC.layers ? "layered" : "pipeline")) === "layered";
+
+  const defs = document.createElementNS(NS, "defs");
+  [["teal","#14b8a6"],["gold","#fbbf24"],["red","#f87171"],["muted","#9ca3af"]].forEach(([name, color]) => {
+    const m = document.createElementNS(NS, "marker");
+    m.setAttribute("id", `arrow-${name}`);
+    m.setAttribute("viewBox", "0 0 10 10");
+    m.setAttribute("refX", "8");
+    m.setAttribute("refY", "5");
+    m.setAttribute("markerWidth", "6");
+    m.setAttribute("markerHeight", "6");
+    m.setAttribute("orient", "auto-start-reverse");
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M 1 1 L 9 5 L 1 9 z");
+    p.setAttribute("fill", color);
+    m.appendChild(p);
+    defs.appendChild(m);
+  });
+  svg.appendChild(defs);
+
+  const cb = canvas.getBoundingClientRect();
+  const s = currentScale || 1;
+  const rel = el => {
+    const r = el.getBoundingClientRect();
+    return {
+      left: (r.left - cb.left) / s,
+      right: (r.right - cb.left) / s,
+      top: (r.top - cb.top) / s,
+      bottom: (r.bottom - cb.top) / s,
+      cx: (r.left - cb.left + r.width / 2) / s,
+      cy: (r.top - cb.top + r.height / 2) / s
+    };
+  };
+  const findEl = id => document.getElementById(`node-${id}`) || document.getElementById(`layer-${id}`);
+
+  const addPath = (d, tone, arrow) => {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", d);
+    p.setAttribute("class", `wire ${tone}`);
+    if (arrow) p.setAttribute("marker-end", `url(#arrow-${tone})`);
+    svg.appendChild(p);
+  };
+
+  const addPill = (x, y, text, tone) => {
+    const el = document.createElement("div");
+    el.className = `edge-pill ${tone}`;
+    el.textContent = text;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    canvas.appendChild(el);
+  };
+
+  (SPEC.edges || []).forEach(edge => {
+    const aEl = findEl(edge.from);
+    const bEl = findEl(edge.to);
+    if (!aEl || !bEl) return;
+    const a = rel(aEl), b = rel(bEl);
+    const tone = edge.tone || (isLayered ? "teal" : "gold");
+    const route = edge.route || (isLayered ? "auto" : "curve");
+
+    if (!isLayered || route === "curve") {
+      const x1 = a.right, y1 = a.cy, x2 = b.left, y2 = b.cy;
+      const dx = Math.max(40, (x2 - x1) * 0.5);
+      addPath(`M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`, tone, true);
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      if (edge.dot) {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", mx); c.setAttribute("cy", my); c.setAttribute("r", 5.5);
+        c.setAttribute("class", "dot");
+        svg.appendChild(c);
+      }
+      if (edge.label) addPill(mx, my - 15, edge.label, tone);
+      return;
+    }
+
+    if (route === "left") {
+      addPath(`M ${a.left - 2} ${a.cy} L ${b.right + 6} ${b.cy}`, tone, true);
+      if (edge.label) addPill((a.left + b.right) / 2, b.cy - 15, edge.label, tone);
+    } else if (route === "right") {
+      addPath(`M ${a.right + 2} ${a.cy} L ${b.left - 6} ${b.cy}`, tone, true);
+      if (edge.label) addPill((a.right + b.left) / 2, a.cy - 15, edge.label, tone);
+    } else if (route === "feedback") {
+      const aLayer = aEl.closest(".layer");
+      const bLayer = bEl.closest(".layer");
+      const gutterY = aLayer && bLayer ? (rel(bLayer).bottom + rel(aLayer).top) / 2 : (a.top + b.bottom) / 2;
+      const startX = a.cx;
+      const endX = b.right - 36;
+      addPath(`M ${startX} ${a.top - 2} L ${startX} ${gutterY} L ${endX} ${gutterY} L ${endX} ${b.bottom + 4}`, tone, true);
+      if (edge.label) addPill((startX + endX) / 2, gutterY, edge.label, tone);
+    } else if (route === "data-feed") {
+      const x = a.right - 22;
+      addPath(`M ${x} ${a.bottom + 1} L ${x} ${b.top - 4}`, tone, true);
+      if (edge.label) addPill(x - 38, (a.bottom + b.top) / 2, edge.label, tone);
+    } else {
+      // down / auto between layers
+      const aLayer = aEl.closest(".layer") || aEl;
+      const bLayer = bEl.closest(".layer") || bEl;
+      const x = edge.align === "right" ? a.right - 22 : a.left + (a.right - a.left) * 0.45;
+      const y1 = rel(aLayer).bottom + 1;
+      const y2 = rel(bLayer).top - 4;
+      addPath(`M ${x} ${y1} L ${x} ${y2}`, tone, true);
+      if (edge.label) addPill(x + 48, (y1 + y2) / 2, edge.label, tone);
+    }
+  });
+
+  // Side rails
+  if (isLayered && SPEC.rails) {
+    ["left", "right"].forEach(side => {
+      const cfg = SPEC.rails[side];
+      if (!cfg) return;
+      const railEl = document.getElementById(`rail-${side}`);
+      const fromEl = document.getElementById(`layer-${cfg.from_layer}`);
+      const toEl = document.getElementById(`layer-${cfg.to_layer}`);
+      if (!railEl || !fromEl || !toEl) return;
+      const x = rel(railEl).cx;
+      const y1 = rel(fromEl).bottom - 20;
+      const y2 = rel(toEl).top + 18;
+      addPath(`M ${x} ${y1} L ${x} ${y2}`, cfg.tone || (side === "right" ? "teal" : "muted"), true);
+    });
+  }
+}
+
+// Hover Popover + Click Drawer
+const popover = document.getElementById("popover");
+const drawer = document.getElementById("drawer");
+const backdrop = document.getElementById("drawerBackdrop");
+
+function showPopover(node, ev) {
+  const d = node.details;
+  if (!d) return;
+  const tech = d.technical;
+  const src = (viewMode === "tech" && tech) ? tech : d;
+  let bulletsList = (src.bullets || []).slice(0, 3);
+  if (viewMode === "both" && tech && (tech.bullets || []).length) {
+    bulletsList = (d.bullets || []).slice(0, 2).concat([tech.bullets[0]]);
+  }
+  const bulletsHtml = bulletsList.map(b => `<li>${esc(b)}</li>`).join("");
+  const metricsHtml = (src.metrics || []).slice(0, 3).map(m =>
+    `<span class="pop-metric">${esc(m.label)}: <strong>${esc(m.value)}</strong></span>`).join("");
+  const hintText = d.open_url_on_click && d.url
+    ? "Click to open link ↗"
+    : (tech && viewMode === "plain" ? "Click for drawer & technical details ↗" : "Click for drawer · Open full page ↗");
+  popover.innerHTML = `
+    <div class="pop-head">
+      <span class="pop-title">${esc(node.title)}</span>
+      ${d.owner ? `<span class="pop-owner">${esc(d.owner)}</span>` : ""}
+    </div>
+    ${src.summary ? `<p class="pop-summary">${esc(src.summary)}</p>` : ""}
+    ${bulletsHtml ? `<ul class="pop-bullets">${bulletsHtml}</ul>` : ""}
+    ${metricsHtml ? `<div class="pop-metrics">${metricsHtml}</div>` : ""}
+    <div class="pop-hint">${hintText}</div>`;
+
+  const pad = 14;
+  popover.classList.add("visible");
+  popover.setAttribute("aria-hidden", "false");
+  const pw = popover.offsetWidth || 300;
+  const ph = popover.offsetHeight || 120;
+  let x = ev.clientX + 16;
+  let y = ev.clientY + 16;
+  if (x + pw > window.innerWidth - pad) x = ev.clientX - pw - 16;
+  if (y + ph > window.innerHeight - pad) y = window.innerHeight - ph - pad;
+  if (x < pad) x = pad;
+  if (y < pad) y = pad;
+  popover.style.left = `${x}px`;
+  popover.style.top = `${y}px`;
+}
+
+function hidePopover() {
+  popover.classList.remove("visible");
+  popover.setAttribute("aria-hidden", "true");
+}
+
+function openDrawer(nodeId) {
+  const node = nodeMap.get(nodeId);
+  if (!node) return;
+  activeDrawerNodeId = nodeId;
+  const d = node.details || {};
+  if (d.open_url_on_click && d.url) {
+    window.open(d.url, "_blank", "noopener,noreferrer");
+    return;
+  }
+  hidePopover();
+
+  document.getElementById("drawerTitle").textContent = node.title;
+  const drawerSub = viewMode === "tech" ? (node.tech_subtitle || node.subtitle || node.group || "") : (node.subtitle || node.group || "");
+  document.getElementById("drawerSub").textContent = drawerSub;
+
+  const conns = getConnections(node.id);
+  const metaChips = [
+    node.group ? `<span class="meta-chip">${esc(node.group)}</span>` : "",
+    d.owner ? `<span class="meta-chip">Owner: ${esc(d.owner)}</span>` : "",
+    d.status ? `<span class="meta-chip">Status: ${esc(d.status)}</span>` : ""
+  ].filter(Boolean).join("");
+
+  const detailSectionsHtml = buildDetailSectionsHtml(d, `drawer-tech-${node.id}`);
+
+  const connHtml = (conns.incoming.length || conns.outgoing.length) ? `
+    <div>
+      <div class="sec-title">Connected Steps</div>
+      <div class="conn-list">
+        ${conns.incoming.map(e => {
+          const src = nodeMap.get(e.from);
+          return `<button class="conn-btn" type="button" data-jump="${esc(e.from)}">← ${esc(src ? src.title : e.from)}${e.label ? ` (${esc(e.label)})` : ""}</button>`;
+        }).join("")}
+        ${conns.outgoing.map(e => {
+          const dst = nodeMap.get(e.to);
+          return `<button class="conn-btn" type="button" data-jump="${esc(e.to)}">→ ${esc(dst ? dst.title : e.to)}${e.label ? ` (${esc(e.label)})` : ""}</button>`;
+        }).join("")}
+      </div>
+    </div>` : "";
+
+  const linksHtml = (d.links || []).length ? `
+    <div>
+      <div class="sec-title">Links</div>
+      <div class="links-list">${d.links.map(l => `<a class="ext-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.label)}</span><span>↗</span></a>`).join("")}</div>
+    </div>` : "";
+
+  const emptyNote = (!d.summary && !(d.bullets || []).length && !(d.metrics || []).length && !d.technical)
+    ? `<p class="summary-text" style="color:var(--muted);">Add a <code>details</code> block to this node in the JSON spec to show rich metrics, bullets, and links here.</p>` : "";
+
+  const drawerBody = document.getElementById("drawerBody");
+  drawerBody.innerHTML = `
+    ${metaChips ? `<div class="meta-row">${metaChips}</div>` : ""}
+    ${detailSectionsHtml}
+    ${connHtml}
+    ${linksHtml}
+    ${emptyNote}`;
+
+  drawerBody.querySelectorAll("[data-jump]").forEach(btn => {
+    btn.addEventListener("click", () => openDrawer(btn.dataset.jump));
+  });
+  bindTechToggles(drawerBody);
+
+  const fullUrl = pageUrlFor(node.id);
+  document.getElementById("drawerFooter").innerHTML = `
+    <a class="primary-btn" href="${esc(fullUrl)}" target="_blank" rel="noopener noreferrer">Open full page ↗</a>
+    ${d.url ? `<a class="theme-btn" style="display:inline-flex;align-items:center;text-decoration:none;" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">External link ↗</a>` : ""}`;
+
+  backdrop.classList.add("open");
+  drawer.classList.add("open");
+}
+
+function closeDrawer() {
+  backdrop.classList.remove("open");
+  drawer.classList.remove("open");
+}
+
+document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+backdrop.addEventListener("click", closeDrawer);
+window.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+function bindInteractions() {
+  document.querySelectorAll(".card[data-node-id]").forEach(el => {
+    const id = el.dataset.nodeId;
+    const node = nodeMap.get(id);
+    if (!node) return;
+    el.addEventListener("mouseenter", ev => showPopover(node, ev));
+    el.addEventListener("mousemove", ev => showPopover(node, ev));
+    el.addEventListener("mouseleave", hidePopover);
+    el.addEventListener("click", () => openDrawer(id));
+    el.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openDrawer(id);
+      }
+    });
+  });
+
+  const jSteps = document.querySelectorAll(".j-step");
+  const targets = document.querySelectorAll("[data-step]");
+  const highlightStep = num => {
+    jSteps.forEach(b => b.classList.toggle("active", b.dataset.target === num));
+    targets.forEach(t => t.classList.toggle("active", t.dataset.step === num));
+  };
+  jSteps.forEach(btn => {
+    const targetNode = btn.dataset.node ? nodeMap.get(btn.dataset.node) : null;
+    btn.addEventListener("mouseenter", ev => {
+      highlightStep(btn.dataset.target);
+      if (targetNode) showPopover(targetNode, ev);
+    });
+    btn.addEventListener("mousemove", ev => {
+      if (targetNode) showPopover(targetNode, ev);
+    });
+    btn.addEventListener("mouseleave", hidePopover);
+    btn.addEventListener("click", () => {
+      highlightStep(btn.dataset.target);
+      if (targetNode) openDrawer(targetNode.id);
+    });
+  });
+  const journey = document.querySelector(".journey");
+  if (journey) journey.addEventListener("mouseleave", () => { highlightStep(null); hidePopover(); });
+}
+
+function boot() {
+  closeDrawer();
+  hidePopover();
+  const hash = window.location.hash || "";
+  if (hash.startsWith("#page=")) {
+    renderFullPage(decodeURIComponent(hash.slice(6)));
+  } else {
+    renderDiagram();
+  }
+}
+
+window.addEventListener("hashchange", boot);
+window.addEventListener("resize", fitAndDraw);
+boot();
+</script>
+</body>
+</html>

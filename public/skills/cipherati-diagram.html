@@ -182,106 +182,17 @@
 
     <section class="glass-stage" style="margin-top:24px;">
       
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
         <div>
-          <div style="font-size:11px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.06em;">Interactive Layered Architecture Demo</div>
-          <h2 style="margin:2px 0 0;">Click any box to inspect it — or switch technical depth</h2>
+          <div style="font-size:11px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.06em;">Real Compiled Output • Built by cipherati-diagram</div>
+          <h2 style="margin:2px 0 0;">Online Order → Tax Invoice Architecture (Light &amp; Dark Modes)</h2>
+          <p style="margin:2px 0 0;font-size:13px;color:#475569;">Try the <strong>Light / Dark</strong> switch, <strong>Plain English · + Technical · Technical Only</strong> toggle, or click any card to open the detail drawer.</p>
         </div>
-        <div class="tabs" role="tablist" aria-label="Diagram detail level">
-          <button type="button" role="tab" aria-selected="true" class="tab on" id="d-plain" onclick="setMode('plain')">Plain English</button>
-          <button type="button" role="tab" aria-selected="false" class="tab" id="d-both" onclick="setMode('both')">+ Technical</button>
-          <button type="button" role="tab" aria-selected="false" class="tab" id="d-tech" onclick="setMode('tech')">Technical Only</button>
-        </div>
+        <a href="./sample-diagram.html" target="_blank" rel="noopener" class="btn-primary">Open Fullscreen Sample ↗</a>
       </div>
-
-      <div class="lanes-grid" id="diagram-lanes"></div>
-      <div class="feedback-bar" id="feedback-bar"></div>
-      <div class="inspector" id="node-inspector" aria-live="polite"></div>
-
-      <script>
-        const lanes = [
-          {
-            cls: "lane lane-blue",
-            hdr: "1. Plan & Guard",
-            nodes: [
-              { id: "boot", badge: "Auto", plain: ["Morning Memory", "Loads yesterday's notes and standing rules."], tech: ["session_boot.py", "Injects MEMORY.md + HANDOFF.md on boot"], detailPlain: "Starts every session warm so the agent already knows your repo rules and preferences.", detailTech: "hooks/session_boot.py reads plugin MEMORY.md (max 1200 chars) + workspace HANDOFF.md & BUILD.md." },
-              { id: "plan", badge: "1-Gate", plain: ["1-Page Plan", "Asks 2–4 questions and locks file lanes."], tech: ["BUILD.md Contract", "Goal, OWNS, NEVER, DONE WHEN + Go gate"], detailPlain: "Stops the agent from guessing on big tasks by agreeing on scope and checks first.", detailTech: "Skips questionnaires on tiny tweaks; writes BUILD.md and waits for explicit Go on multi-file work." }
-            ]
-          },
-          {
-            cls: "lane lane-amber",
-            hdr: "2. Build & Shield",
-            nodes: [
-              { id: "workers", badge: "Parallel", plain: ["Separate Work Lanes", "Each worker edits only its assigned files."], tech: ["/swarm · branch", "4-line brief isolates OWNS/NEVER per worker"], detailPlain: "Prevents two agents from overwriting each other's code at the same time.", detailTech: "Uses workspace='branch' and pre_tool_shield.py to block edits outside OWNS or inside NEVER." },
-              { id: "shield", badge: "Safety", plain: ["Secret Blocker", "Stops API keys from ever being saved to code."], tech: ["pre_tool_shield.py", "PreToolUse regex blocks AKIA/AIza/ghp_/sk-"], detailPlain: "Catches leaked passwords or keys before they ever reach git.", detailTech: "Deterministic Python hook ($0) inspects write_file/edit_file payloads before execution." }
-            ]
-          },
-          {
-            cls: "lane lane-emerald",
-            hdr: "3. Verify & Ship",
-            nodes: [
-              { id: "skeptic", badge: "Read-Only", plain: ["Independent Checker", "Fresh reviewer re-runs real tests."], tech: ["agents/skeptic.md", "Read-only subagent: APPROVED or BOUNCED"], detailPlain: "The builder never grades its own homework — a separate checker verifies every claim.", detailTech: "Cannot edit files; opens cited file:line and re-runs test/build commands." },
-              { id: "gate", badge: "Ship", plain: ["Final Receipt Gate", "Blocks 'Done' if checks haven't passed."], tech: ["stop_receipt_gate.py", "Verifies real test receipt before closing"], detailPlain: "Guarantees you never get 'Everything works!' on broken code.", detailTech: "Stop hook checks for verified command/build proof and updates HANDOFF.md." }
-            ]
-          }
-        ];
-
-        let dMode = "plain";
-        let selectedId = "skeptic";
-        let showTechInDrawer = false;
-
-        function findNode(id) {
-          for (const l of lanes) for (const n of l.nodes) if (n.id === id) return n;
-          return lanes[0].nodes[0];
-        }
-
-        function renderDiagram() {
-          const grid = document.getElementById("diagram-lanes");
-          let html = "";
-          lanes.forEach((lane, idx) => {
-            html += '<div class="' + lane.cls + '"><div class="lane-hdr">' + lane.hdr + '</div>';
-            lane.nodes.forEach(n => {
-              const title = dMode === "tech" ? n.tech[0] : n.plain[0];
-              const sub = dMode === "plain" ? n.plain[1] : (dMode === "both" ? n.plain[1] + ' · ' + n.tech[0] : n.tech[1]);
-              html += '<button type="button" class="d-node' + (selectedId === n.id ? ' sel' : '') + '" onclick="pickNode(\'' + n.id + '\')">' +
-                '<div class="d-node-top"><span class="d-node-title">' + title + '</span><span class="d-node-badge">' + n.badge + '</span></div>' +
-                '<p class="d-node-sub">' + sub + '</p></button>';
-            });
-            html += '</div>';
-            if (idx < lanes.length - 1) html += '<div class="lane-arrow" aria-hidden="true">→</div>';
-          });
-          grid.innerHTML = html;
-
-          document.getElementById("feedback-bar").innerHTML = dMode === "tech"
-            ? '<span>↺ Feedback Loop: VERDICT: BOUNCED or 2x check failure → return to Lane 2</span><span>Zero silent skips</span>'
-            : '<span>↺ Feedback Loop: If the independent checker finds a bug → loops back to Lane 2 to fix</span><span>No fake "Done"</span>';
-
-          const cur = findNode(selectedId);
-          const showTech = dMode !== "plain" || showTechInDrawer;
-          document.getElementById("node-inspector").innerHTML =
-            '<div style="flex:1;min-width:220px;">' +
-              '<div style="font-size:11px;font-weight:700;color:#2563eb;text-transform:uppercase;">Selected Step • ' + cur.badge + '</div>' +
-              '<div style="font-size:15px;font-weight:700;color:#020617;margin:2px 0 4px;">' + (dMode === "tech" ? cur.tech[0] : cur.plain[0]) + '</div>' +
-              '<p style="margin:0;font-size:13.5px;color:#334155;">' + (showTech ? cur.detailTech : cur.detailPlain) + '</p>' +
-            '</div>' +
-            (dMode === "plain"
-              ? '<button type="button" class="btn-secondary" onclick="toggleDrawerTech()">' + (showTechInDrawer ? 'Hide technical details' : 'Show technical details') + '</button>'
-              : '');
-        }
-
-        function setMode(m) {
-          dMode = m;
-          ['plain','both','tech'].forEach(id => {
-            const el = document.getElementById('d-' + id);
-            el.className = (id === m ? 'tab on' : 'tab');
-            el.setAttribute('aria-selected', id === m ? 'true' : 'false');
-          });
-          renderDiagram();
-        }
-        function pickNode(id) { selectedId = id; renderDiagram(); }
-        function toggleDrawerTech() { showTechInDrawer = !showTechInDrawer; renderDiagram(); }
-        renderDiagram();
-      </script>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid #cbd5e1;background:#ffffff;">
+        <iframe src="./sample-diagram.html" title="Interactive Online Order to Tax Invoice Architecture Diagram" style="width:100%;height:760px;border:0;display:block;" loading="lazy"></iframe>
+      </div>
     </section>
 
     <section class="glass-stage" style="margin-top:24px;">
