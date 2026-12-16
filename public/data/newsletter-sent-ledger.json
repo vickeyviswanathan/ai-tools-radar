@@ -137,7 +137,8 @@
     "axolotl",
     "OpenLLM",
     "next ai draw io",
-    "phoenix"
+    "phoenix",
+    "oumi"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -212,12 +213,10 @@
     "⚡ Recap: Microsoft IIS 0-Day, iPhone Spyware, Crypto Wallet Implants, Fake AI Tools and More",
     "Solana hacking spree sees over $6M stolen during past ten days",
     "Crypto theft surges 210% in 2026 as hackers steal nearly $9B - Report",
-    "Tom Lee Says It's 'Very Reckless' To Claim Bitcoin Can Be Hacked After Bill Gates' AI Warning - Calls October Sell-Off 'Engineered'"
+    "Tom Lee Says It's 'Very Reckless' To Claim Bitcoin Can Be Hacked After Bill Gates' AI Warning - Calls October Sell-Off 'Engineered'",
+    "Cybersecurity company Cyera valued at $20 billion in latest funding round"
   ],
   "sentQuickHitTitles": [
-    "India Inc tightens third-party vendor checks over data breach liability ahead of DPDP Act deadline",
-    "Cyberattack hits UK's biggest-spending govt department handling pensions, benefits",
-    "Bajaj Finance spreads cyber fraud awareness in rural Odisha",
     "Hackers breach key US Air Force cloud platform - Reuters",
     "South Korea confirms data breach affecting 113,855 postal customers",
     "Mann Ki Baat episode 140: From cyber fraud to AI, what PM Modi said",
@@ -364,6 +363,9 @@
     "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
     "Lavarage Hack: Stolen SOL and USDC Moved to Ethereum via Tornado Cash",
     "DeFi Exploits: 6 Since Mid-November, Mostly Stolen Keys",
-    "Schaeffler India, IISc and FSID collaborate on quantum-safe automotive cybersecurity"
+    "Schaeffler India, IISc and FSID collaborate on quantum-safe automotive cybersecurity",
+    "Cisco's Jeetu Patel on the Future of AI, Agentic AI & Cybersecurity | Fortune India: In Conversation",
+    "Indian IT Wants to Turn AI's Cybersecurity Problem Into a Business",
+    "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts"
   ]
 }
