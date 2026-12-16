@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Skills | Cipherati</title>
+  <meta name="description" content="Four drop-in AI agent skills by Cipherati: engineering workflow, interactive HTML diagrams, zero-training UX & DPDP audits, and Feynman plain-English explainers." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cipherati.com/ai-agent-skills.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #ffffff; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .bg-ribbons { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #ffffff; }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.38; }
+    .orb-1 { width: 440px; height: 440px; top: -110px; left: -60px; background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .orb-2 { width: 400px; height: 400px; top: 80px; right: -80px; background: linear-gradient(135deg, #10b981, #38bdf8); }
+    .orb-3 { width: 440px; height: 340px; bottom: -90px; left: 22%; background: linear-gradient(135deg, #f59e0b, #fb7185); opacity: 0.25; }
+    .wrap { position: relative; z-index: 10; max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+    .back-link { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 600; color: #475569; }
+    .back-link:hover { color: #020617; }
+    .glass-stage {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px -22px rgba(15, 23, 42, 0.14);
+      border-radius: 24px; padding: 24px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+      border-radius: 18px; padding: 20px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .glass-card:hover { border-color: #cbd5e1; transform: translateY(-1px); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 4px 10px; border-radius: 9999px;
+    }
+    h1 { margin: 14px 0 10px; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -0.025em; color: #020617; }
+    h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #020617; }
+    .lead { margin: 0; max-width: 660px; font-size: 16px; color: #475569; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .split-grab { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: start; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
+      border-radius: 9999px; background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
+      padding: 8px 16px; border-radius: 12px; border: 0;
+      background: #020617; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
+      padding: 8px 16px; border-radius: 12px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #0f172a; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: #94a3b8; }
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; max-width: 100%; }
+    .tab {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 7px 13px;
+      border-radius: 9px; border: 0; background: transparent; color: #475569;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .tab.on { background: #ffffff; color: #020617; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+    pre.codebox {
+      margin: 0; padding: 14px; border-radius: 14px; border: 1px solid #e2e8f0;
+      background: #f8fafc; color: #1e293b; font-size: 12px; line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre-wrap; word-break: break-word; max-height: 440px; overflow: auto;
+    }
+    .flow-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .flow-node { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px; }
+    .flow-node .step { font-size: 11px; font-weight: 700; color: #2563eb; margin-bottom: 4px; }
+    .flow-node .title { font-size: 13.5px; font-weight: 700; color: #020617; margin-bottom: 4px; }
+    .flow-node .desc { font-size: 12.5px; color: #475569; margin: 0; }
+    .ul-clean { margin: 10px 0 16px; padding-left: 18px; color: #334155; font-size: 13.5px; }
+    .ul-clean li + li { margin-top: 4px; }
+    @media (max-width: 780px) {
+      .grid-2, .grid-4, .split-grab, .flow-row { grid-template-columns: minmax(0, 1fr); }
+      .glass-stage { padding: 16px; border-radius: 18px; }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { padding: 7px 10px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ribbons" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <main class="wrap">
+    <div class="topbar">
+      <a href="./index.html" class="back-link">← Back to Cipherati</a>
+      <a href="./ai-agent-playbook.html" class="back-link">AI Agent Playbook →</a>
+    </div>
+    <section style="margin-top:28px;">
+      <span class="kicker">Open Agent Toolkit • 4 Drop-In Skills</span>
+      <h1>AI Agent Skills</h1>
+      <p class="lead">Focused skills that keep coding agents honest, clear, and easy to work with across Antigravity, Claude Code, Cursor, Copilot, and ChatGPT.</p>
+    </section>
+    <section class="grid-2" aria-label="Available AI Agent Skills">
+      
+        <a href="./ai-agent-playbook.html" class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span class="pill">Engineering Workflow</span>
+              <span style="font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:#2563eb;">/cipherati</span>
+            </div>
+            <h2>cipherati</h2>
+            <p style="margin:0;font-size:14px;color:#475569;">Size jobs in 10 seconds, lock scope in BUILD.md, verify with a read-only skeptic, and keep MEMORY.md + HANDOFF.md across sessions.</p>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#020617;">Open Playbook →</div>
+        </a>
+        <a href="./skills/cipherati-diagram.html" class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span class="pill">Visual Flowcharts</span>
+              <span style="font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:#2563eb;">/cipherati-diagram</span>
+            </div>
+            <h2>cipherati-diagram</h2>
+            <p style="margin:0;font-size:14px;color:#475569;">Turn messy notes, code, or screenshots into one shareable HTML flowchart with a Plain English · + Technical · Technical Only toggle.</p>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#020617;">Open Skill →</div>
+        </a>
+        <a href="./skills/less-is-more-ux.html" class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span class="pill">UI/UX & DPDP Audit</span>
+              <span style="font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:#2563eb;">/less-is-more-ux</span>
+            </div>
+            <h2>less-is-more-ux</h2>
+            <p style="margin:0;font-size:14px;color:#475569;">Audit real UIs first, enforce one primary action per screen, fix mobile & keyboard gaps, and apply balanced India DPDP Act 2023 consent.</p>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#020617;">Open Skill →</div>
+        </a>
+        <a href="./skills/feynman.html" class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span class="pill">Plain-English Explainer</span>
+              <span style="font-family:ui-monospace,monospace;font-size:12px;font-weight:700;color:#2563eb;">/feynman</span>
+            </div>
+            <h2>feynman</h2>
+            <p style="margin:0;font-size:14px;color:#475569;">Explain any codebase, bug, architecture, or PDF in 20 seconds: what it is, one everyday analogy, 3–4 short steps, and what breaks.</p>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#020617;">Open Skill →</div>
+        </a>
+    </section>
+  </main>
+</body>
+</html>

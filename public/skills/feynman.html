@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>feynman — AI Agent Skill | Cipherati</title>
+  <meta name="description" content="Cuts through technical jargon in 20 seconds with a 4-part structure: what it is, one analogy, 3–4 steps, and what breaks." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cipherati.com/skills/feynman.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #ffffff; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .bg-ribbons { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #ffffff; }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.38; }
+    .orb-1 { width: 440px; height: 440px; top: -110px; left: -60px; background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .orb-2 { width: 400px; height: 400px; top: 80px; right: -80px; background: linear-gradient(135deg, #10b981, #38bdf8); }
+    .orb-3 { width: 440px; height: 340px; bottom: -90px; left: 22%; background: linear-gradient(135deg, #f59e0b, #fb7185); opacity: 0.25; }
+    .wrap { position: relative; z-index: 10; max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
+    .back-link { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 600; color: #475569; }
+    .back-link:hover { color: #020617; }
+    .glass-stage {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px -22px rgba(15, 23, 42, 0.14);
+      border-radius: 24px; padding: 24px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+      border-radius: 18px; padding: 20px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .glass-card:hover { border-color: #cbd5e1; transform: translateY(-1px); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 4px 10px; border-radius: 9999px;
+    }
+    h1 { margin: 14px 0 10px; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -0.025em; color: #020617; }
+    h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #020617; }
+    .lead { margin: 0; max-width: 660px; font-size: 16px; color: #475569; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .split-grab { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: start; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
+      border-radius: 9999px; background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
+      padding: 8px 16px; border-radius: 12px; border: 0;
+      background: #020617; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
+      padding: 8px 16px; border-radius: 12px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #0f172a; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: #94a3b8; }
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; max-width: 100%; }
+    .tab {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 7px 13px;
+      border-radius: 9px; border: 0; background: transparent; color: #475569;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .tab.on { background: #ffffff; color: #020617; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+    pre.codebox {
+      margin: 0; padding: 14px; border-radius: 14px; border: 1px solid #e2e8f0;
+      background: #f8fafc; color: #1e293b; font-size: 12px; line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre-wrap; word-break: break-word; max-height: 440px; overflow: auto;
+    }
+    .flow-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .flow-node { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px; }
+    .flow-node .step { font-size: 11px; font-weight: 700; color: #2563eb; margin-bottom: 4px; }
+    .flow-node .title { font-size: 13.5px; font-weight: 700; color: #020617; margin-bottom: 4px; }
+    .flow-node .desc { font-size: 12.5px; color: #475569; margin: 0; }
+    .ul-clean { margin: 10px 0 16px; padding-left: 18px; color: #334155; font-size: 13.5px; }
+    .ul-clean li + li { margin-top: 4px; }
+    @media (max-width: 780px) {
+      .grid-2, .grid-4, .split-grab, .flow-row { grid-template-columns: minmax(0, 1fr); }
+      .glass-stage { padding: 16px; border-radius: 18px; }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { padding: 7px 10px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ribbons" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <main class="wrap">
+    <div class="topbar">
+      <a href="../ai-agent-skills.html" class="back-link">← All AI Agent Skills</a>
+      <a href="../index.html" class="back-link">Cipherati Home →</a>
+    </div>
+
+    <section style="margin-top:26px;">
+      <span class="kicker">Plain-English Explainer • /feynman</span>
+      <h1>Explain any codebase, bug, or PDF in plain everyday English.</h1>
+      <p class="lead">Cuts through technical jargon in 20 seconds with a 4-part structure: what it is, one analogy, 3–4 steps, and what breaks.</p>
+      <ul class="ul-clean">
+        <li>Zero buzzwords — if a technical term is needed, translates it immediately</li><li>Grounded in the real files/code, never guessed from memory</li><li>Turns complex audits or incident reports into executive-ready notes</li>
+      </ul>
+    </section>
+
+    <section class="glass-stage" style="margin-top:24px;">
+      
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.05em;">Live Demo • Pick a Topic</div>
+          <div style="font-size:15px;font-weight:700;color:#020617;">Same 4-part plain breakdown every time</div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Feynman topic examples">
+          <button type="button" role="tab" aria-selected="true" class="tab on" id="f-cron" onclick="setFeynman('cron')">Missed Email</button>
+          <button type="button" role="tab" aria-selected="false" class="tab" id="f-rce" onclick="setFeynman('rce')">Filter Bug</button>
+          <button type="button" role="tab" aria-selected="false" class="tab" id="f-keys" onclick="setFeynman('keys')">Keyboard Bug</button>
+        </div>
+      </div>
+      <div class="grid-2" id="feynman-cards" style="margin-top:16px;"></div>
+      <script>
+        const topics = {
+          cron: [
+            ["1. What it is", "Your morning email didn't break — the shared alarm clock just skipped ringing today."],
+            ["2. Everyday analogy", "Like asking a busy hotel front desk for a 7:00 AM wake-up call; when 10,000 rooms ask at once, some rooms get skipped."],
+            ["3. How it works", "1) GitHub runs your job at off-peak minutes. 2) Your laptop backup checks at 8:15 AM. 3) Resend checks if today already went out so nobody gets emailed twice."],
+            ["4. What breaks", "If you rely only on a free top-of-the-hour schedule without a backup trigger, mornings get missed silently."]
+          ],
+          rce: [
+            ["1. What it is", "A sanctions story slipped into cyber news because a filter matched three letters inside an ordinary word."],
+            ["2. Everyday analogy", "Like blocking the word 'cat' and accidentally throwing out every email containing 'vacation'."],
+            ["3. How it works", "1) The filter looked for 'rce' anywhere in a headline. 2) The word 'souRCes' contained 'rce'. 3) Switching to whole-word matching fixed it."],
+            ["4. What breaks", "Short abbreviations without word boundaries quietly let off-topic stories through."]
+          ],
+          keys: [
+            ["1. What it is", "Search results looked clickable with a mouse, but keyboard Tab jumped straight past them."],
+            ["2. Everyday analogy", "Like painting a door on a wall — it looks like a door, but the handle isn't wired to open."],
+            ["3. How it works", "1) Results were plain div boxes. 2) Browsers only stop Tab on real button or link elements. 3) Switching to native button elements fixed keyboard navigation."],
+            ["4. What breaks", "Keyboard users accidentally trigger the next button on the page instead of opening their search result."]
+          ]
+        };
+        function setFeynman(k) {
+          ['cron','rce','keys'].forEach(id => {
+            const el = document.getElementById('f-' + id);
+            el.className = (id === k ? 'tab on' : 'tab');
+            el.setAttribute('aria-selected', id === k ? 'true' : 'false');
+          });
+          document.getElementById('feynman-cards').innerHTML = topics[k].map(b =>
+            '<div class="glass-card" style="padding:16px;"><div style="font-size:13px;font-weight:700;color:#020617;margin-bottom:4px;">' + b[0] + '</div><p style="margin:0;font-size:13px;color:#475569;">' + b[1] + '</p></div>'
+          ).join('');
+        }
+        setFeynman('cron');
+      </script>
+    </section>
+
+    <section class="glass-stage" style="margin-top:24px;">
+      <div style="margin-bottom:14px;">
+        <h2 style="margin-bottom:4px;">Grab the skill for your AI tool</h2>
+        <p style="margin:0;font-size:13.5px;color:#475569;">Plain markdown — inspect every line before saving or copying.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="AI tool selector">
+        <button type="button" role="tab" aria-selected="true" class="tab on" id="t-antigravity" onclick="setTool('antigravity')">Antigravity</button>
+        <button type="button" role="tab" aria-selected="false" class="tab" id="t-claude" onclick="setTool('claude')">Claude Code</button>
+        <button type="button" role="tab" aria-selected="false" class="tab" id="t-cursor" onclick="setTool('cursor')">Cursor / Windsurf</button>
+        <button type="button" role="tab" aria-selected="false" class="tab" id="t-copilot" onclick="setTool('copilot')">GitHub Copilot</button>
+        <button type="button" role="tab" aria-selected="false" class="tab" id="t-any" onclick="setTool('any')">ChatGPT / Any LLM</button>
+      </div>
+
+      <div class="split-grab" style="margin-top:16px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div id="t-path" style="font-family:ui-monospace,monospace;font-size:11.5px;font-weight:600;background:#ffffff;border:1px solid #e2e8f0;padding:6px 10px;border-radius:8px;width:fit-content;max-width:100%;overflow-wrap:anywhere;"></div>
+          <div id="t-desc" style="font-size:13.5px;color:#475569;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;">
+            <button type="button" class="btn-primary" id="dl-btn" onclick="dl()">Download SKILL.md</button>
+            <button type="button" class="btn-secondary" id="cp-btn" onclick="cp()">Copy code</button>
+          </div>
+        </div>
+        <div>
+          <div id="t-file" style="font-family:ui-monospace,monospace;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;"></div>
+          <pre class="codebox" id="t-code"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SKILL_MD = "---\nname: feynman\ndescription: Explain any codebase, bug, architecture, PDF, or security finding using the Feynman Method (plain words, 1 analogy, 3-4 steps, what breaks).\n---\n\n# Feynman Method (/feynman)\n\nAlways reply in 4 crisp parts:\n1. **What it is:** 1 plain sentence in everyday language.\n2. **Everyday analogy:** 1 concrete real-life comparison.\n3. **How it works:** 3-4 short numbered steps.\n4. **What breaks / why it matters:** 1 practical takeaway.";
+    const SLUG = "feynman";
+    const BODY = SKILL_MD.replace(/^---[\s\S]*?---\s*/, "");
+    const tools = {
+      antigravity: {
+        path: "~/.gemini/config/skills/" + SLUG + "/SKILL.md",
+        desc: "Save as SKILL.md inside your Antigravity skills folder, then invoke " + "/" + SLUG + " anytime.",
+        file: "SKILL.md",
+        dlLabel: "Download SKILL.md",
+        code: SKILL_MD
+      },
+      claude: {
+        path: ".claude/commands/" + SLUG + ".md",
+        desc: "Drop into .claude/commands/ inside your project repo to run /" + SLUG + " in Claude Code.",
+        file: SLUG + ".md",
+        dlLabel: "Download " + SLUG + ".md",
+        code: BODY
+      },
+      cursor: {
+        path: ".cursor/rules/" + SLUG + ".mdc",
+        desc: "Save inside .cursor/rules/ so Cursor or Windsurf applies it automatically.",
+        file: SLUG + ".mdc",
+        dlLabel: "Download " + SLUG + ".mdc",
+        code: "---\ndescription: " + SLUG + "\nalwaysApply: false\n---\n\n" + BODY
+      },
+      copilot: {
+        path: ".github/copilot-instructions.md",
+        desc: "Append this section to .github/copilot-instructions.md in your repository.",
+        file: "copilot-instructions.md",
+        dlLabel: "Download file (.md)",
+        code: BODY
+      },
+      any: {
+        path: "Custom Instructions or Chat Prompt",
+        desc: "Paste directly into ChatGPT, Gemini, or any LLM when you need this skill.",
+        file: SLUG + "-prompt.md",
+        dlLabel: "Download prompt (.md)",
+        code: BODY
+      }
+    };
+    let active = "antigravity";
+    function setTool(k) {
+      active = k;
+      ["antigravity","claude","cursor","copilot","any"].forEach(id => {
+        const el = document.getElementById("t-" + id);
+        el.className = (id === k ? "tab on" : "tab");
+        el.setAttribute("aria-selected", id === k ? "true" : "false");
+      });
+      const t = tools[k];
+      document.getElementById("t-path").textContent = t.path;
+      document.getElementById("t-desc").textContent = t.desc;
+      document.getElementById("t-file").textContent = t.file;
+      document.getElementById("t-code").textContent = t.code;
+      document.getElementById("dl-btn").textContent = t.dlLabel;
+    }
+    function dl() {
+      const t = tools[active];
+      const b = new Blob([t.code], { type: "text/markdown;charset=utf-8" });
+      const u = URL.createObjectURL(b);
+      const a = document.createElement("a");
+      a.href = u; a.download = t.file;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(u);
+    }
+    function cp() {
+      const t = tools[active];
+      navigator.clipboard.writeText(t.code).then(() => {
+        const b = document.getElementById("cp-btn");
+        b.textContent = "Copied";
+        setTimeout(() => { b.textContent = "Copy code"; }, 1500);
+      });
+    }
+    setTool("antigravity");
+  </script>
+</body>
+</html>

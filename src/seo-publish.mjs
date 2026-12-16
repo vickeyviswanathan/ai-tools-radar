@@ -7,6 +7,7 @@ import { generateProgrammaticSeoPages, slugify } from "./programmatic-seo.mjs";
 import { buildAppPages } from "./app-pages.mjs";
 import { loadGuides, generateGuidePages } from "./guides.mjs";
 import { createLedger } from "./lastmod-ledger.mjs";
+import { buildSkillsPages } from "./skills-pages.mjs";
 
 const SITE_URL = "https://cipherati.com/";
 export const INDEXNOW_KEY = "c9426a40b7894f12a8e3d56c719204ef";
@@ -251,6 +252,12 @@ ${rssItems.map(item => `    <item>
   } catch (e) {
     console.warn("[Playbook] Could not copy ai-agent-playbook.html:", e.message);
   }
+  let skillPages = [];
+  try {
+    skillPages = buildSkillsPages();
+  } catch (e) {
+    console.warn("[Skills] Could not build skills pages:", e.message);
+  }
   const sitemapUrls = [
     {
       loc: SITE_URL,
@@ -267,6 +274,7 @@ ${rssItems.map(item => `    <item>
     { loc: `${SITE_URL}ai-tools.html`, lastmod: hubStamp("ai-tools.html", ranked.map((t) => [t.name, t.slug, t.tagline, t.category])) },
     { loc: `${SITE_URL}newsletter/today.html`, lastmod: hubStamp("newsletter/today.html", briefingHtml) },
     ...(agentPlaybookHtml ? [{ loc: `${SITE_URL}ai-agent-playbook.html`, lastmod: hubStamp("ai-agent-playbook.html", agentPlaybookHtml) }] : []),
+    ...skillPages.map((p) => ({ loc: `${SITE_URL}${p.rel}`, lastmod: hubStamp(p.rel, p.html) })),
     ...progSeo.generatedUrls,
     ...guideUrls
   ];
