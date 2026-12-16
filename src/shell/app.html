@@ -1271,15 +1271,20 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    width: 100%;
     padding: 8px 11px;
+    border: 0;
     border-radius: 9px;
+    background: transparent;
     cursor: pointer;
+    font: inherit;
     font-size: 12.5px;
     color: var(--text);
+    text-align: left;
     text-decoration: none;
     transition: background 0.12s;
   }
-  .omnibox-hit:hover { background: var(--accent-soft); }
+  .omnibox-hit:hover, .omnibox-hit:focus-visible { background: var(--accent-soft); outline: none; }
   .omnibox-hit-pill {
     font-size: 10px;
     font-weight: 800;
@@ -1664,6 +1669,7 @@
   }
   .newsletter-input {
     flex: 1;
+    min-width: 0;
     padding: 9px 12px;
     border-radius: 9px;
     border: 1px solid var(--line-strong);
@@ -1863,15 +1869,24 @@
     }
     .app-sidebar.open { transform: translateX(0); }
     .sidebar-close-btn { display: inline-flex; align-items: center; justify-content: center; }
-    .mobile-menu-btn { display: inline-flex; }
-    .mobile-brand-group { display: flex; }
+    .mobile-menu-btn { display: inline-flex; min-width: 38px; min-height: 38px; }
+    .mobile-brand-group { display: flex; min-width: 0; gap: 6px; }
+    .mobile-brand-btn { min-height: 36px; }
     .mobile-bottom-nav { display: grid; }
-    .view-toggle { display: flex; }
-    header.top-portal-bar { padding: 10px 12px; width: 100%; max-width: 100%; }
-    .top-command-row { gap: 8px; }
+    .view-toggle { display: none; }
+    header.top-portal-bar { padding: 8px 10px; width: 100%; max-width: 100%; }
+    .top-command-row { gap: 6px; min-width: 0; }
+    .global-omnibox-wrap { flex: 1 1 0; min-width: 0 !important; }
+    .top-actions-right { gap: 6px; flex-shrink: 0; }
+    .top-pill-btn { padding: 7px 9px; font-size: 11.5px; min-height: 36px; }
+    #theme-toggle-label, #push-toggle-label { display: none; }
     .workspace-body { padding: 12px 12px 84px; width: 100%; max-width: 100%; overflow-x: hidden; }
     .omnibox-kbd, .visitor-pill, .top-pill-btn.hide-mobile { display: none; }
-    .global-omnibox-input { padding: 9px 12px 9px 36px !important; font-size: 15px; }
+    .global-omnibox-input { padding: 9px 10px 9px 32px !important; font-size: 15px; width: 100%; }
+    .newsletter-card { padding: 14px; gap: 12px; }
+    .newsletter-card-left, .newsletter-card-right { min-width: 0; width: 100%; max-width: 100%; flex: 1 1 100%; }
+    .newsletter-input-group { flex-direction: column; width: 100%; }
+    .newsletter-input, .newsletter-btn { width: 100%; min-height: 40px; }
     .portal-hero-grid { display: flex; flex-direction: column; gap: 12px; width: 100%; }
     .hero-blue-banner { padding: 18px 16px; border-radius: 16px; width: 100%; }
     .hero-blue-banner h1 { font-size: 20px; line-height: 1.25; }
@@ -1900,6 +1915,14 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
   /* ==========================================================================
@@ -2065,7 +2088,7 @@
 
         <div class="global-omnibox-wrap" style="position:relative;">
           <span class="global-omnibox-icon">🔍</span>
-          <input type="search" id="global-omnibox" class="global-omnibox-input" placeholder="Search AI tools, AI realities, cybersecurity news, or scam alerts..." oninput="handleOmniboxInput(this.value)" onfocus="handleOmniboxInput(this.value)" />
+          <input type="search" id="global-omnibox" class="global-omnibox-input" aria-label="Search AI tools, AI realities, cybersecurity news, or scam alerts" placeholder="Search AI tools, AI realities, cybersecurity news, or scam alerts..." oninput="handleOmniboxInput(this.value)" onfocus="handleOmniboxInput(this.value)" />
           <span class="omnibox-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
           <div class="omnibox-dropdown" id="omnibox-dropdown"></div>
         </div>
@@ -2212,16 +2235,16 @@
         <p class="newsletter-sub">Top breaking cybersecurity incidents, active citizen scam defense rules, and open-source AI developer tools. Zero hype.</p>
       </div>
       <div class="newsletter-card-right">
-        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)" novalidate>
           <div class="newsletter-input-group">
-            <input type="email" id="newsletter-email" class="newsletter-input" placeholder="name@company.com" required autocomplete="email" />
+            <input type="email" id="newsletter-email" class="newsletter-input" aria-label="Email address for daily briefing" placeholder="name@company.com" required autocomplete="email" />
             <button type="submit" class="newsletter-btn" id="newsletter-submit-btn">Subscribe Free →</button>
           </div>
           <div class="newsletter-actions-sub">
-            <span class="newsletter-privacy">🔒 1-click unsubscribe anytime</span>
+            <span class="newsletter-privacy">🔒 Used only for the daily 8 AM IST briefing (Google Sheets &amp; Resend). Unsubscribe anytime.</span>
             <button type="button" class="newsletter-preview-link" onclick="openNewsletterPreview()">Preview Today's Issue ↗</button>
           </div>
-          <div id="newsletter-feedback" class="newsletter-feedback" style="display:none;"></div>
+          <div id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite" style="display:none;"></div>
         </form>
       </div>
     </div>
@@ -7820,7 +7843,7 @@
     </main>
 
 <!-- Morning Briefing Preview Modal -->
-<div class="briefing-modal-overlay" id="briefing-modal" style="display:none;" onclick="closeBriefingModal(event)">
+<div class="briefing-modal-overlay" id="briefing-modal" role="dialog" aria-modal="true" aria-labelledby="briefing-modal-date" style="display:none;" onclick="closeBriefingModal(event)">
   <div class="briefing-modal-dialog" onclick="event.stopPropagation()">
     <div class="briefing-modal-header">
       <div>
@@ -8724,10 +8747,10 @@ function handleOmniboxInput(val) {
 
   const escAttr = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   dd.innerHTML = hits.map(h => `
-    <div class="omnibox-hit" onclick="selectOmniboxHit('${escAttr(h.type)}', '${escAttr(h.id)}')">
+    <button type="button" class="omnibox-hit" onclick="selectOmniboxHit('${escAttr(h.type)}', '${escAttr(h.id)}')">
       <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;">${escAttr(h.label)}</span>
       <span class="omnibox-hit-pill">${escAttr(h.pill)}</span>
-    </div>
+    </button>
   `).join("");
   dd.classList.add("open");
 }
@@ -8792,10 +8815,10 @@ function renderHeroNewsTicker(threats) {
     const rawTag = (item.sourceName || item.impactBadge || "News").replace(/\.com$/i, "").trim();
     const shortTag = rawTag.length > 16 ? rawTag.slice(0, 15) + "…" : rawTag;
     return `
-      <div class="hero-news-item" onclick="jumpToThreatStory('${escHtml(item.id)}')" title="Click to view story in Cyber News">
+      <button type="button" class="hero-news-item" style="width:100%;text-align:left;font:inherit;" onclick="jumpToThreatStory('${escHtml(item.id)}')" title="Click to view story in Cyber News">
         <span class="hero-news-item-title">${escHtml(item.title)}</span>
         <span class="hero-news-tag">${escHtml(shortTag)}</span>
-      </div>
+      </button>
     `;
   }).join("");
 }
@@ -9991,7 +10014,16 @@ function handleNewsletterSubmit(e) {
   const modalFb = document.getElementById("modal-newsletter-feedback");
   const email = (input && input.value ? input.value : "").trim().toLowerCase();
   const strictEmailRe = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) return;
+  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) {
+    const activeFb = (formInput && formInput.id === "modal-newsletter-email" && modalFb) ? modalFb : fb;
+    if (activeFb) {
+      activeFb.style.display = "block";
+      activeFb.style.color = "var(--red, #b91c1c)";
+      activeFb.textContent = "Please enter a valid email address (for example, name@company.com).";
+    }
+    if (input) input.focus();
+    return;
+  }
 
   // Rate-limit / cooldown guard (max 1 submit per 30 seconds + deduplicate same email)
   try {
@@ -10182,6 +10214,12 @@ function closeBriefingModal(e) {
   const modal = document.getElementById("briefing-modal");
   if (modal) modal.style.display = "none";
 }
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    const modal = document.getElementById("briefing-modal");
+    if (modal && modal.style.display !== "none") closeBriefingModal();
+  }
+});
 
 function openUnsubscribeModal() {
   const modal = document.getElementById("briefing-modal");
@@ -10214,7 +10252,16 @@ function handleNewsletterUnsubscribe(e) {
   const fb = document.getElementById("unsubscribe-feedback");
   const email = (input && input.value ? input.value : "").trim().toLowerCase();
   const strictEmailRe = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) return;
+  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) {
+    const activeFb = (formInput && formInput.id === "modal-newsletter-email" && modalFb) ? modalFb : fb;
+    if (activeFb) {
+      activeFb.style.display = "block";
+      activeFb.style.color = "var(--red, #b91c1c)";
+      activeFb.textContent = "Please enter a valid email address (for example, name@company.com).";
+    }
+    if (input) input.focus();
+    return;
+  }
 
   try {
     const subs = JSON.parse(localStorage.getItem("cipherati_subscribers") || "[]");
