@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>feynman — AI Agent Skill | Cipherati</title>
-  <meta name="description" content="Cuts through technical jargon in 20 seconds with a 4-part structure: what it is, one analogy, 3–4 steps, and what breaks." />
+  <meta name="description" content="Replaces jargon-heavy AI essays with a crisp 20-second, 4-part breakdown: what it is, one analogy, 3 steps, and what breaks." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cipherati.com/skills/feynman.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -16,45 +16,58 @@
       background: #ffffff; color: #0f172a;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     a { color: inherit; text-decoration: none; }
     .bg-ribbons { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #ffffff; }
-    .orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.38; }
-    .orb-1 { width: 440px; height: 440px; top: -110px; left: -60px; background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-    .orb-2 { width: 400px; height: 400px; top: 80px; right: -80px; background: linear-gradient(135deg, #10b981, #38bdf8); }
-    .orb-3 { width: 440px; height: 340px; bottom: -90px; left: 22%; background: linear-gradient(135deg, #f59e0b, #fb7185); opacity: 0.25; }
-    .wrap { position: relative; z-index: 10; max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; }
-    .back-link { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 600; color: #475569; }
-    .back-link:hover { color: #020617; }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(75px); opacity: 0.36; }
+    .orb-1 { width: 460px; height: 460px; top: -120px; left: -70px; background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .orb-2 { width: 420px; height: 420px; top: 90px; right: -80px; background: linear-gradient(135deg, #10b981, #38bdf8); }
+    .orb-3 { width: 440px; height: 340px; bottom: -90px; left: 20%; background: linear-gradient(135deg, #f59e0b, #fb7185); opacity: 0.24; }
+    .wrap { position: relative; z-index: 10; max-width: 1060px; margin: 0 auto; padding: 24px 20px 72px; }
+    .nav-shell {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;
+    }
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #64748b; }
+    .breadcrumbs a { color: #334155; padding: 4px 6px; border-radius: 6px; }
+    .breadcrumbs a:hover { background: #f1f5f9; color: #020617; }
+    .breadcrumbs .cur { color: #020617; font-weight: 700; }
+    .skill-switcher { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sw-pill {
+      display: inline-flex; align-items: center; min-height: 34px; padding: 5px 11px;
+      border-radius: 9999px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.85); border: 1px solid #e2e8f0; color: #475569;
+    }
+    .sw-pill:hover { border-color: #cbd5e1; color: #020617; }
+    .sw-pill.active { background: #020617; border-color: #020617; color: #ffffff; }
     .glass-stage {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.74);
       backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       box-shadow: 0 20px 50px -22px rgba(15, 23, 42, 0.14);
-      border-radius: 24px; padding: 24px;
+      border-radius: 24px; padding: 26px;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
-      border-radius: 18px; padding: 20px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      border-radius: 18px; padding: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .glass-card:hover { border-color: #cbd5e1; transform: translateY(-1px); }
+    .glass-card:hover { border-color: #cbd5e1; }
     .kicker {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe;
       padding: 4px 10px; border-radius: 9999px;
     }
-    h1 { margin: 14px 0 10px; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -0.025em; color: #020617; }
+    h1 { margin: 14px 0 10px; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.08; letter-spacing: -0.025em; color: #020617; }
     h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #020617; }
-    .lead { margin: 0; max-width: 660px; font-size: 16px; color: #475569; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .lead { margin: 0; max-width: 680px; font-size: 16px; color: #475569; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .split-grab { display: grid; grid-template-columns: 5fr 7fr; gap: 20px; align-items: start; }
     .pill {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
@@ -85,19 +98,45 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       white-space: pre-wrap; word-break: break-word; max-height: 440px; overflow: auto;
     }
-    .flow-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
-    .flow-node { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px; }
-    .flow-node .step { font-size: 11px; font-weight: 700; color: #2563eb; margin-bottom: 4px; }
-    .flow-node .title { font-size: 13.5px; font-weight: 700; color: #020617; margin-bottom: 4px; }
-    .flow-node .desc { font-size: 12.5px; color: #475569; margin: 0; }
-    .ul-clean { margin: 10px 0 16px; padding-left: 18px; color: #334155; font-size: 13.5px; }
-    .ul-clean li + li { margin-top: 4px; }
-    @media (max-width: 780px) {
-      .grid-2, .grid-4, .split-grab, .flow-row { grid-template-columns: minmax(0, 1fr); }
+    /* Layered Diagram Styles */
+    .lanes-grid { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; gap: 0; align-items: stretch; margin-top: 16px; }
+    .lane {
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      border: 1px solid #cbd5e1; background: rgba(248, 250, 252, 0.85);
+    }
+    .lane-blue { border-color: #bfdbfe; background: rgba(239, 246, 255, 0.65); }
+    .lane-amber { border-color: #fde68a; background: rgba(255, 251, 235, 0.65); }
+    .lane-emerald { border-color: #a7f3d0; background: rgba(236, 253, 245, 0.65); }
+    .lane-hdr { font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #334155; }
+    .d-node {
+      width: 100%; text-align: left; font: inherit; cursor: pointer;
+      background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 11px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .d-node:hover { border-color: #64748b; transform: translateY(-1px); }
+    .d-node.sel { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .d-node-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .d-node-title { font-size: 13px; font-weight: 700; color: #020617; }
+    .d-node-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 9999px; background: #eff6ff; color: #1d4ed8; }
+    .d-node-sub { font-size: 12px; color: #475569; margin: 0; }
+    .lane-arrow { display: flex; align-items: center; justify-content: center; color: #2563eb; font-weight: 800; font-size: 18px; pointer-events: none; width: 28px; height: 28px; margin: auto; }
+    .feedback-bar {
+      margin-top: 12px; padding: 9px 14px; border-radius: 12px;
+      border: 1.5px dashed #fda4af; background: #fff1f2; color: #be123c;
+      font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .inspector {
+      margin-top: 14px; padding: 16px; border-radius: 14px;
+      background: #ffffff; border: 1px solid #cbd5e1;
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .split-grab, .lanes-grid { grid-template-columns: minmax(0, 1fr); }
+      .lane-arrow { padding: 6px 0; transform: rotate(90deg); }
       .glass-stage { padding: 16px; border-radius: 18px; }
       .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; width: 100%; }
       .tabs::-webkit-scrollbar { display: none; }
-      .tab { padding: 7px 10px; font-size: 12px; }
+      .tab { padding: 7px 8px; font-size: 11.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -107,66 +146,113 @@
 <body>
   <div class="bg-ribbons" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
   <main class="wrap">
-    <div class="topbar">
-      <a href="../ai-agent-skills.html" class="back-link">← All AI Agent Skills</a>
-      <a href="../index.html" class="back-link">Cipherati Home →</a>
-    </div>
+    
+    <header class="nav-shell">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Cipherati</a>
+        <span aria-hidden="true">/</span>
+        <a href="../ai-agent-skills.html">AI Agent Skills</a><span aria-hidden="true">/</span><span class="cur">feynman</span>
+      </nav>
+      <div class="skill-switcher" aria-label="Switch skill">
+        <a href="../ai-agent-playbook.html" class="sw-pill">cipherati</a><a href="./cipherati-diagram.html" class="sw-pill">cipherati-diagram</a><a href="./less-is-more-ux.html" class="sw-pill">less-is-more-ux</a><a href="./feynman.html" class="sw-pill active">feynman</a>
+      </div>
+    </header>
 
     <section style="margin-top:26px;">
       <span class="kicker">Plain-English Explainer • /feynman</span>
       <h1>Explain any codebase, bug, or PDF in plain everyday English.</h1>
-      <p class="lead">Cuts through technical jargon in 20 seconds with a 4-part structure: what it is, one analogy, 3–4 steps, and what breaks.</p>
-      <ul class="ul-clean">
-        <li>Zero buzzwords — if a technical term is needed, translates it immediately</li><li>Grounded in the real files/code, never guessed from memory</li><li>Turns complex audits or incident reports into executive-ready notes</li>
-      </ul>
+      <p class="lead">Replaces jargon-heavy AI essays with a crisp 20-second, 4-part breakdown: what it is, one analogy, 3 steps, and what breaks.</p>
+    </section>
+
+    <section class="grid-3" style="margin-top:22px;" aria-label="Why this skill exists">
+      
+        <div class="glass-card">
+          <div style="font-size:13px;font-weight:700;color:#020617;margin-bottom:4px;">1. Jargon soup</div>
+          <p style="margin:0;font-size:13px;color:#475569;">Models explain bugs using five more acronyms instead of plain everyday words.</p>
+        </div>
+        <div class="glass-card">
+          <div style="font-size:13px;font-weight:700;color:#020617;margin-bottom:4px;">2. Buried lead</div>
+          <p style="margin:0;font-size:13px;color:#475569;">A busy CTO or CISO reads 4 paragraphs before finding what actually broke.</p>
+        </div>
+        <div class="glass-card">
+          <div style="font-size:13px;font-weight:700;color:#020617;margin-bottom:4px;">3. No mental model</div>
+          <p style="margin:0;font-size:13px;color:#475569;">Without one concrete analogy, teams forget how the system behaves a week later.</p>
+        </div>
     </section>
 
     <section class="glass-stage" style="margin-top:24px;">
       
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div>
-          <div style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.05em;">Live Demo • Pick a Topic</div>
-          <div style="font-size:15px;font-weight:700;color:#020617;">Same 4-part plain breakdown every time</div>
+          <div style="font-size:11px;font-weight:800;color:#4f46e5;text-transform:uppercase;letter-spacing:0.06em;">Interactive Before vs. After Demo</div>
+          <h2 style="margin:2px 0 0;">Pick a real bug and compare Default AI vs. Feynman</h2>
         </div>
-        <div class="tabs" role="tablist" aria-label="Feynman topic examples">
-          <button type="button" role="tab" aria-selected="true" class="tab on" id="f-cron" onclick="setFeynman('cron')">Missed Email</button>
-          <button type="button" role="tab" aria-selected="false" class="tab" id="f-rce" onclick="setFeynman('rce')">Filter Bug</button>
-          <button type="button" role="tab" aria-selected="false" class="tab" id="f-keys" onclick="setFeynman('keys')">Keyboard Bug</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <div class="tabs" role="tablist" aria-label="Feynman topic examples">
+            <button type="button" role="tab" aria-selected="true" class="tab on" id="f-cron" onclick="setFeynman('cron')">Missed Email</button>
+            <button type="button" role="tab" aria-selected="false" class="tab" id="f-rce" onclick="setFeynman('rce')">Filter Bug</button>
+            <button type="button" role="tab" aria-selected="false" class="tab" id="f-keys" onclick="setFeynman('keys')">Keyboard Bug</button>
+          </div>
+          <button type="button" class="btn-secondary" id="f-mode-btn" onclick="toggleJargon()">Compare Jargon Mode</button>
         </div>
       </div>
-      <div class="grid-2" id="feynman-cards" style="margin-top:16px;"></div>
+      <div id="feynman-stage" style="margin-top:16px;"></div>
       <script>
         const topics = {
-          cron: [
-            ["1. What it is", "Your morning email didn't break — the shared alarm clock just skipped ringing today."],
-            ["2. Everyday analogy", "Like asking a busy hotel front desk for a 7:00 AM wake-up call; when 10,000 rooms ask at once, some rooms get skipped."],
-            ["3. How it works", "1) GitHub runs your job at off-peak minutes. 2) Your laptop backup checks at 8:15 AM. 3) Resend checks if today already went out so nobody gets emailed twice."],
-            ["4. What breaks", "If you rely only on a free top-of-the-hour schedule without a backup trigger, mornings get missed silently."]
-          ],
-          rce: [
-            ["1. What it is", "A sanctions story slipped into cyber news because a filter matched three letters inside an ordinary word."],
-            ["2. Everyday analogy", "Like blocking the word 'cat' and accidentally throwing out every email containing 'vacation'."],
-            ["3. How it works", "1) The filter looked for 'rce' anywhere in a headline. 2) The word 'souRCes' contained 'rce'. 3) Switching to whole-word matching fixed it."],
-            ["4. What breaks", "Short abbreviations without word boundaries quietly let off-topic stories through."]
-          ],
-          keys: [
-            ["1. What it is", "Search results looked clickable with a mouse, but keyboard Tab jumped straight past them."],
-            ["2. Everyday analogy", "Like painting a door on a wall — it looks like a door, but the handle isn't wired to open."],
-            ["3. How it works", "1) Results were plain div boxes. 2) Browsers only stop Tab on real button or link elements. 3) Switching to native button elements fixed keyboard navigation."],
-            ["4. What breaks", "Keyboard users accidentally trigger the next button on the page instead of opening their search result."]
-          ]
+          cron: {
+            jargon: "The GitHub Actions workflow_dispatch endpoint was uninvoked because the UTC-aligned cron scheduler experienced runner contention on shared multi-tenant runners, causing silent schedule eviction prior to Resend API idempotency verification.",
+            parts: [
+              ["1. What it is", "Your morning email didn't break — the shared alarm clock just skipped ringing today."],
+              ["2. Everyday analogy", "Like asking a busy hotel front desk for a 7:00 AM wake-up call; when 10,000 rooms ask at once, some rooms get skipped."],
+              ["3. How it works", "1) GitHub runs at off-peak minutes. 2) Your laptop backup checks at 8:15 AM. 3) Resend checks if today already went out so nobody gets emailed twice."],
+              ["4. What breaks", "Relying only on a free top-of-the-hour schedule without a backup trigger causes silent missed mornings."]
+            ]
+          },
+          rce: {
+            jargon: "Substring matching inside isCyberRelevant() lacked regex word-boundary anchors around the 3-character RCE token, yielding false-positive ingestion of geopolitical sanctions articles containing lexical substrings.",
+            parts: [
+              ["1. What it is", "A sanctions story slipped into cyber news because a filter matched three letters inside an ordinary word."],
+              ["2. Everyday analogy", "Like blocking the word 'cat' and accidentally throwing out every email containing 'vacation'."],
+              ["3. How it works", "1) The filter looked for 'rce' anywhere in a headline. 2) The word 'souRCes' contained 'rce'. 3) Switching to whole-word matching fixed it."],
+              ["4. What breaks", "Short abbreviations without word boundaries quietly let off-topic stories through."]
+            ]
+          },
+          keys: {
+            jargon: "Interactive omnibox DOM nodes were instantiated as non-semantic div elements lacking tabindex='0' and keydown event delegation, breaking WAI-ARIA keyboard traversal and shifting focus to the adjacent push-notification control.",
+            parts: [
+              ["1. What it is", "Search results looked clickable with a mouse, but keyboard Tab jumped straight past them."],
+              ["2. Everyday analogy", "Like painting a door on a wall — it looks like a door, but the handle isn't wired to open."],
+              ["3. How it works", "1) Results were plain div boxes. 2) Browsers only stop Tab on real button or link elements. 3) Switching to native button elements fixed keyboard navigation."],
+              ["4. What breaks", "Keyboard users accidentally trigger the next button on the page instead of opening their search result."]
+            ]
+          }
         };
+        let curTopic = 'cron';
+        let showJargon = false;
+        function renderFeynman() {
+          const stage = document.getElementById('feynman-stage');
+          const btn = document.getElementById('f-mode-btn');
+          btn.textContent = showJargon ? 'Show Feynman 4-Part' : 'Compare Jargon Mode';
+          if (showJargon) {
+            stage.innerHTML = '<div class="glass-card" style="border-color:#fecdd3;background:#fff1f2;"><div style="font-size:11px;font-weight:800;color:#be123c;text-transform:uppercase;margin-bottom:6px;">Typical AI Jargon (Hard to Scan)</div><p style="margin:0;font-size:14px;color:#881337;">' + topics[curTopic].jargon + '</p></div>';
+          } else {
+            stage.innerHTML = '<div class="grid-2">' + topics[curTopic].parts.map(b =>
+              '<div class="glass-card"><div style="font-size:13px;font-weight:700;color:#020617;margin-bottom:4px;">' + b[0] + '</div><p style="margin:0;font-size:13.5px;color:#475569;">' + b[1] + '</p></div>'
+            ).join('') + '</div>';
+          }
+        }
         function setFeynman(k) {
+          curTopic = k;
+          showJargon = false;
           ['cron','rce','keys'].forEach(id => {
             const el = document.getElementById('f-' + id);
             el.className = (id === k ? 'tab on' : 'tab');
             el.setAttribute('aria-selected', id === k ? 'true' : 'false');
           });
-          document.getElementById('feynman-cards').innerHTML = topics[k].map(b =>
-            '<div class="glass-card" style="padding:16px;"><div style="font-size:13px;font-weight:700;color:#020617;margin-bottom:4px;">' + b[0] + '</div><p style="margin:0;font-size:13px;color:#475569;">' + b[1] + '</p></div>'
-          ).join('');
+          renderFeynman();
         }
-        setFeynman('cron');
+        function toggleJargon() { showJargon = !showJargon; renderFeynman(); }
+        renderFeynman();
       </script>
     </section>
 
@@ -191,6 +277,9 @@
             <button type="button" class="btn-primary" id="dl-btn" onclick="dl()">Download SKILL.md</button>
             <button type="button" class="btn-secondary" id="cp-btn" onclick="cp()">Copy code</button>
           </div>
+          <div class="glass-card" style="padding:12px 14px;font-size:12.5px;color:#334155;">
+            <strong style="color:#020617;">60-Second Start:</strong> Save the file at the path above, open a new chat, and type <code>/feynman</code>.
+          </div>
         </div>
         <div>
           <div id="t-file" style="font-family:ui-monospace,monospace;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;"></div>
@@ -201,7 +290,7 @@
   </main>
 
   <script>
-    const SKILL_MD = "---\nname: feynman\ndescription: Explain any codebase, bug, architecture, PDF, or security finding using the Feynman Method (plain words, 1 analogy, 3-4 steps, what breaks).\n---\n\n# Feynman Method (/feynman)\n\nAlways reply in 4 crisp parts:\n1. **What it is:** 1 plain sentence in everyday language.\n2. **Everyday analogy:** 1 concrete real-life comparison.\n3. **How it works:** 3-4 short numbered steps.\n4. **What breaks / why it matters:** 1 practical takeaway.";
+    const SKILL_MD = "---\nname: feynman\ndescription: Explain any codebase, bug, architecture, PDF, or security finding using the Feynman Method (plain words, 1 analogy, 3-4 steps, what breaks).\n---\n\n# Feynman Method (/feynman)\n\nTeach any technical topic so a smart non-specialist understands it in 20 seconds:\n1. **What it is:** 1 plain sentence in everyday language.\n2. **Everyday analogy:** 1 concrete real-life comparison.\n3. **How it works:** 3–4 short numbered steps (skip implementation noise).\n4. **What breaks / why it matters:** 1 practical takeaway.";
     const SLUG = "feynman";
     const BODY = SKILL_MD.replace(/^---[\s\S]*?---\s*/, "");
     const tools = {
