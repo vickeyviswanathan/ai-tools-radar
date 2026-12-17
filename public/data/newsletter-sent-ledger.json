@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-16",
+  "lastUpdatedDate": "2026-12-17",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -139,7 +139,8 @@
     "next ai draw io",
     "phoenix",
     "oumi",
-    "peft"
+    "peft",
+    "inference"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -216,12 +217,10 @@
     "Crypto theft surges 210% in 2026 as hackers steal nearly $9B - Report",
     "Tom Lee Says It's 'Very Reckless' To Claim Bitcoin Can Be Hacked After Bill Gates' AI Warning - Calls October Sell-Off 'Engineered'",
     "Cybersecurity company Cyera valued at $20 billion in latest funding round",
-    "After 13 years on the run, US-deported cyber fraud fugitive convicted within three months"
+    "After 13 years on the run, US-deported cyber fraud fugitive convicted within three months",
+    "Coinbase Sinks 5% as Bitcoin Slides: Cramer Says Bears Think \"Bitcoin Can Be Hacked\""
   ],
   "sentQuickHitTitles": [
-    "Sanchar Saathi helped recover over 14 lakh lost phones, prevented cyber fraud worth crores, says PM Modi",
-    "Krystal reports $310,000 drained in targeted attack on DeFi platform",
-    "Bitcoin edges up to $59,815 as hackers move stolen funds",
     "Mercado Bitcoin Restores Order-Book Trading After Hack",
     "Is Your Crypto Safe in India? ED Raids CoinDCX, Unocoin Hacked, WazirX and ZebPay User Data Leaked",
     "SEBI extends IT, cybersecurity framework to subsidiaries of market infrastructure institutions",
@@ -368,6 +367,9 @@
     "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
     "Initia halts layer 1 after exploit reportedly lets attacker impersonate addresses and take $2.7 million",
     "Major Cyberattacks And Data Breaches Of 2026: SBI, Tata Electronics, Canvas And Others",
-    "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection"
+    "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection",
+    "1 CHIP to USDT - The Chip Heist to Tether Live Exchange Rate",
+    "Initia hack: MoveVM flaw costs 3.5 million USDC",
+    "Initia Halts Blockchain After $3.5M Exploit, Its Third Major Breach in 2 Months"
   ]
 }
