@@ -141,7 +141,8 @@
     "oumi",
     "peft",
     "inference",
-    "AutoGPT"
+    "AutoGPT",
+    "runanywhere sdks"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -220,12 +221,10 @@
     "Cybersecurity company Cyera valued at $20 billion in latest funding round",
     "After 13 years on the run, US-deported cyber fraud fugitive convicted within three months",
     "Coinbase Sinks 5% as Bitcoin Slides: Cramer Says Bears Think \"Bitcoin Can Be Hacked\"",
-    "CERT-In conducts major BFSI cybersecurity drill, tests readiness for AI and quantum threats"
+    "CERT-In conducts major BFSI cybersecurity drill, tests readiness for AI and quantum threats",
+    "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself"
   ],
   "sentQuickHitTitles": [
-    "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
-    "SEBI warns investors on foreign securities after data breach By Investing.com",
-    "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
     "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
     "AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush",
     "Law firm K&L Gates notifies clients, state authorities about data security breach",
@@ -372,6 +371,9 @@
     "Initia Halts Blockchain After $3.5M Exploit, Its Third Major Breach in 2 Months",
     "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
     "Perplexity Releases Perplexity Guardian 1 Decider, A Decision Model For Cybersecurity",
-    "Why Bitcoin Is The Cybersecurity Highground"
+    "Why Bitcoin Is The Cybersecurity Highground",
+    "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+    "Illinois extends ACA enrollment deadlines after cybersecurity incident",
+    "Google launches Gemini Titanium, CEO Sundar Pichai calls it 'cybersecurity model built for the hardest se"
   ]
 }
