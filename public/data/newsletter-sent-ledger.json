@@ -142,7 +142,8 @@
     "peft",
     "inference",
     "AutoGPT",
-    "runanywhere sdks"
+    "runanywhere sdks",
+    "new api"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -222,12 +223,10 @@
     "After 13 years on the run, US-deported cyber fraud fugitive convicted within three months",
     "Coinbase Sinks 5% as Bitcoin Slides: Cramer Says Bears Think \"Bitcoin Can Be Hacked\"",
     "CERT-In conducts major BFSI cybersecurity drill, tests readiness for AI and quantum threats",
-    "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself"
+    "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
+    "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data"
   ],
   "sentQuickHitTitles": [
-    "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
-    "AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush",
-    "Law firm K&L Gates notifies clients, state authorities about data security breach",
     "US probes Iran, Russia link after 50 vessels face cyberattack: Report",
     "Powai Police arrest man linked to over 28 cyber fraud complaints involving ₹13 lakh across India",
     "Bitcoin sells off, Gold and Silver rally as cybersecurity worries drive the \"can't hack this\" trade",
@@ -374,6 +373,9 @@
     "Why Bitcoin Is The Cybersecurity Highground",
     "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
     "Illinois extends ACA enrollment deadlines after cybersecurity incident",
-    "Google launches Gemini Titanium, CEO Sundar Pichai calls it 'cybersecurity model built for the hardest se"
+    "Google launches Gemini Titanium, CEO Sundar Pichai calls it 'cybersecurity model built for the hardest se",
+    "Maximum Police Officials Trained in Cyber Fraud Awareness",
+    "Cybersecurity courses in 2027: five programs in India",
+    "India's L&T Technology Services secures cybersecurity deal"
   ]
 }
