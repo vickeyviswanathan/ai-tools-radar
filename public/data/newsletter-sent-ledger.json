@@ -143,7 +143,8 @@
     "inference",
     "AutoGPT",
     "runanywhere sdks",
-    "new api"
+    "new api",
+    "sglang"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -224,12 +225,10 @@
     "Coinbase Sinks 5% as Bitcoin Slides: Cramer Says Bears Think \"Bitcoin Can Be Hacked\"",
     "CERT-In conducts major BFSI cybersecurity drill, tests readiness for AI and quantum threats",
     "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
-    "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data"
+    "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
+    "Anthropic halts work with AI data startup Mercor after cyberattack, Forbes reports"
   ],
   "sentQuickHitTitles": [
-    "US probes Iran, Russia link after 50 vessels face cyberattack: Report",
-    "Powai Police arrest man linked to over 28 cyber fraud complaints involving ₹13 lakh across India",
-    "Bitcoin sells off, Gold and Silver rally as cybersecurity worries drive the \"can't hack this\" trade",
     "Globe and Mail says customers' contact info exposed in recent cybersecurity breach",
     "DefiTuna shuts down after reimbursing exploit victims drains its treasury",
     "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
@@ -376,6 +375,9 @@
     "Google launches Gemini Titanium, CEO Sundar Pichai calls it 'cybersecurity model built for the hardest se",
     "Maximum Police Officials Trained in Cyber Fraud Awareness",
     "Cybersecurity courses in 2027: five programs in India",
-    "India's L&T Technology Services secures cybersecurity deal"
+    "India's L&T Technology Services secures cybersecurity deal",
+    "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
+    "CERT-In Issues Critical Security Warning for TeamViewer Users in India, Urges Immediate Update",
+    "Hacked off: 2026 a year in crypto crime like none before it"
   ]
 }
