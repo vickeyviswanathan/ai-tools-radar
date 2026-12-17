@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-17",
+  "lastUpdatedDate": "2026-12-18",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -145,7 +145,8 @@
     "runanywhere sdks",
     "new api",
     "sglang",
-    "llama.cpp"
+    "llama.cpp",
+    "semantic router"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -228,12 +229,10 @@
     "Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself",
     "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
     "Anthropic halts work with AI data startup Mercor after cyberattack, Forbes reports",
-    "Cyberattack empties Australian supermarket shelves, govt warns against panic buying"
+    "Cyberattack empties Australian supermarket shelves, govt warns against panic buying",
+    "Stock up food, toilet paper: New Zealanders told to prep amid cyberattack fears"
   ],
   "sentQuickHitTitles": [
-    "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
-    "DeepSeek may stop giving away its smartest AI models for free over cyberattack fears",
-    "Qualysec Earns Forbes India DGEMS 2026 Recognition, Sets Sights on Global Cybersecurity Expansion",
     "Buzzing Stocks: India's Cybersecurity firms rally up to 20% after Wall Street surge",
     "India's CERT-In advises mapping cryptography and adopting quantum-safe encryption",
     "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
@@ -380,6 +379,9 @@
     "Hacked off: 2026 a year in crypto crime like none before it",
     "How India looks to tackle AI-related cybersecurity threats in 2027",
     "Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing",
-    "Binance hack update: How the $6.3 billion crypto hack happened"
+    "Binance hack update: How the $6.3 billion crypto hack happened",
+    "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+    "RBI pushes for banks to strengthen cybersecurity measures and create specialised teams",
+    "Walgreens India Appoints Anbu David As Head Of Information And Cybersecurity"
   ]
 }
