@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-18",
+  "lastUpdatedDate": "2026-12-19",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -151,7 +151,8 @@
     "turbo fieldfare",
     "ECC",
     "Understand Anything",
-    "OpenSpec"
+    "OpenSpec",
+    "litellm"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -240,12 +241,10 @@
     "Drift V1 Exploit: Attacker Drains $540K USDC From Dormant Solana Vault",
     "Crypto Hackers Set a Record for the Amount of Cryptocurrency Stolen in a Year - Reuters",
     "India seeks affordable, indigenous cybersecurity solutions for enterprises, MSMEs",
-    "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft"
+    "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+    "Hydration clears exploit debt after $7 in collateral puts $9M at risk"
   ],
   "sentQuickHitTitles": [
-    "Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption",
-    "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
-    "Cyber fraud: Facing a digital arrest? How to act swiftly to protect your hard-earned money",
     "A hacking group's orders named an Indian toll plaza. NPCI, NHAI and CERT-In have not said a word.",
     "Anthropic to launch applied frontier AI lab in India by early 2027, focusing on public services and cybersecurity",
     "Hackers Exploit GeoVision Camera Software to Disable Microsoft Defender and Install Crypto Miners",
@@ -392,6 +391,9 @@
     "Crypto Theft Hits Record High in 2026 Amid AI Flaws",
     "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
     "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-    "South Korea plans to double hacking prison terms as data breaches surge, Digital News"
+    "South Korea plans to double hacking prison terms as data breaches surge, Digital News",
+    "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+    "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+    "Top Cop Lands In Cyber Fraud Net: Bihar Gang Uses Punjab Ruse To Hack Nagaland Police Chief's WhatsApp"
   ]
 }
