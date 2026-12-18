@@ -149,7 +149,8 @@
     "semantic router",
     "turbovec",
     "turbo fieldfare",
-    "ECC"
+    "ECC",
+    "Understand Anything"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -236,12 +237,10 @@
     "Stock up food, toilet paper: New Zealanders told to prep amid cyberattack fears",
     "French investment manager Ardian hit by 'major' cybersecurity incident​",
     "Drift V1 Exploit: Attacker Drains $540K USDC From Dormant Solana Vault",
-    "Crypto Hackers Set a Record for the Amount of Cryptocurrency Stolen in a Year - Reuters"
+    "Crypto Hackers Set a Record for the Amount of Cryptocurrency Stolen in a Year - Reuters",
+    "India seeks affordable, indigenous cybersecurity solutions for enterprises, MSMEs"
   ],
   "sentQuickHitTitles": [
-    "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
-    "Digital taxation to cyber fraud: 25 Sri Lankan officials undergo training in India",
-    "China-linked hackers used AI to breach US agencies, NYT reports, China News",
     "Trump Media transfers $25 million to cover Blockchain.com margin call, source says",
     "Arkham hack adds fake labels, no Bitcoin moved from Satoshi wallets",
     "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
@@ -388,6 +387,9 @@
     "​SEBI tightens rules for gold and silver vault managers, mandates cyberattack insurance",
     "Hong Kong interbank clearing operator briefly suspends website over cybersecurity concerns",
     "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-    "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks"
+    "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+    "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+    "Mercado Bitcoin Resumes Cryptocurrency Withdrawals After Hack",
+    "Crypto Theft Hits Record High in 2026 Amid AI Flaws"
   ]
 }
