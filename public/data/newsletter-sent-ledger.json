@@ -148,7 +148,8 @@
     "llama.cpp",
     "semantic router",
     "turbovec",
-    "turbo fieldfare"
+    "turbo fieldfare",
+    "ECC"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -234,12 +235,10 @@
     "Cyberattack empties Australian supermarket shelves, govt warns against panic buying",
     "Stock up food, toilet paper: New Zealanders told to prep amid cyberattack fears",
     "French investment manager Ardian hit by 'major' cybersecurity incident​",
-    "Drift V1 Exploit: Attacker Drains $540K USDC From Dormant Solana Vault"
+    "Drift V1 Exploit: Attacker Drains $540K USDC From Dormant Solana Vault",
+    "Crypto Hackers Set a Record for the Amount of Cryptocurrency Stolen in a Year - Reuters"
   ],
   "sentQuickHitTitles": [
-    "RBI Guv flags AI-driven cybersecurity risks as global market volatility raises financial stability...",
-    "BLS E-Services launches 'Chaukas Chacha' Campaign to raise cyber fraud awareness across India",
-    "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
     "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
     "Digital taxation to cyber fraud: 25 Sri Lankan officials undergo training in India",
     "China-linked hackers used AI to breach US agencies, NYT reports, China News",
@@ -386,6 +385,9 @@
     "Crypto Hacks Top $10B in 2026 as North Korea Takes 86%: Chainalysis",
     "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
     "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-    "​SEBI tightens rules for gold and silver vault managers, mandates cyberattack insurance"
+    "​SEBI tightens rules for gold and silver vault managers, mandates cyberattack insurance",
+    "Hong Kong interbank clearing operator briefly suspends website over cybersecurity concerns",
+    "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+    "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks"
   ]
 }
