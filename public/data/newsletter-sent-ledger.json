@@ -147,7 +147,8 @@
     "sglang",
     "llama.cpp",
     "semantic router",
-    "turbovec"
+    "turbovec",
+    "turbo fieldfare"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -232,12 +233,10 @@
     "Anthropic halts work with AI data startup Mercor after cyberattack, Forbes reports",
     "Cyberattack empties Australian supermarket shelves, govt warns against panic buying",
     "Stock up food, toilet paper: New Zealanders told to prep amid cyberattack fears",
-    "French investment manager Ardian hit by 'major' cybersecurity incident​"
+    "French investment manager Ardian hit by 'major' cybersecurity incident​",
+    "Drift V1 Exploit: Attacker Drains $540K USDC From Dormant Solana Vault"
   ],
   "sentQuickHitTitles": [
-    "DoorDash says hackers used AI tools to access users' contact information",
-    "EXCLUSIVE: Iran-linked hackers steal US inmate data, send bomb threats to jails",
-    "Bitcoin dives below $50K for first time in two years on fears AI could hack cryptographic safeguards",
     "RBI Guv flags AI-driven cybersecurity risks as global market volatility raises financial stability...",
     "BLS E-Services launches 'Chaukas Chacha' Campaign to raise cyber fraud awareness across India",
     "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
@@ -384,6 +383,9 @@
     "Walgreens India Appoints Anbu David As Head Of Information And Cybersecurity",
     "NITI Aayog Releases Quantum Risk Assessment Framework to Strengthen India's Cybersecurity",
     "Agra petrol pump used to launder Rs 2 crore in cyber fraud; 3 held",
-    "Crypto Hacks Top $10B in 2026 as North Korea Takes 86%: Chainalysis"
+    "Crypto Hacks Top $10B in 2026 as North Korea Takes 86%: Chainalysis",
+    "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+    "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+    "​SEBI tightens rules for gold and silver vault managers, mandates cyberattack insurance"
   ]
 }
