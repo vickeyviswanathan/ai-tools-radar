@@ -1,7 +1,7 @@
 {
   "https://cipherati.com/": {
-    "hash": "ed8d7e9c6f56a167",
-    "lastmod": "2026-12-17"
+    "hash": "8e790651edc566f5",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
     "hash": "21ab76bac83df074",
@@ -16,12 +16,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "af0e6fe75674b27e",
-    "lastmod": "2026-12-17"
-  },
-  "https://cipherati.com/compare/cc-switch-vs-graphify.html": {
-    "hash": "28bb5ae63bad048b",
-    "lastmod": "2026-12-17"
+    "hash": "d979c7bb4c921ead",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
     "hash": "98f5ec90306cad02",
@@ -90,6 +86,10 @@
   "https://cipherati.com/compare/ghidra-vs-ragflow.html": {
     "hash": "a674d9b40688bd70",
     "lastmod": "2026-12-17"
+  },
+  "https://cipherati.com/compare/graphify-vs-cc-switch.html": {
+    "hash": "06f8cecd958d42f1",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/compare/graphify-vs-gstack.html": {
     "hash": "097b9c471108c2c9",
@@ -280,12 +280,12 @@
     "lastmod": "2026-12-17"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "b6a0a9a0d1a1546b",
-    "lastmod": "2026-12-17"
+    "hash": "ebc897b32558f71d",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "a5754404bee05dcd",
-    "lastmod": "2026-12-17"
+    "hash": "e67ad84eb323a514",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/poster.html": {
     "hash": "0dacff9eac90c1f9",
@@ -652,8 +652,8 @@
     "lastmod": "2026-12-17"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "7502e802f63b7c6e",
-    "lastmod": "2026-12-17"
+    "hash": "ecc31585e1ddb94d",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
     "hash": "1605d8770d18fc73",
@@ -1160,8 +1160,8 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "059e66ef0f0ca7f8",
-    "lastmod": "2026-12-17"
+    "hash": "2de4ebe2d2fcf330",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
     "hash": "5f99ec3a81b91873",
@@ -1356,8 +1356,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "995775dac8fb2172",
-    "lastmod": "2026-12-17"
+    "hash": "971f9e1d7689ccc2",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/tools/rea.html": {
     "hash": "f5be4096ed30171f",

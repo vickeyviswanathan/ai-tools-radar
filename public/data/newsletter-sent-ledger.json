@@ -146,7 +146,8 @@
     "new api",
     "sglang",
     "llama.cpp",
-    "semantic router"
+    "semantic router",
+    "turbovec"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -230,12 +231,10 @@
     "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
     "Anthropic halts work with AI data startup Mercor after cyberattack, Forbes reports",
     "Cyberattack empties Australian supermarket shelves, govt warns against panic buying",
-    "Stock up food, toilet paper: New Zealanders told to prep amid cyberattack fears"
+    "Stock up food, toilet paper: New Zealanders told to prep amid cyberattack fears",
+    "French investment manager Ardian hit by 'major' cybersecurity incident​"
   ],
   "sentQuickHitTitles": [
-    "Buzzing Stocks: India's Cybersecurity firms rally up to 20% after Wall Street surge",
-    "India's CERT-In advises mapping cryptography and adopting quantum-safe encryption",
-    "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
     "DoorDash says hackers used AI tools to access users' contact information",
     "EXCLUSIVE: Iran-linked hackers steal US inmate data, send bomb threats to jails",
     "Bitcoin dives below $50K for first time in two years on fears AI could hack cryptographic safeguards",
@@ -382,6 +381,9 @@
     "Binance hack update: How the $6.3 billion crypto hack happened",
     "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
     "RBI pushes for banks to strengthen cybersecurity measures and create specialised teams",
-    "Walgreens India Appoints Anbu David As Head Of Information And Cybersecurity"
+    "Walgreens India Appoints Anbu David As Head Of Information And Cybersecurity",
+    "NITI Aayog Releases Quantum Risk Assessment Framework to Strengthen India's Cybersecurity",
+    "Agra petrol pump used to launder Rs 2 crore in cyber fraud; 3 held",
+    "Crypto Hacks Top $10B in 2026 as North Korea Takes 86%: Chainalysis"
   ]
 }
