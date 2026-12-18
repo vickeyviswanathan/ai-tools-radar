@@ -150,7 +150,8 @@
     "turbovec",
     "turbo fieldfare",
     "ECC",
-    "Understand Anything"
+    "Understand Anything",
+    "OpenSpec"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -238,12 +239,10 @@
     "French investment manager Ardian hit by 'major' cybersecurity incident​",
     "Drift V1 Exploit: Attacker Drains $540K USDC From Dormant Solana Vault",
     "Crypto Hackers Set a Record for the Amount of Cryptocurrency Stolen in a Year - Reuters",
-    "India seeks affordable, indigenous cybersecurity solutions for enterprises, MSMEs"
+    "India seeks affordable, indigenous cybersecurity solutions for enterprises, MSMEs",
+    "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft"
   ],
   "sentQuickHitTitles": [
-    "Trump Media transfers $25 million to cover Blockchain.com margin call, source says",
-    "Arkham hack adds fake labels, no Bitcoin moved from Satoshi wallets",
-    "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
     "Govt Puts Aadhaar, NPCI On Cybersecurity Alert, Pushes For PQC Adoption",
     "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
     "Cyber fraud: Facing a digital arrest? How to act swiftly to protect your hard-earned money",
@@ -390,6 +389,9 @@
     "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
     "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
     "Mercado Bitcoin Resumes Cryptocurrency Withdrawals After Hack",
-    "Crypto Theft Hits Record High in 2026 Amid AI Flaws"
+    "Crypto Theft Hits Record High in 2026 Amid AI Flaws",
+    "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+    "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+    "South Korea plans to double hacking prison terms as data breaches surge, Digital News"
   ]
 }

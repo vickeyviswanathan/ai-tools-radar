@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "7e20d00c563966c2",
+    "hash": "0e9cdddb35672170",
     "lastmod": "2026-12-18"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -16,11 +16,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "d4df7f11e9c09d40",
-    "lastmod": "2026-12-18"
-  },
-  "https://cipherati.com/compare/cc-switch-vs-graphify.html": {
-    "hash": "28bb5ae63bad048b",
+    "hash": "75b3468dea285387",
     "lastmod": "2026-12-18"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
@@ -90,6 +86,10 @@
   "https://cipherati.com/compare/ghidra-vs-ragflow.html": {
     "hash": "a674d9b40688bd70",
     "lastmod": "2026-12-17"
+  },
+  "https://cipherati.com/compare/graphify-vs-cc-switch.html": {
+    "hash": "06f8cecd958d42f1",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/compare/graphify-vs-gstack.html": {
     "hash": "097b9c471108c2c9",
@@ -280,11 +280,11 @@
     "lastmod": "2026-12-17"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "8c4ec0944f7cf3a2",
+    "hash": "ebc8f04f2588ea63",
     "lastmod": "2026-12-18"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "5046bf6339accda6",
+    "hash": "a49f197dd67e96a5",
     "lastmod": "2026-12-18"
   },
   "https://cipherati.com/poster.html": {
@@ -612,8 +612,8 @@
     "lastmod": "2026-12-17"
   },
   "https://cipherati.com/tools/autorag.html": {
-    "hash": "e23cc184afc6e8a5",
-    "lastmod": "2026-12-17"
+    "hash": "0ac0ae01279d1cec",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/tools/axolotl.html": {
     "hash": "f0b716672f54a420",
@@ -1336,8 +1336,8 @@
     "lastmod": "2026-12-17"
   },
   "https://cipherati.com/tools/qwen-code.html": {
-    "hash": "eeaac26d5673a0d8",
-    "lastmod": "2026-11-13"
+    "hash": "b4b1143f390eb30e",
+    "lastmod": "2026-12-18"
   },
   "https://cipherati.com/tools/qwen-image-2-1.html": {
     "hash": "1e9bea3be1c259c3",
@@ -1356,7 +1356,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "3d976236b08639e6",
+    "hash": "45b997b7f09e693a",
     "lastmod": "2026-12-18"
   },
   "https://cipherati.com/tools/rea.html": {
@@ -1480,7 +1480,7 @@
     "lastmod": "2026-12-11"
   },
   "https://cipherati.com/tools/trendradar.html": {
-    "hash": "eb9816d054cee90a",
+    "hash": "938fd69f0deccf81",
     "lastmod": "2026-12-18"
   },
   "https://cipherati.com/tools/trivy.html": {
