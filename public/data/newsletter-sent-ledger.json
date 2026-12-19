@@ -156,7 +156,8 @@
     "context mode",
     "Cline",
     "VS Code with In-Built AI Agents",
-    "headroom"
+    "headroom",
+    "code review graph"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -250,12 +251,10 @@
     "UK Power Grid Cybersecurity Scare: Workers In India 'Able To Access Vital Controls' Claims Conservative Lord",
     "Australian retailer Kmart apologises after customers hit in cyberattack",
     "SBI suspends banking apps after cyberattack across Japan",
-    "Nuclear energy agencies among targets in cybersecurity incidents -- ANS / Nuclear Newswire"
+    "Nuclear energy agencies among targets in cybersecurity incidents -- ANS / Nuclear Newswire",
+    "Gala Games Cross-Chain Bridge Hacked: 3.5 Billion GALA Unauthorized Minting Causes $5.8 Million in Losses"
   ],
   "sentQuickHitTitles": [
-    "South Africa's Transnet declares force majeure after cybersecurity incident",
-    "Woman held under 'digital arrest' for 5 days, duped of ₹6 lakh",
-    "Dory Exploit on Arbitrum: Attacker Sweeps 2,250 Wallets, Mints 1M DORY in $2.31M Attack",
     "ApeChain Exploit Turns 1 APE Into 268M in One Transaction",
     "LG Energy Solution hit by cyberattack, halts production worldwide",
     "EXCLUSIVE: Bain-backed software firm WHI pulls IPO after cyberattack",
@@ -402,6 +401,9 @@
     "Binance $6.3 Billion Crypto Heist: North Korean Hackers Allegedly Used Fake Startup CITA Lab To Target",
     "Stolen stablecoins now move in just 29 minutes: How North Korea-linked hackers are racing to beat crypto f",
     "Crypto Security Losses Near $10B as Major Hacks Hit Exchanges and Wallets",
-    "North Korean hackers stole record $7.4 billion in crypto in 2026, TRM Labs reports"
+    "North Korean hackers stole record $7.4 billion in crypto in 2026, TRM Labs reports",
+    "Bank of Maharashtra reports cyber incident as RBI Governor flags need for stronger banking security",
+    "Australian retailers Kmart, Aldi disclose cyberattacks",
+    "Binance identifies fake North Korean startup behind $6.34 billion hack"
   ]
 }
