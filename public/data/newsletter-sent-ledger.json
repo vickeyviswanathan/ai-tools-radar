@@ -154,7 +154,8 @@
     "OpenSpec",
     "litellm",
     "context mode",
-    "Cline"
+    "Cline",
+    "VS Code with In-Built AI Agents"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -246,12 +247,10 @@
     "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
     "Hydration clears exploit debt after $7 in collateral puts $9M at risk",
     "UK Power Grid Cybersecurity Scare: Workers In India 'Able To Access Vital Controls' Claims Conservative Lord",
-    "Australian retailer Kmart apologises after customers hit in cyberattack"
+    "Australian retailer Kmart apologises after customers hit in cyberattack",
+    "SBI suspends banking apps after cyberattack across Japan"
   ],
   "sentQuickHitTitles": [
-    "Liquid Restores Full 1:1 Bitcoin Backing for LBTC After September Exploit",
-    "Arkham Hacked: Fake Satoshi Labels Added to Early Bitcoin Wallets",
-    "Bitcoin hasn't been hacked, so why is it crashing? - ABC News & Headlines",
     "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
     "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
     "South Africa's Transnet declares force majeure after cybersecurity incident",
@@ -398,6 +397,9 @@
     "Mercado Bitcoin Reopens Crypto Withdrawals After Nov. 2 Hack",
     "Cybersecurity for Small Businesses in India: A Practical Guide to Protecting Your Business",
     "Aave DAO Considers Proposal to Commit $53 Million to Close Deficit From April Exploit",
-    "FBI ties fake startup CITA Lab to record $6.3B Binance crypto heist"
+    "FBI ties fake startup CITA Lab to record $6.3B Binance crypto heist",
+    "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+    "Binance $6.3 Billion Crypto Heist: North Korean Hackers Allegedly Used Fake Startup CITA Lab To Target",
+    "Stolen stablecoins now move in just 29 minutes: How North Korea-linked hackers are racing to beat crypto f"
   ]
 }
