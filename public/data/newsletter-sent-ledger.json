@@ -155,7 +155,8 @@
     "litellm",
     "context mode",
     "Cline",
-    "VS Code with In-Built AI Agents"
+    "VS Code with In-Built AI Agents",
+    "headroom"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -248,11 +249,10 @@
     "Hydration clears exploit debt after $7 in collateral puts $9M at risk",
     "UK Power Grid Cybersecurity Scare: Workers In India 'Able To Access Vital Controls' Claims Conservative Lord",
     "Australian retailer Kmart apologises after customers hit in cyberattack",
-    "SBI suspends banking apps after cyberattack across Japan"
+    "SBI suspends banking apps after cyberattack across Japan",
+    "Nuclear energy agencies among targets in cybersecurity incidents -- ANS / Nuclear Newswire"
   ],
   "sentQuickHitTitles": [
-    "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
-    "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
     "South Africa's Transnet declares force majeure after cybersecurity incident",
     "Woman held under 'digital arrest' for 5 days, duped of ₹6 lakh",
     "Dory Exploit on Arbitrum: Attacker Sweeps 2,250 Wallets, Mints 1M DORY in $2.31M Attack",
@@ -400,6 +400,8 @@
     "FBI ties fake startup CITA Lab to record $6.3B Binance crypto heist",
     "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
     "Binance $6.3 Billion Crypto Heist: North Korean Hackers Allegedly Used Fake Startup CITA Lab To Target",
-    "Stolen stablecoins now move in just 29 minutes: How North Korea-linked hackers are racing to beat crypto f"
+    "Stolen stablecoins now move in just 29 minutes: How North Korea-linked hackers are racing to beat crypto f",
+    "Crypto Security Losses Near $10B as Major Hacks Hit Exchanges and Wallets",
+    "North Korean hackers stole record $7.4 billion in crypto in 2026, TRM Labs reports"
   ]
 }
