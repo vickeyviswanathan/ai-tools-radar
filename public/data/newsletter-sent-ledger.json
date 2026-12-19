@@ -152,7 +152,8 @@
     "ECC",
     "Understand Anything",
     "OpenSpec",
-    "litellm"
+    "litellm",
+    "context mode"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -242,12 +243,10 @@
     "Crypto Hackers Set a Record for the Amount of Cryptocurrency Stolen in a Year - Reuters",
     "India seeks affordable, indigenous cybersecurity solutions for enterprises, MSMEs",
     "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-    "Hydration clears exploit debt after $7 in collateral puts $9M at risk"
+    "Hydration clears exploit debt after $7 in collateral puts $9M at risk",
+    "UK Power Grid Cybersecurity Scare: Workers In India 'Able To Access Vital Controls' Claims Conservative Lord"
   ],
   "sentQuickHitTitles": [
-    "A hacking group's orders named an Indian toll plaza. NPCI, NHAI and CERT-In have not said a word.",
-    "Anthropic to launch applied frontier AI lab in India by early 2027, focusing on public services and cybersecurity",
-    "Hackers Exploit GeoVision Camera Software to Disable Microsoft Defender and Install Crypto Miners",
     "Maverick Protocol suffers suspected $180K exploit across two chains",
     "Digital Arrest Scam: New RBI Refund Rule From Jan 1, 2027",
     "Robert Kiyosaki Sells All Crypto Holdings Over AI Hacking Fears",
@@ -394,6 +393,9 @@
     "South Korea plans to double hacking prison terms as data breaches surge, Digital News",
     "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
     "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-    "Top Cop Lands In Cyber Fraud Net: Bihar Gang Uses Punjab Ruse To Hack Nagaland Police Chief's WhatsApp"
+    "Top Cop Lands In Cyber Fraud Net: Bihar Gang Uses Punjab Ruse To Hack Nagaland Police Chief's WhatsApp",
+    "Mule Accounts and Digital Arrest Scams: How Better Onboarding Checks Can Cut Fraud at the Source",
+    "Record US$8 billion in crypto stolen as North Korean hackers embrace AI tools",
+    "Mercado Bitcoin Reopens Crypto Withdrawals After Nov. 2 Hack"
   ]
 }
