@@ -153,7 +153,8 @@
     "Understand Anything",
     "OpenSpec",
     "litellm",
-    "context mode"
+    "context mode",
+    "Cline"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -244,12 +245,10 @@
     "India seeks affordable, indigenous cybersecurity solutions for enterprises, MSMEs",
     "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
     "Hydration clears exploit debt after $7 in collateral puts $9M at risk",
-    "UK Power Grid Cybersecurity Scare: Workers In India 'Able To Access Vital Controls' Claims Conservative Lord"
+    "UK Power Grid Cybersecurity Scare: Workers In India 'Able To Access Vital Controls' Claims Conservative Lord",
+    "Australian retailer Kmart apologises after customers hit in cyberattack"
   ],
   "sentQuickHitTitles": [
-    "Maverick Protocol suffers suspected $180K exploit across two chains",
-    "Digital Arrest Scam: New RBI Refund Rule From Jan 1, 2027",
-    "Robert Kiyosaki Sells All Crypto Holdings Over AI Hacking Fears",
     "Liquid Restores Full 1:1 Bitcoin Backing for LBTC After September Exploit",
     "Arkham Hacked: Fake Satoshi Labels Added to Early Bitcoin Wallets",
     "Bitcoin hasn't been hacked, so why is it crashing? - ABC News & Headlines",
@@ -396,6 +395,9 @@
     "Top Cop Lands In Cyber Fraud Net: Bihar Gang Uses Punjab Ruse To Hack Nagaland Police Chief's WhatsApp",
     "Mule Accounts and Digital Arrest Scams: How Better Onboarding Checks Can Cut Fraud at the Source",
     "Record US$8 billion in crypto stolen as North Korean hackers embrace AI tools",
-    "Mercado Bitcoin Reopens Crypto Withdrawals After Nov. 2 Hack"
+    "Mercado Bitcoin Reopens Crypto Withdrawals After Nov. 2 Hack",
+    "Cybersecurity for Small Businesses in India: A Practical Guide to Protecting Your Business",
+    "Aave DAO Considers Proposal to Commit $53 Million to Close Deficit From April Exploit",
+    "FBI ties fake startup CITA Lab to record $6.3B Binance crypto heist"
   ]
 }
