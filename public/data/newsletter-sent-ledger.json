@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-20",
+  "lastUpdatedDate": "2026-12-21",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -164,7 +164,8 @@
     "TradingAgents",
     "skills",
     "Dify",
-    "lobehub"
+    "lobehub",
+    "context7"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -266,10 +267,10 @@
     "Cryptohack Roundup: Binance Patches Trading Data Flaw",
     "Gala Hacker Mints 3.5B Tokens and Sends $4.6M to Tornado Cash",
     "Crypto Hacks Hit All-Time High: Over $9 Billion Stolen in 2026",
-    "How Long Would It Take to Hack Bitcoin? Michael Saylor Reveals His Estimate"
+    "How Long Would It Take to Hack Bitcoin? Michael Saylor Reveals His Estimate",
+    "EVAA Protocol Halts TON Lending Pools After $1.21 Million Exploit Involving $90 Deposit - Hokanews"
   ],
   "sentQuickHitTitles": [
-    "India's space sector gets cybersecurity boost as CERT-In, SIA-India release joint guidelines",
     "LG Energy Solution restarts 13 plants after cyberattack",
     "UIDAI Bug Bounty Program to Boost Aadhaar Cybersecurity",
     "Delta Air Lines data breach - 430K Customer Records Exposed in Cyber Attack",
@@ -418,6 +419,7 @@
     "Cyberattack on Bank of Maharashtra results in 92.5 crore rupees fraud from corporate accounts - India Today",
     "SBI Chief Setty tells public to be vigilant on increasing cyber fraud",
     "One Chinese AI Tool, Multiple Cyberattacks: US Servers, Korean Banks Among Targets",
-    "Bank of Maharashtra returns Rs 90 crore stolen in cyber fraud from govt, BCCI accounts"
+    "Bank of Maharashtra returns Rs 90 crore stolen in cyber fraud from govt, BCCI accounts",
+    "From bank cyberattacks to crypto hacks: A look at 10 of the biggest cyber heists ever"
   ]
 }
