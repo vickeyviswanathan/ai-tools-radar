@@ -161,7 +161,8 @@
     "hermes agent",
     "kilocode",
     "Fooocus",
-    "TradingAgents"
+    "TradingAgents",
+    "skills"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -260,12 +261,10 @@
     "BCCI, corporate accounts hit as Rs 92 crore stolen in Bank of Maharashtra cyber fraud",
     "Cyberattack hits online services at Australia's Home Affairs Department",
     "RBI Governor Sanjay Malhotra Flags Cyber Fraud, Digital Gaps",
-    "Cryptohack Roundup: Binance Patches Trading Data Flaw"
+    "Cryptohack Roundup: Binance Patches Trading Data Flaw",
+    "Gala Hacker Mints 3.5B Tokens and Sends $4.6M to Tornado Cash"
   ],
   "sentQuickHitTitles": [
-    "ARUSA Technologies Arrives: A New Era for Indian Cybersecurity and AI",
-    "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
-    "Can Bitcoin Be Hacked? Quantum Computing, AI and the Real Risks",
     "Canadian cyber agency warned Thomson Reuters of possible hack by China in 2024",
     "State Department payment tool shuts down after hack, sources say",
     "Nestlé probing cyberattack after hackers demand $80 million ransom",
@@ -412,6 +411,9 @@
     "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
     "Crypto Hacks Hit All-Time High: Over $9 Billion Stolen in 2026",
     "Drake Announces a 'Mission Crypto Heist' Christmas Livestream",
-    "Bank of Maharashtra loses Rs 92.5 crore in cybersecurity attack"
+    "Bank of Maharashtra loses Rs 92.5 crore in cybersecurity attack",
+    "Coinbase: Crypto Giant Confirms Data Breach at Its KYC Provider",
+    "Crypto Theft Hits Record $10 Billion in 2026 as North Korea-Linked Hackers Take Nearly $8 Billion",
+    "Australia's Home Affairs department hit by cyberattack amid nationwide hacking spree"
   ]
 }
