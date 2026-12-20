@@ -158,7 +158,8 @@
     "VS Code with In-Built AI Agents",
     "headroom",
     "code review graph",
-    "hermes agent"
+    "hermes agent",
+    "kilocode"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -254,11 +255,10 @@
     "SBI suspends banking apps after cyberattack across Japan",
     "Nuclear energy agencies among targets in cybersecurity incidents -- ANS / Nuclear Newswire",
     "Gala Games Cross-Chain Bridge Hacked: 3.5 Billion GALA Unauthorized Minting Causes $5.8 Million in Losses",
-    "BCCI, corporate accounts hit as Rs 92 crore stolen in Bank of Maharashtra cyber fraud"
+    "BCCI, corporate accounts hit as Rs 92 crore stolen in Bank of Maharashtra cyber fraud",
+    "Cyberattack hits online services at Australia's Home Affairs Department"
   ],
   "sentQuickHitTitles": [
-    "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
-    "Cyberattacks hit global companies from factory floors to IPO",
     "BeBop Says $5.24 Million Remains Frozen After December 5 Exploit",
     "DeFi : France wants to make platforms pay in case of hacking",
     "Poland's PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
@@ -406,6 +406,8 @@
     "Binance identifies fake North Korean startup behind $6.34 billion hack",
     "Bank of Maha, Bank of India disclose cybersecurity incidents; BoI suspends Kenya app operations",
     "RBI governor asks banks to strengthen cybersecurity, ensure time-bound resolution of fraud complaints",
-    "Mumbai Cyber Fraud: 65-Year-Old Chembur Woman Duped Of ₹61.30 Lakh In 'Digital Arrest' Scam; FIR"
+    "Mumbai Cyber Fraud: 65-Year-Old Chembur Woman Duped Of ₹61.30 Lakh In 'Digital Arrest' Scam; FIR",
+    "Everything is getting hacked except Bitcoin, and every country is getting more dangerous except El Salvador, Max Keiser says",
+    "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack"
   ]
 }
