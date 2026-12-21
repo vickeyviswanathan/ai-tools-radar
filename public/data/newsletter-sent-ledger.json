@@ -165,7 +165,8 @@
     "skills",
     "Dify",
     "lobehub",
-    "context7"
+    "context7",
+    "Whisper.cpp"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -268,12 +269,10 @@
     "Gala Hacker Mints 3.5B Tokens and Sends $4.6M to Tornado Cash",
     "Crypto Hacks Hit All-Time High: Over $9 Billion Stolen in 2026",
     "How Long Would It Take to Hack Bitcoin? Michael Saylor Reveals His Estimate",
-    "EVAA Protocol Halts TON Lending Pools After $1.21 Million Exploit Involving $90 Deposit - Hokanews"
+    "EVAA Protocol Halts TON Lending Pools After $1.21 Million Exploit Involving $90 Deposit - Hokanews",
+    "Bitcoin ETF Outflows: Six Sessions Drained $1.15 Billion Before Friday's $12.6 Million Inflow"
   ],
   "sentQuickHitTitles": [
-    "LG Energy Solution restarts 13 plants after cyberattack",
-    "UIDAI Bug Bounty Program to Boost Aadhaar Cybersecurity",
-    "Delta Air Lines data breach - 430K Customer Records Exposed in Cyber Attack",
     "Australia Post says hack exposes data of 5 million customers",
     "MST Finance Exploit Drains $2.6M From PancakeSwap Pool on BNB Chain",
     "Iran 'highly likely' behind global cyberattack that disrupted UK industrial firm",
@@ -420,6 +419,9 @@
     "SBI Chief Setty tells public to be vigilant on increasing cyber fraud",
     "One Chinese AI Tool, Multiple Cyberattacks: US Servers, Korean Banks Among Targets",
     "Bank of Maharashtra returns Rs 90 crore stolen in cyber fraud from govt, BCCI accounts",
-    "From bank cyberattacks to crypto hacks: A look at 10 of the biggest cyber heists ever"
+    "From bank cyberattacks to crypto hacks: A look at 10 of the biggest cyber heists ever",
+    "India Fintech Cybersecurity Push Puts Tech Teams on Standby",
+    "Doge bridge exploit mints septillions of fake tokens",
+    "Singapore's Aspial Lifestyle says app user data exposed in cyber incident, Money News"
   ]
 }
