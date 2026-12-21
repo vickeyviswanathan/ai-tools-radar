@@ -169,7 +169,8 @@
     "Whisper.cpp",
     "MCP Servers (Anthropic)",
     "dsh Go",
-    "LibreChat"
+    "LibreChat",
+    "ARTEX"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -276,12 +277,10 @@
     "Bitcoin ETF Outflows: Six Sessions Drained $1.15 Billion Before Friday's $12.6 Million Inflow",
     "Binance $6.4B Heist Drives Crypto Losses in 2026",
     "Kai Finance Pauses Sui Protocol After Estimated $448K Exploit",
-    "DexFi Hack: Over $1.2M Reportedly Drained, Aave Position Unaffected"
+    "DexFi Hack: Over $1.2M Reportedly Drained, Aave Position Unaffected",
+    "Hong Sing Securities Hacked and \"Traded Without Authorization\"; Hong Kong Stock Exchange: Voluntary Trading Suspension in Place, Monitoring Closely"
   ],
   "sentQuickHitTitles": [
-    "Google's 21-second Bitcoin hack warning comes with a catch",
-    "Supreme Court Tightens Rules for Banks Holding Cyber Fraud Money, Sets 48-Hour Deadline and 8 Percent Interest Penalty",
-    "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
     "NBC News working to restore an isolated editing environment after cyber incident, company says",
     "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
     "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
@@ -428,6 +427,9 @@
     "U.S. Justice Department Breached via AI-Powered Cyberattack,",
     "Kai Finance Halts Operations After $448,000 Exploit Hits Five Sui Vaults",
     "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
-    "TAC Bridge hit by suspected exploit with estimated losses of $4.97 million"
+    "TAC Bridge hit by suspected exploit with estimated losses of $4.97 million",
+    "AI-Powered Cybercrime Raises Alarm in India: From Bank Fraud to Threats Against Power Grids",
+    "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+    "Cyber Fraud Money Recovery in India: 5 Steps to Claim Lost Money"
   ]
 }
