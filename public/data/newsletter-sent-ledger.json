@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-21",
+  "lastUpdatedDate": "2026-12-22",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -170,7 +170,8 @@
     "MCP Servers (Anthropic)",
     "dsh Go",
     "LibreChat",
-    "ARTEX"
+    "ARTEX",
+    "Apktool"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -278,12 +279,10 @@
     "Binance $6.4B Heist Drives Crypto Losses in 2026",
     "Kai Finance Pauses Sui Protocol After Estimated $448K Exploit",
     "DexFi Hack: Over $1.2M Reportedly Drained, Aave Position Unaffected",
-    "Hong Sing Securities Hacked and \"Traded Without Authorization\"; Hong Kong Stock Exchange: Voluntary Trading Suspension in Place, Monitoring Closely"
+    "Hong Sing Securities Hacked and \"Traded Without Authorization\"; Hong Kong Stock Exchange: Voluntary Trading Suspension in Place, Monitoring Closely",
+    "​Bank of India halts Uganda mobile banking DMZ operation after attempted cyberattack"
   ],
   "sentQuickHitTitles": [
-    "NBC News working to restore an isolated editing environment after cyber incident, company says",
-    "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign",
-    "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
     "Nagarbera Police Arrest Four in ₹30,000 SBI Cyber Fraud Case in Kamrup - The Sentinel",
     "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
     "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
@@ -430,6 +429,9 @@
     "TAC Bridge hit by suspected exploit with estimated losses of $4.97 million",
     "AI-Powered Cybercrime Raises Alarm in India: From Bank Fraud to Threats Against Power Grids",
     "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
-    "Cyber Fraud Money Recovery in India: 5 Steps to Claim Lost Money"
+    "Cyber Fraud Money Recovery in India: 5 Steps to Claim Lost Money",
+    "​Dogecoin bridge doge.gay breached, 44 crore rupees drained in crypto assets",
+    "Hong Kong tells crypto brokers to fix withdrawals as hackers hit traditional brokerages",
+    "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages"
   ]
 }
