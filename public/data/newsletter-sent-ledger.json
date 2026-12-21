@@ -168,7 +168,8 @@
     "context7",
     "Whisper.cpp",
     "MCP Servers (Anthropic)",
-    "dsh Go"
+    "dsh Go",
+    "LibreChat"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -274,12 +275,10 @@
     "EVAA Protocol Halts TON Lending Pools After $1.21 Million Exploit Involving $90 Deposit - Hokanews",
     "Bitcoin ETF Outflows: Six Sessions Drained $1.15 Billion Before Friday's $12.6 Million Inflow",
     "Binance $6.4B Heist Drives Crypto Losses in 2026",
-    "Kai Finance Pauses Sui Protocol After Estimated $448K Exploit"
+    "Kai Finance Pauses Sui Protocol After Estimated $448K Exploit",
+    "DexFi Hack: Over $1.2M Reportedly Drained, Aave Position Unaffected"
   ],
   "sentQuickHitTitles": [
-    "Iran 'highly likely' behind global cyberattack that disrupted UK industrial firm",
-    "Qualysec Technologies Achieves CERT-In Empanelment, Expands Cybersecurity Opportunities Across Indias Government and Enterprise Sectors",
-    "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
     "Google's 21-second Bitcoin hack warning comes with a catch",
     "Supreme Court Tightens Rules for Banks Holding Cyber Fraud Money, Sets 48-Hour Deadline and 8 Percent Interest Penalty",
     "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
@@ -426,6 +425,9 @@
     "Doge bridge exploit mints septillions of fake tokens",
     "Singapore's Aspial Lifestyle says app user data exposed in cyber incident, Money News",
     "Bank of Maharashtra cyberattack: Rs 17 crore frozen, BCCI gets full Rs 3.92 crore back",
-    "U.S. Justice Department Breached via AI-Powered Cyberattack,"
+    "U.S. Justice Department Breached via AI-Powered Cyberattack,",
+    "Kai Finance Halts Operations After $448,000 Exploit Hits Five Sui Vaults",
+    "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
+    "TAC Bridge hit by suspected exploit with estimated losses of $4.97 million"
   ]
 }
