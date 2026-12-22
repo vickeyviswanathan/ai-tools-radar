@@ -173,7 +173,8 @@
     "ARTEX",
     "Apktool",
     "SenseVoice",
-    "Wazuh"
+    "Wazuh",
+    "OWASP Coraza"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -284,10 +285,10 @@
     "Hong Sing Securities Hacked and \"Traded Without Authorization\"; Hong Kong Stock Exchange: Voluntary Trading Suspension in Place, Monitoring Closely",
     "​Bank of India halts Uganda mobile banking DMZ operation after attempted cyberattack",
     "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-    "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences"
+    "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
+    "Cyberattack alert grips Bangladesh, 34 banks suspend apps and internet banking"
   ],
   "sentQuickHitTitles": [
-    "Singapore's Changi Airport says data of 1.7 million passengers stolen in cyberattack",
     "India arrests 49 in crackdown on cyber fraud network using fake Android apps across 8 states",
     "A Staggering Number of AI Cyberattacks Are Hitting Right Now",
     "Ransomware attacks now hit 31 victims a day",
@@ -436,6 +437,7 @@
     "Brookdale Senior Living Inc. Provides Notice Of Cybersecurity Incident",
     "Hackers Now Hit Smaller Crypto Targets Four Times as Often",
     "RBI seeks details from Bank of Maharashtra on OTP cyberattack",
-    "FBI says North Korean front CITA Lab hacked crypto DevOps staff through fake job tests"
+    "FBI says North Korean front CITA Lab hacked crypto DevOps staff through fake job tests",
+    "TAC Bridge Drained of $4.97M in Its Third Exploit of 2026"
   ]
 }
