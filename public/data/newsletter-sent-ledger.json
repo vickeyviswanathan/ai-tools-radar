@@ -174,7 +174,8 @@
     "Apktool",
     "SenseVoice",
     "Wazuh",
-    "OWASP Coraza"
+    "OWASP Coraza",
+    "Falco"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -286,12 +287,10 @@
     "​Bank of India halts Uganda mobile banking DMZ operation after attempted cyberattack",
     "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
     "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
-    "Cyberattack alert grips Bangladesh, 34 banks suspend apps and internet banking"
+    "Cyberattack alert grips Bangladesh, 34 banks suspend apps and internet banking",
+    "AI 2026: Cybersecurity sees a new heavyweight enter the ring"
   ],
   "sentQuickHitTitles": [
-    "India arrests 49 in crackdown on cyber fraud network using fake Android apps across 8 states",
-    "A Staggering Number of AI Cyberattacks Are Hitting Right Now",
-    "Ransomware attacks now hit 31 victims a day",
     "Foreign adversary hacked two US Cyber Command networks, NBC reports",
     "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw",
     "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
@@ -438,6 +437,9 @@
     "Hackers Now Hit Smaller Crypto Targets Four Times as Often",
     "RBI seeks details from Bank of Maharashtra on OTP cyberattack",
     "FBI says North Korean front CITA Lab hacked crypto DevOps staff through fake job tests",
-    "TAC Bridge Drained of $4.97M in Its Third Exploit of 2026"
+    "TAC Bridge Drained of $4.97M in Its Third Exploit of 2026",
+    "Bancor LM Exploit: How a Tiny Deposit Unlocked a Huge Share",
+    "India's CERT-In flags critical security flaws in Apple devices",
+    "Cryptocurrency Hack Weekend: $20M Lost Across Exploits"
   ]
 }
