@@ -171,7 +171,8 @@
     "dsh Go",
     "LibreChat",
     "ARTEX",
-    "Apktool"
+    "Apktool",
+    "SenseVoice"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -280,12 +281,10 @@
     "Kai Finance Pauses Sui Protocol After Estimated $448K Exploit",
     "DexFi Hack: Over $1.2M Reportedly Drained, Aave Position Unaffected",
     "Hong Sing Securities Hacked and \"Traded Without Authorization\"; Hong Kong Stock Exchange: Voluntary Trading Suspension in Place, Monitoring Closely",
-    "​Bank of India halts Uganda mobile banking DMZ operation after attempted cyberattack"
+    "​Bank of India halts Uganda mobile banking DMZ operation after attempted cyberattack",
+    "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks"
   ],
   "sentQuickHitTitles": [
-    "Nagarbera Police Arrest Four in ₹30,000 SBI Cyber Fraud Case in Kamrup - The Sentinel",
-    "Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw",
-    "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
     "India's cybersecurity services market estimated to reach $21.29 billion in FY2026",
     "India's Cybersecurity Boom Gains Momentum, AI And Rising Cyber Threats To Drive $26.65 Billion Market By",
     "Unemployment insurance websites down in several states after suspected cyberattack",
@@ -432,6 +431,9 @@
     "Cyber Fraud Money Recovery in India: 5 Steps to Claim Lost Money",
     "​Dogecoin bridge doge.gay breached, 44 crore rupees drained in crypto assets",
     "Hong Kong tells crypto brokers to fix withdrawals as hackers hit traditional brokerages",
-    "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages"
+    "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+    "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+    "US Postal Service tackles cyber incident in wake of hacking group claims",
+    "Brookdale Senior Living Inc. Provides Notice Of Cybersecurity Incident"
   ]
 }
