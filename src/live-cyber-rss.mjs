@@ -188,7 +188,7 @@ async function fetchRssFeed(url, defaultSource = "") {
 }
 
 // Non-news filter: drops op-eds, PR listicles, corporate alliances, MoUs, and advice columns
-const JUNK_TITLE_REGEX = /\b(influential cisos|top cisos|ciso of the year|awards? 202\d|how to recover|can ai make|why india needs|opinion:|explainer:|sponsored|quiz:|how to avoid|here is how|things to know|key takeaways|expanding its ambitions|join forces to advance|cybersecurity 100|signs mou|signs pact|training program|expert thinks|denies cyber fraud|bond ruling|boost cybersecurity spending|this webinar|webinar explains|aliyev|sec investigation|accounting is a focus|startups you should know|companies you should know|cybersec connect)\b|^how to\b/i;
+const JUNK_TITLE_REGEX = /\b(influential cisos|top cisos|ciso of the year|awards? 202\d|how to recover|can ai make|why india needs|opinion:|explainer:|sponsored|quiz:|how to avoid|here is how|things to know|key takeaways|expanding its ambitions|join forces to advance|cybersecurity 100|signs mou|signs pact|training program|expert thinks|denies cyber fraud|bond ruling|boost cybersecurity spending|this webinar|webinar explains|aliyev|sec investigation|accounting is a focus|startups you should know|companies you should know|cybersec connect|heavyweight enter the ring|year in review|cost-effective option for enterprise)\b|^how to\b|^ai\s+202\d\s*:/i;
 const JUNK_SOURCE_REGEX = /\b(vajiram|drishti|byjus|testbook|clearias|iasbaba|azerbaijan)\b/i;
 const NON_LATIN_SCRIPT_REGEX = /[\u0400-\u04FF\u0600-\u06FF\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF]/;
 
@@ -577,7 +577,7 @@ export async function getLiveCyberRss() {
           .replace(/['’]s\b/g, "")
           .replace(/[^a-z0-9\s]/g, " ")
           .split(/\s+/)
-          .filter(w => w.length > 3 && !STOPWORDS.has(w))
+          .filter(w => (w.length > 3 || /^\d+[mbk]$/i.test(w)) && !STOPWORDS.has(w))
       );
 
       for (const [existingKey, existingCluster] of clusterMap.entries()) {
@@ -586,7 +586,7 @@ export async function getLiveCyberRss() {
           .replace(/['’]s\b/g, "")
           .replace(/[^a-z0-9\s]/g, " ")
           .split(/\s+/)
-          .filter(w => w.length > 3 && !STOPWORDS.has(w));
+          .filter(w => (w.length > 3 || /^\d+[mbk]$/i.test(w)) && !STOPWORDS.has(w));
         
         let shared = 0;
         for (const t of existTokens) {
