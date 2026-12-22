@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-22",
+  "lastUpdatedDate": "2026-12-23",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -176,7 +176,8 @@
     "Wazuh",
     "OWASP Coraza",
     "Falco",
-    "ComfyUI"
+    "ComfyUI",
+    "InternVL"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -290,12 +291,10 @@
     "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
     "Cyberattack alert grips Bangladesh, 34 banks suspend apps and internet banking",
     "AI 2026: Cybersecurity sees a new heavyweight enter the ring",
-    "EVAA, DexFi promise hackers no legal action as DeFi projects bargain for stolen funds"
+    "EVAA, DexFi promise hackers no legal action as DeFi projects bargain for stolen funds",
+    "Was Paribu Hacked? Alleged Transfer of $12.8 Million in 11.5 Minutes!"
   ],
   "sentQuickHitTitles": [
-    "61, Including 4 Bank Staff, Arrested In Cyber Fraud Crackdown In Hyderabad",
-    "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
-    "675 SIM cards, just 3 phones: 61 held in pan-India cyber fraud racket",
     "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
     "Global data breach exposes passport information of PM Modi, other world leaders",
     "UK Urgently Investigates Potential Passport Data Breach Linked to Prince Harry and Meghan: 15 outlets compared",
@@ -442,6 +441,9 @@
     "Cryptocurrency Hack Weekend: $20M Lost Across Exploits",
     "EVAA Protocol Hack Recovery: Will the Hacker Return the Stolen $1.21M?",
     "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
-    "Banks freeze Rs 13,485 crore in cyber fraud money, govt tells Lok Sabha"
+    "Banks freeze Rs 13,485 crore in cyber fraud money, govt tells Lok Sabha",
+    "Italy cybersecurity agency warns of heightened risk of attacks over holidays",
+    "Cybersecurity top priority; SEBI to check BoM disclosure",
+    "Telos Replenishes 23.24M TLOS After Rollback Bugs Enable EVM Exploit"
   ]
 }
