@@ -175,7 +175,8 @@
     "SenseVoice",
     "Wazuh",
     "OWASP Coraza",
-    "Falco"
+    "Falco",
+    "ComfyUI"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -288,12 +289,10 @@
     "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
     "Microsoft's Nadella warns AI is making cyberattacks easier, urges cheaper defences",
     "Cyberattack alert grips Bangladesh, 34 banks suspend apps and internet banking",
-    "AI 2026: Cybersecurity sees a new heavyweight enter the ring"
+    "AI 2026: Cybersecurity sees a new heavyweight enter the ring",
+    "EVAA, DexFi promise hackers no legal action as DeFi projects bargain for stolen funds"
   ],
   "sentQuickHitTitles": [
-    "Foreign adversary hacked two US Cyber Command networks, NBC reports",
-    "Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw",
-    "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit",
     "61, Including 4 Bank Staff, Arrested In Cyber Fraud Crackdown In Hyderabad",
     "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates",
     "675 SIM cards, just 3 phones: 61 held in pan-India cyber fraud racket",
@@ -440,6 +439,9 @@
     "TAC Bridge Drained of $4.97M in Its Third Exploit of 2026",
     "Bancor LM Exploit: How a Tiny Deposit Unlocked a Huge Share",
     "India's CERT-In flags critical security flaws in Apple devices",
-    "Cryptocurrency Hack Weekend: $20M Lost Across Exploits"
+    "Cryptocurrency Hack Weekend: $20M Lost Across Exploits",
+    "EVAA Protocol Hack Recovery: Will the Hacker Return the Stolen $1.21M?",
+    "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
+    "Banks freeze Rs 13,485 crore in cyber fraud money, govt tells Lok Sabha"
   ]
 }
