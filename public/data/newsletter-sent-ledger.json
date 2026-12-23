@@ -179,7 +179,8 @@
     "ComfyUI",
     "InternVL",
     "Ghidra",
-    "Qwen 2511 + Flux.2 Klein"
+    "Qwen 2511 + Flux.2 Klein",
+    "onediff"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -296,12 +297,10 @@
     "EVAA, DexFi promise hackers no legal action as DeFi projects bargain for stolen funds",
     "Was Paribu Hacked? Alleged Transfer of $12.8 Million in 11.5 Minutes!",
     "Apple warns iPhone users, hackers exploited flaw in extremely sophisticated cyberattack",
-    "Lavarage Maps Full Staker Recovery After $260K Solana DeFi Exploit"
+    "Lavarage Maps Full Staker Recovery After $260K Solana DeFi Exploit",
+    "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats"
   ],
   "sentQuickHitTitles": [
-    "Maryland declares emergency after cyberattack shuts unemployment insurance system",
-    "Users reportedly exploit XBT Bitcoin fork via Coinbase, claiming $2 million in coins",
-    "CBI launches pan-India crackdown on AI-enabled fintech cyber fraud, arrests three in nine-state raids",
     "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
     "India Reaches Out To Nigerian Government To Trace PM Modi's Visa Data Breach",
     "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
@@ -448,6 +447,9 @@
     "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
     "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
     "India blocks 18.58 lakh SIMs, 6.15 lakh IMEIs in cyber fraud crackdown | Tap to know more | Inshorts",
-    "Kamino co-founder says protocol blocked 49,605 exploit probes in seven days"
+    "Kamino co-founder says protocol blocked 49,605 exploit probes in seven days",
+    "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
+    "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+    "Cryptocurrency Roundup: Record Hack, Quantum Proofing And Tokenised Securities Round-Out Crypto's 2026"
   ]
 }
