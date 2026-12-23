@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-23",
+  "lastUpdatedDate": "2026-12-24",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -182,7 +182,8 @@
     "Qwen 2511 + Flux.2 Klein",
     "onediff",
     "OGAM",
-    "MiniMax-H3-Image"
+    "MiniMax-H3-Image",
+    "Omni Video Factory"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -302,12 +303,10 @@
     "Lavarage Maps Full Staker Recovery After $260K Solana DeFi Exploit",
     "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats",
     "SEBI Steps Up Cybersecurity Push As AI-Driven Threats Rise; Two-Year Roadmap Nears Finalisation",
-    "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers"
+    "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+    "Banks need a more robust cybersecurity system"
   ],
   "sentQuickHitTitles": [
-    "Hylo offers 10% bounty after exploit burns 9.86M hyUSD",
-    "Odisha Partners with SEBI to Launch 'Project Jagrook' Against Cyber Fraud",
-    "Nationwide operation against cyber fraud on NBFCs: IFSO, Delhi Police arrest 41; Rs 27 crore frozen",
     "Reflect pauses eHYUSD market after $9.86 million exploit",
     "Bitcoin Developer Warns of Private Key Hack Risk by 2027",
     "Ledger says private key flaw in eight apps drained some Bitcoin Taproot accounts",
@@ -454,6 +453,9 @@
     "Man pleads guilty to laundering crypto stolen in $190 million heist",
     "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
     "Bank cyber fraud: Who bears the loss after an unauthorised transaction? Know RBI rules",
-    "MP Guruswamy Demands Urgent Cybersecurity Action Amid Attacks"
+    "MP Guruswamy Demands Urgent Cybersecurity Action Amid Attacks",
+    "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+    "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+    "Spate of cyber incidents puts spotlight on PSU banks' digital readiness"
   ]
 }
