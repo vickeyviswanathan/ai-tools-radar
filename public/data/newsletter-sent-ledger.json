@@ -180,7 +180,8 @@
     "InternVL",
     "Ghidra",
     "Qwen 2511 + Flux.2 Klein",
-    "onediff"
+    "onediff",
+    "OGAM"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -298,12 +299,10 @@
     "Was Paribu Hacked? Alleged Transfer of $12.8 Million in 11.5 Minutes!",
     "Apple warns iPhone users, hackers exploited flaw in extremely sophisticated cyberattack",
     "Lavarage Maps Full Staker Recovery After $260K Solana DeFi Exploit",
-    "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats"
+    "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats",
+    "SEBI Steps Up Cybersecurity Push As AI-Driven Threats Rise; Two-Year Roadmap Nears Finalisation"
   ],
   "sentQuickHitTitles": [
-    "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
-    "India Reaches Out To Nigerian Government To Trace PM Modi's Visa Data Breach",
-    "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
     "Cybersecurity gaps expose weak links across India's automotive supply chain",
     "Data breach hits European airlines including Ryanair and Wizz Air",
     "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
@@ -450,6 +449,9 @@
     "Kamino co-founder says protocol blocked 49,605 exploit probes in seven days",
     "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
     "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-    "Cryptocurrency Roundup: Record Hack, Quantum Proofing And Tokenised Securities Round-Out Crypto's 2026"
+    "Cryptocurrency Roundup: Record Hack, Quantum Proofing And Tokenised Securities Round-Out Crypto's 2026",
+    "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+    "Cyberattacks Rise: Why India's Cybersecurity Sector Offers Few Direct Investment Opportunities",
+    "Man pleads guilty to laundering crypto stolen in $190 million heist"
   ]
 }
