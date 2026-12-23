@@ -178,7 +178,8 @@
     "Falco",
     "ComfyUI",
     "InternVL",
-    "Ghidra"
+    "Ghidra",
+    "Qwen 2511 + Flux.2 Klein"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -294,12 +295,10 @@
     "AI 2026: Cybersecurity sees a new heavyweight enter the ring",
     "EVAA, DexFi promise hackers no legal action as DeFi projects bargain for stolen funds",
     "Was Paribu Hacked? Alleged Transfer of $12.8 Million in 11.5 Minutes!",
-    "Apple warns iPhone users, hackers exploited flaw in extremely sophisticated cyberattack"
+    "Apple warns iPhone users, hackers exploited flaw in extremely sophisticated cyberattack",
+    "Lavarage Maps Full Staker Recovery After $260K Solana DeFi Exploit"
   ],
   "sentQuickHitTitles": [
-    "AI could reshape India's cybersecurity jobs, threaten entry-level hiring: Report",
-    "Fake Cloudflare Hack Sends Company Shares Down 10% - What Does Bitcoin Have to Do With It?",
-    "Solana DeFi Protocol Hylo Loses $9.86M in Flash Loan Exploit",
     "Maryland declares emergency after cyberattack shuts unemployment insurance system",
     "Users reportedly exploit XBT Bitcoin fork via Coinbase, claiming $2 million in coins",
     "CBI launches pan-India crackdown on AI-enabled fintech cyber fraud, arrests three in nine-state raids",
@@ -446,6 +445,9 @@
     "Telos Replenishes 23.24M TLOS After Rollback Bugs Enable EVM Exploit",
     "Finance Ministry, RBI, IBA Strengthen Bank Cybersecurity",
     "Report: Chiliz Paused LayerZero Services Following Suspected Exchange Hack",
-    "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes"
+    "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+    "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+    "India blocks 18.58 lakh SIMs, 6.15 lakh IMEIs in cyber fraud crackdown | Tap to know more | Inshorts",
+    "Kamino co-founder says protocol blocked 49,605 exploit probes in seven days"
   ]
 }
