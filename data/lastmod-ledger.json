@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "058160de2b293354",
+    "hash": "725ae9d4a96c7b0b",
     "lastmod": "2026-12-23"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -16,7 +16,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "2e8e2573a9777aca",
+    "hash": "47c48741012750b7",
     "lastmod": "2026-12-23"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
@@ -280,11 +280,11 @@
     "lastmod": "2026-12-23"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "eec87aac7e240901",
+    "hash": "fb4beeb364d0dc14",
     "lastmod": "2026-12-23"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "e7d64c103ae20946",
+    "hash": "7f94b4bc1aa25c76",
     "lastmod": "2026-12-23"
   },
   "https://cipherati.com/poster.html": {
@@ -676,7 +676,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/codewhale.html": {
-    "hash": "3425f4b31561f020",
+    "hash": "3ed4402ad8edccfa",
     "lastmod": "2026-12-23"
   },
   "https://cipherati.com/tools/codex-with-chatgpt.html": {
@@ -775,17 +775,9 @@
     "hash": "5ccbd1ec514813d3",
     "lastmod": "2026-11-13"
   },
-  "https://cipherati.com/tools/dsh-go.html": {
-    "hash": "b762711f42444462",
-    "lastmod": "2026-12-23"
-  },
   "https://cipherati.com/tools/duix-avatar.html": {
     "hash": "c6b1d7c151591231",
     "lastmod": "2026-11-13"
-  },
-  "https://cipherati.com/tools/dyad.html": {
-    "hash": "80d604b6c2e1132f",
-    "lastmod": "2026-12-17"
   },
   "https://cipherati.com/tools/easyocr.html": {
     "hash": "8026013352ad47bd",
@@ -983,6 +975,10 @@
     "hash": "8d55d3dffc771ef2",
     "lastmod": "2026-12-23"
   },
+  "https://cipherati.com/tools/langgraph.html": {
+    "hash": "33f83102bb5cb4d2",
+    "lastmod": "2026-12-23"
+  },
   "https://cipherati.com/tools/latex-ocr.html": {
     "hash": "d03473b1ef7576e2",
     "lastmod": "2026-12-23"
@@ -1058,6 +1054,10 @@
   "https://cipherati.com/tools/ludwig.html": {
     "hash": "9c68b8c672cf0931",
     "lastmod": "2026-11-13"
+  },
+  "https://cipherati.com/tools/magpie.html": {
+    "hash": "2431a60e0a299eee",
+    "lastmod": "2026-12-23"
   },
   "https://cipherati.com/tools/maid.html": {
     "hash": "1f7b642b6ef18960",

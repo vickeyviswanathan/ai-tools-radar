@@ -181,7 +181,8 @@
     "Ghidra",
     "Qwen 2511 + Flux.2 Klein",
     "onediff",
-    "OGAM"
+    "OGAM",
+    "MiniMax-H3-Image"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -300,12 +301,10 @@
     "Apple warns iPhone users, hackers exploited flaw in extremely sophisticated cyberattack",
     "Lavarage Maps Full Staker Recovery After $260K Solana DeFi Exploit",
     "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats",
-    "SEBI Steps Up Cybersecurity Push As AI-Driven Threats Rise; Two-Year Roadmap Nears Finalisation"
+    "SEBI Steps Up Cybersecurity Push As AI-Driven Threats Rise; Two-Year Roadmap Nears Finalisation",
+    "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers"
   ],
   "sentQuickHitTitles": [
-    "Cybersecurity gaps expose weak links across India's automotive supply chain",
-    "Data breach hits European airlines including Ryanair and Wizz Air",
-    "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
     "Hylo offers 10% bounty after exploit burns 9.86M hyUSD",
     "Odisha Partners with SEBI to Launch 'Project Jagrook' Against Cyber Fraud",
     "Nationwide operation against cyber fraud on NBFCs: IFSO, Delhi Police arrest 41; Rs 27 crore frozen",
@@ -452,6 +451,9 @@
     "Cryptocurrency Roundup: Record Hack, Quantum Proofing And Tokenised Securities Round-Out Crypto's 2026",
     "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
     "Cyberattacks Rise: Why India's Cybersecurity Sector Offers Few Direct Investment Opportunities",
-    "Man pleads guilty to laundering crypto stolen in $190 million heist"
+    "Man pleads guilty to laundering crypto stolen in $190 million heist",
+    "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+    "Bank cyber fraud: Who bears the loss after an unauthorised transaction? Know RBI rules",
+    "MP Guruswamy Demands Urgent Cybersecurity Action Amid Attacks"
   ]
 }
