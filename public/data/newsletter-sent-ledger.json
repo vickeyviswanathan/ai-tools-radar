@@ -186,7 +186,8 @@
     "Omni Video Factory",
     "OpenVoice",
     "AI Research SKILLs",
-    "VoxCPM"
+    "VoxCPM",
+    "DeepSpeech"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -310,11 +311,10 @@
     "Banks need a more robust cybersecurity system",
     "Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds",
     "Cloudflare sees 3,000% surge in cyberattack calls in December as AI hacking takes over",
-    "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server"
+    "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+    "Ghana says banking cyberattack is 'largely contained.' What about withdrawals?"
   ],
   "sentQuickHitTitles": [
-    "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
-    "CBI arrests three people over ₹26 crore fintech cyberattack",
     "From $285M Exploit to Shutdown: Drift Winds Down Velocity Exchange",
     "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
     "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
@@ -462,6 +462,8 @@
     "Mumbai: IKEA India warns customers against suspicious emails after data breach - Mid",
     "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
     "Quest Diagnostics is notifying about 2.45 million people after a patient-data breach",
-    "RBI asks banks to check for signs of cyberattacks even after software fixes"
+    "RBI asks banks to check for signs of cyberattacks even after software fixes",
+    "India's Cybersecurity Services Industry Seen Reaching $26.65B",
+    "Evernode Exploit Drains Over 2,000 Accounts as EVR Token Plunges"
   ]
 }
