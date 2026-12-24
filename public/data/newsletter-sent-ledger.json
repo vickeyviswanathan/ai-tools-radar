@@ -184,7 +184,8 @@
     "OGAM",
     "MiniMax-H3-Image",
     "Omni Video Factory",
-    "OpenVoice"
+    "OpenVoice",
+    "AI Research SKILLs"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -306,11 +307,10 @@
     "SEBI Steps Up Cybersecurity Push As AI-Driven Threats Rise; Two-Year Roadmap Nears Finalisation",
     "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
     "Banks need a more robust cybersecurity system",
-    "Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds"
+    "Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds",
+    "Cloudflare sees 3,000% surge in cyberattack calls in December as AI hacking takes over"
   ],
   "sentQuickHitTitles": [
-    "₹26 Crore AI Cyberattack on Fintech Firm: CBI Raids 9 State…",
-    "CBI conducts raids across 9 states in AI-enabled cyberattack case, arrests 3",
     "UK nuclear agency hit by major cyber incident as it's forced to close systems - www.the",
     "Delhi Lt Governor Meets Maryland Counterpart, Discusses AI, Cybersecurity",
     "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
@@ -458,6 +458,8 @@
     "Spate of cyber incidents puts spotlight on PSU banks' digital readiness",
     "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
     "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
-    "The job interview that led to Binance's $6.3 billion crypto heist"
+    "The job interview that led to Binance's $6.3 billion crypto heist",
+    "Data breach at South Korean power corp leads to leak of classified military documents, Asia News",
+    "Mumbai: IKEA India warns customers against suspicious emails after data breach - Mid"
   ]
 }
