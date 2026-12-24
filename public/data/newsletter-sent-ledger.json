@@ -185,7 +185,8 @@
     "MiniMax-H3-Image",
     "Omni Video Factory",
     "OpenVoice",
-    "AI Research SKILLs"
+    "AI Research SKILLs",
+    "VoxCPM"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -308,12 +309,10 @@
     "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
     "Banks need a more robust cybersecurity system",
     "Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds",
-    "Cloudflare sees 3,000% surge in cyberattack calls in December as AI hacking takes over"
+    "Cloudflare sees 3,000% surge in cyberattack calls in December as AI hacking takes over",
+    "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server"
   ],
   "sentQuickHitTitles": [
-    "UK nuclear agency hit by major cyber incident as it's forced to close systems - www.the",
-    "Delhi Lt Governor Meets Maryland Counterpart, Discusses AI, Cybersecurity",
-    "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
     "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
     "CBI arrests three people over ₹26 crore fintech cyberattack",
     "From $285M Exploit to Shutdown: Drift Winds Down Velocity Exchange",
@@ -460,6 +459,9 @@
     "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
     "The job interview that led to Binance's $6.3 billion crypto heist",
     "Data breach at South Korean power corp leads to leak of classified military documents, Asia News",
-    "Mumbai: IKEA India warns customers against suspicious emails after data breach - Mid"
+    "Mumbai: IKEA India warns customers against suspicious emails after data breach - Mid",
+    "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+    "Quest Diagnostics is notifying about 2.45 million people after a patient-data breach",
+    "RBI asks banks to check for signs of cyberattacks even after software fixes"
   ]
 }
