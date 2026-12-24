@@ -183,7 +183,8 @@
     "onediff",
     "OGAM",
     "MiniMax-H3-Image",
-    "Omni Video Factory"
+    "Omni Video Factory",
+    "OpenVoice"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -304,12 +305,10 @@
     "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats",
     "SEBI Steps Up Cybersecurity Push As AI-Driven Threats Rise; Two-Year Roadmap Nears Finalisation",
     "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
-    "Banks need a more robust cybersecurity system"
+    "Banks need a more robust cybersecurity system",
+    "Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds"
   ],
   "sentQuickHitTitles": [
-    "Reflect pauses eHYUSD market after $9.86 million exploit",
-    "Bitcoin Developer Warns of Private Key Hack Risk by 2027",
-    "Ledger says private key flaw in eight apps drained some Bitcoin Taproot accounts",
     "₹26 Crore AI Cyberattack on Fintech Firm: CBI Raids 9 State…",
     "CBI conducts raids across 9 states in AI-enabled cyberattack case, arrests 3",
     "UK nuclear agency hit by major cyber incident as it's forced to close systems - www.the",
@@ -456,6 +455,9 @@
     "MP Guruswamy Demands Urgent Cybersecurity Action Amid Attacks",
     "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
     "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
-    "Spate of cyber incidents puts spotlight on PSU banks' digital readiness"
+    "Spate of cyber incidents puts spotlight on PSU banks' digital readiness",
+    "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+    "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+    "The job interview that led to Binance's $6.3 billion crypto heist"
   ]
 }
