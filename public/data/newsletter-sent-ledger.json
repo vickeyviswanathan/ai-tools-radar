@@ -187,7 +187,8 @@
     "OpenVoice",
     "AI Research SKILLs",
     "VoxCPM",
-    "DeepSpeech"
+    "DeepSpeech",
+    "MOSS TTSD"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -312,11 +313,10 @@
     "Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds",
     "Cloudflare sees 3,000% surge in cyberattack calls in December as AI hacking takes over",
     "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
-    "Ghana says banking cyberattack is 'largely contained.' What about withdrawals?"
+    "Ghana says banking cyberattack is 'largely contained.' What about withdrawals?",
+    "Paribu to Cover All Losses After $13.6M Hot Wallet Hack"
   ],
   "sentQuickHitTitles": [
-    "From $285M Exploit to Shutdown: Drift Winds Down Velocity Exchange",
-    "Researchers Identify Kryptos Logic as Supplier of Zero-Days Used in Predator Spyware Attacks",
     "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
     "Multinational operation disrupts Akira ransomware group, police say",
     "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows",
@@ -464,6 +464,8 @@
     "Quest Diagnostics is notifying about 2.45 million people after a patient-data breach",
     "RBI asks banks to check for signs of cyberattacks even after software fixes",
     "India's Cybersecurity Services Industry Seen Reaching $26.65B",
-    "Evernode Exploit Drains Over 2,000 Accounts as EVR Token Plunges"
+    "Evernode Exploit Drains Over 2,000 Accounts as EVR Token Plunges",
+    "The 24-Hour Clock: What to Do When Your Crypto Gets Hacked",
+    "India's paper stocks surge amid growing AI-driven cyberattack fears"
   ]
 }
