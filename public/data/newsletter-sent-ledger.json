@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-24",
+  "lastUpdatedDate": "2026-12-25",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -188,7 +188,8 @@
     "AI Research SKILLs",
     "VoxCPM",
     "DeepSpeech",
-    "MOSS TTSD"
+    "MOSS TTSD",
+    "FunASR"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -314,12 +315,10 @@
     "Cloudflare sees 3,000% surge in cyberattack calls in December as AI hacking takes over",
     "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
     "Ghana says banking cyberattack is 'largely contained.' What about withdrawals?",
-    "Paribu to Cover All Losses After $13.6M Hot Wallet Hack"
+    "Paribu to Cover All Losses After $13.6M Hot Wallet Hack",
+    "Outage or Cyberattack? DJI Osmo Pocket 4P first look & tech-packed JSW Combat | Tech Today - India Today"
   ],
   "sentQuickHitTitles": [
-    "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
-    "Multinational operation disrupts Akira ransomware group, police say",
-    "EXCLUSIVE: US space, energy and patent agencies hit by new AI hacking wave, data shows",
     "81 US agencies hit by AI hack exploiting Microsoft vulnerability - what we know",
     "Sean Hagan Says Bitcoin Remains Safe as 532 Servers Are Hacked",
     "Drake Announces Christmastime Livestream Giving Away $500K: 'Mission Crypto Heist'",
@@ -466,6 +465,9 @@
     "India's Cybersecurity Services Industry Seen Reaching $26.65B",
     "Evernode Exploit Drains Over 2,000 Accounts as EVR Token Plunges",
     "The 24-Hour Clock: What to Do When Your Crypto Gets Hacked",
-    "India's paper stocks surge amid growing AI-driven cyberattack fears"
+    "India's paper stocks surge amid growing AI-driven cyberattack fears",
+    "Cyberattack on UK Nuclear Agency Exposes Critical Infrastructure Risks",
+    "Bank of India halts online fund transfers after suspected cybersecurity incident",
+    "Exploit Forces Evernode Shutdown as Project Prepares Network Relaunch"
   ]
 }
