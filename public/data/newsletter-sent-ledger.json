@@ -189,7 +189,8 @@
     "VoxCPM",
     "DeepSpeech",
     "MOSS TTSD",
-    "FunASR"
+    "FunASR",
+    "rea video"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -316,12 +317,10 @@
     "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
     "Ghana says banking cyberattack is 'largely contained.' What about withdrawals?",
     "Paribu to Cover All Losses After $13.6M Hot Wallet Hack",
-    "Outage or Cyberattack? DJI Osmo Pocket 4P first look & tech-packed JSW Combat | Tech Today - India Today"
+    "Outage or Cyberattack? DJI Osmo Pocket 4P first look & tech-packed JSW Combat | Tech Today - India Today",
+    "Butter Network Exploited, $3M Stolen, Immediate Action"
   ],
   "sentQuickHitTitles": [
-    "81 US agencies hit by AI hack exploiting Microsoft vulnerability - what we know",
-    "Sean Hagan Says Bitcoin Remains Safe as 532 Servers Are Hacked",
-    "Drake Announces Christmastime Livestream Giving Away $500K: 'Mission Crypto Heist'",
     "Spain's Redsys says November cyberattack may have affected 500,000 bank cards",
     "Gram (GRAM) DEX STON.fi Reopens 967 Frozen Pools After Exploit",
     "Rethinking CERT-In's AI cybersecurity role",
@@ -468,6 +467,9 @@
     "India's paper stocks surge amid growing AI-driven cyberattack fears",
     "Cyberattack on UK Nuclear Agency Exposes Critical Infrastructure Risks",
     "Bank of India halts online fund transfers after suspected cybersecurity incident",
-    "Exploit Forces Evernode Shutdown as Project Prepares Network Relaunch"
+    "Exploit Forces Evernode Shutdown as Project Prepares Network Relaunch",
+    "Cyberattack exposes personal data of 1.1 million in Singapore NHG Health breach",
+    "Butter Network Tells Users to Revoke Router Approvals After Exploit Put at Over $3 Million",
+    "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers"
   ]
 }
