@@ -190,7 +190,8 @@
     "DeepSpeech",
     "MOSS TTSD",
     "FunASR",
-    "rea video"
+    "rea video",
+    "ChatTTS"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -318,12 +319,10 @@
     "Ghana says banking cyberattack is 'largely contained.' What about withdrawals?",
     "Paribu to Cover All Losses After $13.6M Hot Wallet Hack",
     "Outage or Cyberattack? DJI Osmo Pocket 4P first look & tech-packed JSW Combat | Tech Today - India Today",
-    "Butter Network Exploited, $3M Stolen, Immediate Action"
+    "Butter Network Exploited, $3M Stolen, Immediate Action",
+    "India Blocks $4.17 Billion in Suspect Cyber Fraud Transactions, Arrests 72,548 · Ministry of Cyber Affairs"
   ],
   "sentQuickHitTitles": [
-    "Spain's Redsys says November cyberattack may have affected 500,000 bank cards",
-    "Gram (GRAM) DEX STON.fi Reopens 967 Frozen Pools After Exploit",
-    "Rethinking CERT-In's AI cybersecurity role",
     "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
     "Lavarage Hack: Stolen SOL and USDC Moved to Ethereum via Tornado Cash",
     "DeFi Exploits: 6 Since Mid-November, Mostly Stolen Keys",
@@ -470,6 +469,9 @@
     "Exploit Forces Evernode Shutdown as Project Prepares Network Relaunch",
     "Cyberattack exposes personal data of 1.1 million in Singapore NHG Health breach",
     "Butter Network Tells Users to Revoke Router Approvals After Exploit Put at Over $3 Million",
-    "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers"
+    "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+    "SBI Life Flags Suspected Cyberattack On Internet-Facing Application, Says Customer Services Continue Normally",
+    "Do You Have a BOI Account? Digital Banking Services Suspended After Cyberattack Alert",
+    "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap"
   ]
 }
