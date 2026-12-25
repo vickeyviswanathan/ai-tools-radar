@@ -192,7 +192,8 @@
     "FunASR",
     "rea video",
     "ChatTTS",
-    "chatbox"
+    "chatbox",
+    "meetily"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -322,12 +323,10 @@
     "Outage or Cyberattack? DJI Osmo Pocket 4P first look & tech-packed JSW Combat | Tech Today - India Today",
     "Butter Network Exploited, $3M Stolen, Immediate Action",
     "India Blocks $4.17 Billion in Suspect Cyber Fraud Transactions, Arrests 72,548 · Ministry of Cyber Affairs",
-    "Over 160 Rajasthan Government Websites Go Offline After Cyberattack Threat"
+    "Over 160 Rajasthan Government Websites Go Offline After Cyberattack Threat",
+    "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian"
   ],
   "sentQuickHitTitles": [
-    "Schaeffler India, IISc and FSID collaborate on quantum-safe automotive cybersecurity",
-    "Cisco's Jeetu Patel on the Future of AI, Agentic AI & Cybersecurity | Fortune India: In Conversation",
-    "Indian IT Wants to Turn AI's Cybersecurity Problem Into a Business",
     "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
     "Initia halts layer 1 after exploit reportedly lets attacker impersonate addresses and take $2.7 million",
     "Major Cyberattacks And Data Breaches Of 2026: SBI, Tata Electronics, Canvas And Others",
@@ -474,6 +473,9 @@
     "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
     "Seven Indian banks, a wave of cyber incidents: What happened, how customers were affected and why risks are rising",
     "Bank of India filing reveals data breach, temporary halt in fund transfer",
-    "BOI cyberattack attempt: Can you get your money back if cyber fraud hits your account? What RBI rules say"
+    "BOI cyberattack attempt: Can you get your money back if cyber fraud hits your account? What RBI rules say",
+    "The $6 billion crypto heist heard around the world",
+    "CSB Bank Cyberattack Exposes Growing Vulnerabilities in India's Banking Sector",
+    "Bank of India suspends online transfers, QR payments after cyberattack attempt: Full story in 5 points"
   ]
 }
