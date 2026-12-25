@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-25",
+  "lastUpdatedDate": "2026-12-26",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -193,7 +193,8 @@
     "rea video",
     "ChatTTS",
     "chatbox",
-    "meetily"
+    "meetily",
+    "TrendRadar"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -324,12 +325,10 @@
     "Butter Network Exploited, $3M Stolen, Immediate Action",
     "India Blocks $4.17 Billion in Suspect Cyber Fraud Transactions, Arrests 72,548 · Ministry of Cyber Affairs",
     "Over 160 Rajasthan Government Websites Go Offline After Cyberattack Threat",
-    "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian"
+    "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+    "Coinbase Hacked on Christmas Day, Loss Could Exceed Q3 Profit"
   ],
   "sentQuickHitTitles": [
-    "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
-    "Initia halts layer 1 after exploit reportedly lets attacker impersonate addresses and take $2.7 million",
-    "Major Cyberattacks And Data Breaches Of 2026: SBI, Tata Electronics, Canvas And Others",
     "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection",
     "1 CHIP to USDT - The Chip Heist to Tether Live Exchange Rate",
     "Initia hack: MoveVM flaw costs 3.5 million USDC",
@@ -476,6 +475,9 @@
     "BOI cyberattack attempt: Can you get your money back if cyber fraud hits your account? What RBI rules say",
     "The $6 billion crypto heist heard around the world",
     "CSB Bank Cyberattack Exposes Growing Vulnerabilities in India's Banking Sector",
-    "Bank of India suspends online transfers, QR payments after cyberattack attempt: Full story in 5 points"
+    "Bank of India suspends online transfers, QR payments after cyberattack attempt: Full story in 5 points",
+    "Coinbase Hit by Reported $80M Exploit Weeks Before Bitcoin Security Upgrade",
+    "Fuel Network's o2 Exchange Hit by Exploit, Nearly $500,000 Lost Across 14 Markets",
+    "Sifi exploit drains $235,000 from wallets in just three transactions"
   ]
 }

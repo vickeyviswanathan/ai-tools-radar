@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "1c9256ab0c5039e2",
+    "hash": "a986e0cf1be819b2",
     "lastmod": "2026-12-25"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -16,7 +16,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "d55328838564d8ca",
+    "hash": "538d1f828fb54f14",
     "lastmod": "2026-12-25"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
@@ -280,11 +280,11 @@
     "lastmod": "2026-12-24"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "1678477831463eea",
+    "hash": "f30822840b5679d5",
     "lastmod": "2026-12-25"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "0cdc81e94b71968f",
+    "hash": "160cd462ddf4db52",
     "lastmod": "2026-12-25"
   },
   "https://cipherati.com/poster.html": {
@@ -776,7 +776,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/dsh-go.html": {
-    "hash": "912684c704ea5dd7",
+    "hash": "45b9cb6ec02a31d0",
     "lastmod": "2026-12-25"
   },
   "https://cipherati.com/tools/duix-avatar.html": {
@@ -1160,7 +1160,7 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "b5250d271d174124",
+    "hash": "f53afdd57521321e",
     "lastmod": "2026-12-25"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
@@ -1186,6 +1186,10 @@
   "https://cipherati.com/tools/omniroute.html": {
     "hash": "a63f486c54bc12e4",
     "lastmod": "2026-12-24"
+  },
+  "https://cipherati.com/tools/omnivoice.html": {
+    "hash": "fab318095351d8bf",
+    "lastmod": "2026-12-25"
   },
   "https://cipherati.com/tools/onediff.html": {
     "hash": "9ff785c8c0d7dc45",
@@ -1344,7 +1348,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "c9169765568bc4da",
+    "hash": "3d976236b08639e6",
     "lastmod": "2026-12-25"
   },
   "https://cipherati.com/tools/rea.html": {
