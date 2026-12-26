@@ -1,7 +1,7 @@
 {
   "https://cipherati.com/": {
-    "hash": "a986e0cf1be819b2",
-    "lastmod": "2026-12-25"
+    "hash": "9a776d09a8d066aa",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
     "hash": "21ab76bac83df074",
@@ -16,8 +16,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "538d1f828fb54f14",
-    "lastmod": "2026-12-25"
+    "hash": "134affa78595040c",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
     "hash": "98f5ec90306cad02",
@@ -280,12 +280,12 @@
     "lastmod": "2026-12-24"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "f30822840b5679d5",
-    "lastmod": "2026-12-25"
+    "hash": "a25649a09ec78e20",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "160cd462ddf4db52",
-    "lastmod": "2026-12-25"
+    "hash": "d09b337126a8e484",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/poster.html": {
     "hash": "0dacff9eac90c1f9",
@@ -652,8 +652,8 @@
     "lastmod": "2026-12-24"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "7502e802f63b7c6e",
-    "lastmod": "2026-12-25"
+    "hash": "3e32a03dd42a67f2",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
     "hash": "1605d8770d18fc73",
@@ -948,8 +948,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/kirara-ai.html": {
-    "hash": "1ef6c55420ed1a6f",
-    "lastmod": "2026-12-25"
+    "hash": "3cef46c8ea07ccd5",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/tools/kokoro.html": {
     "hash": "566473992465c135",
@@ -964,8 +964,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/langchain-chatchat.html": {
-    "hash": "9ac508a450e9d2c7",
-    "lastmod": "2026-12-25"
+    "hash": "6b54e24da8c548bc",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/tools/langchain4j.html": {
     "hash": "2b0d489667304797",
@@ -1160,8 +1160,8 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "f53afdd57521321e",
-    "lastmod": "2026-12-25"
+    "hash": "059e66ef0f0ca7f8",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
     "hash": "5f99ec3a81b91873",
@@ -1475,13 +1475,9 @@
     "hash": "4d8b15b032efbe16",
     "lastmod": "2026-12-11"
   },
-  "https://cipherati.com/tools/trellis.html": {
-    "hash": "3d395b68513fd635",
-    "lastmod": "2026-12-24"
-  },
   "https://cipherati.com/tools/trendradar.html": {
-    "hash": "938fd69f0deccf81",
-    "lastmod": "2026-12-25"
+    "hash": "eb9816d054cee90a",
+    "lastmod": "2026-12-26"
   },
   "https://cipherati.com/tools/trivy.html": {
     "hash": "079997c20adde102",

@@ -194,7 +194,8 @@
     "ChatTTS",
     "chatbox",
     "meetily",
-    "TrendRadar"
+    "TrendRadar",
+    "pdfx"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -326,12 +327,10 @@
     "India Blocks $4.17 Billion in Suspect Cyber Fraud Transactions, Arrests 72,548 · Ministry of Cyber Affairs",
     "Over 160 Rajasthan Government Websites Go Offline After Cyberattack Threat",
     "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
-    "Coinbase Hacked on Christmas Day, Loss Could Exceed Q3 Profit"
+    "Coinbase Hacked on Christmas Day, Loss Could Exceed Q3 Profit",
+    "Indian banks hit by fresh cyberattacks; here's how to protect your accounts"
   ],
   "sentQuickHitTitles": [
-    "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection",
-    "1 CHIP to USDT - The Chip Heist to Tether Live Exchange Rate",
-    "Initia hack: MoveVM flaw costs 3.5 million USDC",
     "Initia Halts Blockchain After $3.5M Exploit, Its Third Major Breach in 2 Months",
     "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
     "Perplexity Releases Perplexity Guardian 1 Decider, A Decision Model For Cybersecurity",
@@ -478,6 +477,9 @@
     "Bank of India suspends online transfers, QR payments after cyberattack attempt: Full story in 5 points",
     "Coinbase Hit by Reported $80M Exploit Weeks Before Bitcoin Security Upgrade",
     "Fuel Network's o2 Exchange Hit by Exploit, Nearly $500,000 Lost Across 14 Markets",
-    "Sifi exploit drains $235,000 from wallets in just three transactions"
+    "Sifi exploit drains $235,000 from wallets in just three transactions",
+    "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+    "Gno.land exploit forces transfer halt after 1 million GNOT theft",
+    "Hackers breach French Interior Ministry emails, access sensitive police files"
   ]
 }
