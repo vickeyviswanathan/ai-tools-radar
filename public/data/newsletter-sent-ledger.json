@@ -197,7 +197,8 @@
     "TrendRadar",
     "pdfx",
     "Qdrant",
-    "DigUp"
+    "DigUp",
+    "AutoRAG"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -332,12 +333,10 @@
     "Coinbase Hacked on Christmas Day, Loss Could Exceed Q3 Profit",
     "Indian banks hit by fresh cyberattacks; here's how to protect your accounts",
     "Multiple banks report cyberattack incidents in December 2026: Know your rights and what you can do in emer",
-    "$497k o2 exploit linked to wallet that bought XCN before Onyx attack"
+    "$497k o2 exploit linked to wallet that bought XCN before Onyx attack",
+    "Assam STF arrests alleged mastermind of Pakistan-linked cyber fraud network in Kolkata"
   ],
   "sentQuickHitTitles": [
-    "Google launches Gemini Titanium, CEO Sundar Pichai calls it 'cybersecurity model built for the hardest se",
-    "Maximum Police Officials Trained in Cyber Fraud Awareness",
-    "Cybersecurity courses in 2027: five programs in India",
     "India's L&T Technology Services secures cybersecurity deal",
     "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
     "CERT-In Issues Critical Security Warning for TeamViewer Users in India, Urges Immediate Update",
@@ -484,6 +483,9 @@
     "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
     "Bank of Baroda issues statement on data leak reports: We would like to clarify that …",
     "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
-    "Steamhouse India Identifies And Deals With Attempted Data Breach"
+    "Steamhouse India Identifies And Deals With Attempted Data Breach",
+    "Crypto's 12 biggest stories of 2026: From bitcoin's bear market to Strategy's BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+    "Coinbase Suffers Suspected $86 Million Crypto Heist, Software Glitch Opens Door To Hackers",
+    "Central Bank cyber fraud: 5 more arrested in Rs 13.96-crore case, 19 on the run"
   ]
 }
