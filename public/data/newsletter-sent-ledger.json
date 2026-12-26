@@ -196,7 +196,8 @@
     "meetily",
     "TrendRadar",
     "pdfx",
-    "Qdrant"
+    "Qdrant",
+    "DigUp"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -330,12 +331,10 @@
     "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
     "Coinbase Hacked on Christmas Day, Loss Could Exceed Q3 Profit",
     "Indian banks hit by fresh cyberattacks; here's how to protect your accounts",
-    "Multiple banks report cyberattack incidents in December 2026: Know your rights and what you can do in emer"
+    "Multiple banks report cyberattack incidents in December 2026: Know your rights and what you can do in emer",
+    "$497k o2 exploit linked to wallet that bought XCN before Onyx attack"
   ],
   "sentQuickHitTitles": [
-    "Why Bitcoin Is The Cybersecurity Highground",
-    "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
-    "Illinois extends ACA enrollment deadlines after cybersecurity incident",
     "Google launches Gemini Titanium, CEO Sundar Pichai calls it 'cybersecurity model built for the hardest se",
     "Maximum Police Officials Trained in Cyber Fraud Awareness",
     "Cybersecurity courses in 2027: five programs in India",
@@ -482,6 +481,9 @@
     "Hackers breach French Interior Ministry emails, access sensitive police files",
     "Data of about 300k people exposed in cyberattack: Japan",
     "Cybersecurity Careers in India: Top Jobs, Courses and Colleges",
-    "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds"
+    "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+    "Bank of Baroda issues statement on data leak reports: We would like to clarify that …",
+    "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+    "Steamhouse India Identifies And Deals With Attempted Data Breach"
   ]
 }
