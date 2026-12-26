@@ -195,7 +195,8 @@
     "chatbox",
     "meetily",
     "TrendRadar",
-    "pdfx"
+    "pdfx",
+    "Qdrant"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -328,12 +329,10 @@
     "Over 160 Rajasthan Government Websites Go Offline After Cyberattack Threat",
     "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
     "Coinbase Hacked on Christmas Day, Loss Could Exceed Q3 Profit",
-    "Indian banks hit by fresh cyberattacks; here's how to protect your accounts"
+    "Indian banks hit by fresh cyberattacks; here's how to protect your accounts",
+    "Multiple banks report cyberattack incidents in December 2026: Know your rights and what you can do in emer"
   ],
   "sentQuickHitTitles": [
-    "Initia Halts Blockchain After $3.5M Exploit, Its Third Major Breach in 2 Months",
-    "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
-    "Perplexity Releases Perplexity Guardian 1 Decider, A Decision Model For Cybersecurity",
     "Why Bitcoin Is The Cybersecurity Highground",
     "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
     "Illinois extends ACA enrollment deadlines after cybersecurity incident",
@@ -480,6 +479,9 @@
     "Sifi exploit drains $235,000 from wallets in just three transactions",
     "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
     "Gno.land exploit forces transfer halt after 1 million GNOT theft",
-    "Hackers breach French Interior Ministry emails, access sensitive police files"
+    "Hackers breach French Interior Ministry emails, access sensitive police files",
+    "Data of about 300k people exposed in cyberattack: Japan",
+    "Cybersecurity Careers in India: Top Jobs, Courses and Colleges",
+    "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds"
   ]
 }
