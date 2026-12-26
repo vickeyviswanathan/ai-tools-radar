@@ -198,7 +198,8 @@
     "pdfx",
     "Qdrant",
     "DigUp",
-    "AutoRAG"
+    "AutoRAG",
+    "EasyOCR"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -334,12 +335,10 @@
     "Indian banks hit by fresh cyberattacks; here's how to protect your accounts",
     "Multiple banks report cyberattack incidents in December 2026: Know your rights and what you can do in emer",
     "$497k o2 exploit linked to wallet that bought XCN before Onyx attack",
-    "Assam STF arrests alleged mastermind of Pakistan-linked cyber fraud network in Kolkata"
+    "Assam STF arrests alleged mastermind of Pakistan-linked cyber fraud network in Kolkata",
+    "Cyberattack disrupts BESCOM's solar rooftop services, FIR registered"
   ],
   "sentQuickHitTitles": [
-    "India's L&T Technology Services secures cybersecurity deal",
-    "Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools",
-    "CERT-In Issues Critical Security Warning for TeamViewer Users in India, Urges Immediate Update",
     "Hacked off: 2026 a year in crypto crime like none before it",
     "How India looks to tackle AI-related cybersecurity threats in 2027",
     "Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing",
@@ -486,6 +485,9 @@
     "Steamhouse India Identifies And Deals With Attempted Data Breach",
     "Crypto's 12 biggest stories of 2026: From bitcoin's bear market to Strategy's BTC sales, tokenized stocks and the $6.3 billion Binance hack",
     "Coinbase Suffers Suspected $86 Million Crypto Heist, Software Glitch Opens Door To Hackers",
-    "Central Bank cyber fraud: 5 more arrested in Rs 13.96-crore case, 19 on the run"
+    "Central Bank cyber fraud: 5 more arrested in Rs 13.96-crore case, 19 on the run",
+    "Italy's Nexi says card data relating to 42,000 transactions affected in hack",
+    "Fear of Quantum Hack Cost Bitcoin Five Times More than Potential Theft - Expert",
+    "Hackers Breach US Air Force's Flagship Cloud One Platform"
   ]
 }
