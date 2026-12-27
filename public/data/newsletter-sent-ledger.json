@@ -200,7 +200,8 @@
     "DigUp",
     "AutoRAG",
     "EasyOCR",
-    "kordoc"
+    "kordoc",
+    "milvus"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -338,11 +339,10 @@
     "$497k o2 exploit linked to wallet that bought XCN before Onyx attack",
     "Assam STF arrests alleged mastermind of Pakistan-linked cyber fraud network in Kolkata",
     "Cyberattack disrupts BESCOM's solar rooftop services, FIR registered",
-    "Coinbase Hack: $85.6 Million in Corporate Funds Stolen Through Platform Bug"
+    "Coinbase Hack: $85.6 Million in Corporate Funds Stolen Through Platform Bug",
+    "Contractor error triggers court data breach in India and New Zealand"
   ],
   "sentQuickHitTitles": [
-    "Binance hack update: How the $6.3 billion crypto hack happened",
-    "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
     "RBI pushes for banks to strengthen cybersecurity measures and create specialised teams",
     "Walgreens India Appoints Anbu David As Head Of Information And Cybersecurity",
     "NITI Aayog Releases Quantum Risk Assessment Framework to Strengthen India's Cybersecurity",
@@ -490,6 +490,8 @@
     "Hackers Breach US Air Force's Flagship Cloud One Platform",
     "From cyber fraud to loan write-offs, Akhilesh Yadav's 12 questions to Centre on banking",
     "WSJ Uncovers Undisclosed Binance Breaches Before $6.3B Heist",
-    "North Korean Hackers Used U.S. AI Tools in $400 Million Crypto Heist, Report Says"
+    "North Korean Hackers Used U.S. AI Tools in $400 Million Crypto Heist, Report Says",
+    "o2 exchange on Fuel says user funds safe after $497,000 order book exploit",
+    "North Korean hackers used US AI tools in $400M 'FaceStealer' crypto heist - report"
   ]
 }
