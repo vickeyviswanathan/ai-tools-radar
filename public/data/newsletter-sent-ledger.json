@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-27",
+  "lastUpdatedDate": "2026-12-28",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -203,7 +203,8 @@
     "kordoc",
     "milvus",
     "Chinese LLaMA Alpaca",
-    "LMCache"
+    "LMCache",
+    "Soup"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -344,12 +345,10 @@
     "Coinbase Hack: $85.6 Million in Corporate Funds Stolen Through Platform Bug",
     "Contractor error triggers court data breach in India and New Zealand",
     "Wallets drained across nine chains in overnight sweep as traced losses pass $1.43m",
-    "Cyberattacks, AI threats and deepfakes: How India's digital defences were tested in 2026"
+    "Cyberattacks, AI threats and deepfakes: How India's digital defences were tested in 2026",
+    "Vodafone hit by cyberattack, says customer data accessed amid UK cyber crisis"
   ],
   "sentQuickHitTitles": [
-    "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-    "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-    "​SEBI tightens rules for gold and silver vault managers, mandates cyberattack insurance",
     "Hong Kong interbank clearing operator briefly suspends website over cybersecurity concerns",
     "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
     "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
@@ -496,6 +495,9 @@
     "India Battles Rising Cyber Threats As AI Accelerates Attacks",
     "AI-powered hack hits over 50 Chinese payment firms, Caixin reports",
     "Microsoft caught hackers 'arguing' with their AI agents, chats pulled from hundreds of servers that hacke",
-    "Dragonfly's Qureshi Grades 2026 Crypto Calls: 75% Hit Rate Masked by $150K Bitcoin Miss, Record Hack Losses"
+    "Dragonfly's Qureshi Grades 2026 Crypto Calls: 75% Hit Rate Masked by $150K Bitcoin Miss, Record Hack Losses",
+    "UK's biggest telecom company Vodafone hit by cyberattack, around 25,000 people affected; company says: Ou",
+    "Taylor Monahan says $285 million Drift hack began with a business relationship",
+    "India sees 66 lakh digital arrest complaints, ₹55,000 crore losses in 5 years; Centre plans crackdown"
   ]
 }
