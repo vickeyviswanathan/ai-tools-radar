@@ -202,7 +202,8 @@
     "EasyOCR",
     "kordoc",
     "milvus",
-    "Chinese LLaMA Alpaca"
+    "Chinese LLaMA Alpaca",
+    "LMCache"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -342,11 +343,10 @@
     "Cyberattack disrupts BESCOM's solar rooftop services, FIR registered",
     "Coinbase Hack: $85.6 Million in Corporate Funds Stolen Through Platform Bug",
     "Contractor error triggers court data breach in India and New Zealand",
-    "Wallets drained across nine chains in overnight sweep as traced losses pass $1.43m"
+    "Wallets drained across nine chains in overnight sweep as traced losses pass $1.43m",
+    "Cyberattacks, AI threats and deepfakes: How India's digital defences were tested in 2026"
   ],
   "sentQuickHitTitles": [
-    "Agra petrol pump used to launder Rs 2 crore in cyber fraud; 3 held",
-    "Crypto Hacks Top $10B in 2026 as North Korea Takes 86%: Chainalysis",
     "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
     "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
     "​SEBI tightens rules for gold and silver vault managers, mandates cyberattack insurance",
@@ -494,6 +494,8 @@
     "North Korean hackers used US AI tools in $400M 'FaceStealer' crypto heist - report",
     "AI-driven cyberattacks cut across sectors in 2026; govt tightens rules",
     "India Battles Rising Cyber Threats As AI Accelerates Attacks",
-    "AI-powered hack hits over 50 Chinese payment firms, Caixin reports"
+    "AI-powered hack hits over 50 Chinese payment firms, Caixin reports",
+    "Microsoft caught hackers 'arguing' with their AI agents, chats pulled from hundreds of servers that hacke",
+    "Dragonfly's Qureshi Grades 2026 Crypto Calls: 75% Hit Rate Masked by $150K Bitcoin Miss, Record Hack Losses"
   ]
 }
