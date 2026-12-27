@@ -1,6 +1,6 @@
 {
   "https://cipherati.com/": {
-    "hash": "a79b0908c9892b5e",
+    "hash": "9beb826acdabf08e",
     "lastmod": "2026-12-27"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
@@ -16,7 +16,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "89c82f8de1ad5e47",
+    "hash": "3dfd3494c625b9ab",
     "lastmod": "2026-12-27"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
@@ -147,10 +147,6 @@
     "hash": "46f34ec5bdf8b827",
     "lastmod": "2026-12-24"
   },
-  "https://cipherati.com/compare/n8n-vs-orca.html": {
-    "hash": "18d227f809aa3266",
-    "lastmod": "2026-12-24"
-  },
   "https://cipherati.com/compare/n8n-vs-skills.html": {
     "hash": "a422ca181ee68633",
     "lastmod": "2026-11-13"
@@ -178,6 +174,10 @@
   "https://cipherati.com/compare/orca-vs-autogpt.html": {
     "hash": "a98ad9155555bbcb",
     "lastmod": "2026-12-24"
+  },
+  "https://cipherati.com/compare/orca-vs-n8n.html": {
+    "hash": "45ef0d7100432118",
+    "lastmod": "2026-12-27"
   },
   "https://cipherati.com/compare/orca-vs-skills.html": {
     "hash": "50880dfb39f1b26c",
@@ -280,11 +280,11 @@
     "lastmod": "2026-12-24"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "791a3179ba5ce4c4",
+    "hash": "d278234270783226",
     "lastmod": "2026-12-27"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "5595c8e0d8037b76",
+    "hash": "03bd791ab678c0fd",
     "lastmod": "2026-12-27"
   },
   "https://cipherati.com/poster.html": {
@@ -776,7 +776,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/dsh-go.html": {
-    "hash": "45b9cb6ec02a31d0",
+    "hash": "912684c704ea5dd7",
     "lastmod": "2026-12-27"
   },
   "https://cipherati.com/tools/duix-avatar.html": {
@@ -1156,7 +1156,7 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "2909a1f3519dd400",
+    "hash": "2de4ebe2d2fcf330",
     "lastmod": "2026-12-27"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
@@ -1348,7 +1348,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "3d976236b08639e6",
+    "hash": "971f9e1d7689ccc2",
     "lastmod": "2026-12-27"
   },
   "https://cipherati.com/tools/rea.html": {

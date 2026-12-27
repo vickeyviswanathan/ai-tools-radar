@@ -201,7 +201,8 @@
     "AutoRAG",
     "EasyOCR",
     "kordoc",
-    "milvus"
+    "milvus",
+    "Chinese LLaMA Alpaca"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -340,12 +341,10 @@
     "Assam STF arrests alleged mastermind of Pakistan-linked cyber fraud network in Kolkata",
     "Cyberattack disrupts BESCOM's solar rooftop services, FIR registered",
     "Coinbase Hack: $85.6 Million in Corporate Funds Stolen Through Platform Bug",
-    "Contractor error triggers court data breach in India and New Zealand"
+    "Contractor error triggers court data breach in India and New Zealand",
+    "Wallets drained across nine chains in overnight sweep as traced losses pass $1.43m"
   ],
   "sentQuickHitTitles": [
-    "RBI pushes for banks to strengthen cybersecurity measures and create specialised teams",
-    "Walgreens India Appoints Anbu David As Head Of Information And Cybersecurity",
-    "NITI Aayog Releases Quantum Risk Assessment Framework to Strengthen India's Cybersecurity",
     "Agra petrol pump used to launder Rs 2 crore in cyber fraud; 3 held",
     "Crypto Hacks Top $10B in 2026 as North Korea Takes 86%: Chainalysis",
     "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
@@ -492,6 +491,9 @@
     "WSJ Uncovers Undisclosed Binance Breaches Before $6.3B Heist",
     "North Korean Hackers Used U.S. AI Tools in $400 Million Crypto Heist, Report Says",
     "o2 exchange on Fuel says user funds safe after $497,000 order book exploit",
-    "North Korean hackers used US AI tools in $400M 'FaceStealer' crypto heist - report"
+    "North Korean hackers used US AI tools in $400M 'FaceStealer' crypto heist - report",
+    "AI-driven cyberattacks cut across sectors in 2026; govt tightens rules",
+    "India Battles Rising Cyber Threats As AI Accelerates Attacks",
+    "AI-powered hack hits over 50 Chinese payment firms, Caixin reports"
   ]
 }
