@@ -428,10 +428,6 @@
         <span class="brand-name">Cipherati</span>
       </a>
       <div class="top-right">
-        <div class="plat-seg" role="group" aria-label="Choose phone">
-          <button id="platAndroid" type="button" aria-pressed="true">Android</button>
-          <button id="platIos" type="button" aria-pressed="false">iPhone</button>
-        </div>
         <select id="langSelect" class="top-lang" aria-label="Language">
           <option value="en">EN</option>
           <option value="hi">हिन्दी</option>
@@ -467,16 +463,22 @@
     </section>
 
     <div class="brand-bar">
-      <div class="brand-picker" id="brandPicker">
-        <label for="brandSelect" id="lblBrand">Brand:</label>
-        <select id="brandSelect">
-          <option value="generic">Pixel / Stock / Motorola</option>
-          <option value="samsung">Samsung (One UI)</option>
-          <option value="xiaomi">Xiaomi / Redmi / POCO</option>
-          <option value="oneplus">OnePlus (OxygenOS)</option>
-          <option value="vivo">Vivo / Oppo / Realme</option>
-          <option value="other">Other Android</option>
-        </select>
+      <div class="brand-picker" style="gap:10px;">
+        <div class="plat-seg" role="group" aria-label="Choose phone">
+          <button id="platAndroid" type="button" aria-pressed="true">Android</button>
+          <button id="platIos" type="button" aria-pressed="false">iPhone</button>
+        </div>
+        <div id="brandPicker" style="display:flex;align-items:center;gap:6px;">
+          <label for="brandSelect" id="lblBrand">Brand:</label>
+          <select id="brandSelect">
+            <option value="generic">Pixel / Stock / Motorola</option>
+            <option value="samsung">Samsung (One UI)</option>
+            <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+            <option value="oneplus">OnePlus (OxygenOS)</option>
+            <option value="vivo">Vivo / Oppo / Realme</option>
+            <option value="other">Other Android</option>
+          </select>
+        </div>
       </div>
       <select id="phaseSelect" class="phase-select" aria-label="Jump to phase"></select>
       <div class="mode-seg" role="group" aria-label="View mode">
@@ -945,7 +947,7 @@
         const pd = ph.items.filter((i) => state.done[i.id]).length;
         const opt = document.createElement("option");
         opt.value = String(pi);
-        opt.textContent = `${pi + 1}. ${c.pt[pi].split(":")[0]} (${pd}/${ph.items.length})`;
+        opt.textContent = `${pi + 1}. ${c.pt[pi].replace(/^(WhatsApp|Phone):\s*/i, "")} (${pd}/${ph.items.length})`;
         if (flat[wi] && flat[wi].pi === pi) opt.selected = true;
         ps.appendChild(opt);
       });
@@ -1132,7 +1134,7 @@
       const lines = [
         `WhatsApp & Phone Safety Checklist (${state.plat === "ios" ? "iPhone" : "Android"})`,
         `Overall: ${done}/${allItems().length} done`,
-        ...PHASES.map((p, idx) => `• P${idx + 1}: ${p.items.filter((i) => state.done[i.id]).length}/${p.items.length} (${c.pt[idx].split(":")[0]})`),
+        ...PHASES.map((p, idx) => `• P${idx + 1}: ${p.items.filter((i) => state.done[i.id]).length}/${p.items.length} (${c.pt[idx].replace(/^(WhatsApp|Phone):\s*/i, "")})`),
         `Guide: https://cipherati.com/phone-safety.html`
       ];
       window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
