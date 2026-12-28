@@ -207,7 +207,8 @@
     "Soup",
     "bitsandbytes",
     "BELLE",
-    "cc switch"
+    "cc switch",
+    "OmniRoute"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -352,12 +353,10 @@
     "Vodafone hit by cyberattack, says customer data accessed amid UK cyber crisis",
     "Axis Bank says it detected cybersecurity incident but no impact on operations",
     "France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials",
-    "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say"
+    "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say",
+    "China banks lift cybersecurity as firm says 'we did come under attack'"
   ],
   "sentQuickHitTitles": [
-    "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
-    "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-    "Top Cop Lands In Cyber Fraud Net: Bihar Gang Uses Punjab Ruse To Hack Nagaland Police Chief's WhatsApp",
     "Mule Accounts and Digital Arrest Scams: How Better Onboarding Checks Can Cut Fraud at the Source",
     "Record US$8 billion in crypto stolen as North Korean hackers embrace AI tools",
     "Mercado Bitcoin Reopens Crypto Withdrawals After Nov. 2 Hack",
@@ -504,6 +503,9 @@
     "MeitY Advances India's AI Roadmap with Trillion-Parameter Models, CERT-In Expansion and Proposed AI Agent Regulations.",
     "ASSOCHAM urges RBI, govt, banks to unite on banking cybersecurity",
     "India news: Cybersecurity incidents hit Indian banks, raising concerns over financial sector",
-    "Can India's digital banks withstand cyberattacks through vendors and shared cloud services?"
+    "Can India's digital banks withstand cyberattacks through vendors and shared cloud services?",
+    "Assocham calls for joint action to bolster cybersecurity in banking",
+    "Rs 92 crore fraud, dark web data leak: Why Indian banks are facing cyberattacks",
+    "Separate North Korean Group Hacked at Least Five Binance Workers Before October Heist: WSJ"
   ]
 }
