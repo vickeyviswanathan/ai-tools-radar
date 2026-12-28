@@ -1,8 +1,9 @@
 // Cipherati Service Worker (PWA Offline Shell & Web Push Handler)
-const CACHE_NAME = "cipherati-shell-v1";
+const CACHE_NAME = "cipherati-shell-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
+  "./phone-safety.html",
   "./favicon.svg",
   "./manifest.json",
   "./icons/icon-192.png",
@@ -42,11 +43,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first with cache fallback for HTML pages
+  // Network-first with cache fallback for HTML pages (caches visited pages for offline reload)
   if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request).catch(() => {
-        return caches.match("./index.html");
+      fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return networkResponse;
+      }).catch(async () => {
+        return (await caches.match(event.request)) || (await caches.match("./index.html"));
       })
     );
     return;

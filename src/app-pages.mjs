@@ -80,6 +80,7 @@ function seoFooterNav(guides) {
       <a href="./ai-agent-skills.html">AI Agent Skills</a> •
       <a href="./cybersecurity-news.html">Cybersecurity News</a> •
       <a href="./scam-alerts.html">Scam Alerts (1930 Helpline)</a> •
+      <a href="./phone-safety.html">WhatsApp &amp; Phone Safety Checklist</a> •
 ${guides.map((g) => `      <a href="${g.path}">${esc(g.footerLabel || g.title)}</a> •`).join("\n")}
       <a href="./newsletter/today.html">Today's Morning Briefing</a> •
       <a href="./feed.xml">RSS Feed</a> •
@@ -90,6 +91,7 @@ ${guides.map((g) => `      <a href="${g.path}">${esc(g.footerLabel || g.title)}<
 
 function guidesBlock(guides) {
   return `<div class="guides-box">
+      <p style="margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:14px;"><strong>New:</strong> Lock down your whole Android or iPhone in 6 phases with our free offline <a href="./phone-safety.html" style="font-weight:700;text-decoration:underline;color:#065f46;">WhatsApp &amp; Phone Safety Checklist (40 checks) →</a></p>
       <h2 class="guides-heading">In-depth scam-defense guides</h2>
       <ul class="feature-list">${guides
         .map((g) => `<li><a href="${esc(g.path)}"><strong>${esc(g.title)}</strong><span>${esc(g.excerpt)}</span></a></li>`)
