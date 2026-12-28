@@ -204,7 +204,8 @@
     "milvus",
     "Chinese LLaMA Alpaca",
     "LMCache",
-    "Soup"
+    "Soup",
+    "bitsandbytes"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -346,12 +347,10 @@
     "Contractor error triggers court data breach in India and New Zealand",
     "Wallets drained across nine chains in overnight sweep as traced losses pass $1.43m",
     "Cyberattacks, AI threats and deepfakes: How India's digital defences were tested in 2026",
-    "Vodafone hit by cyberattack, says customer data accessed amid UK cyber crisis"
+    "Vodafone hit by cyberattack, says customer data accessed amid UK cyber crisis",
+    "Axis Bank says it detected cybersecurity incident but no impact on operations"
   ],
   "sentQuickHitTitles": [
-    "Hong Kong interbank clearing operator briefly suspends website over cybersecurity concerns",
-    "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
-    "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
     "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
     "Mercado Bitcoin Resumes Cryptocurrency Withdrawals After Hack",
     "Crypto Theft Hits Record High in 2026 Amid AI Flaws",
@@ -498,6 +497,9 @@
     "Dragonfly's Qureshi Grades 2026 Crypto Calls: 75% Hit Rate Masked by $150K Bitcoin Miss, Record Hack Losses",
     "UK's biggest telecom company Vodafone hit by cyberattack, around 25,000 people affected; company says: Ou",
     "Taylor Monahan says $285 million Drift hack began with a business relationship",
-    "India sees 66 lakh digital arrest complaints, ₹55,000 crore losses in 5 years; Centre plans crackdown"
+    "India sees 66 lakh digital arrest complaints, ₹55,000 crore losses in 5 years; Centre plans crackdown",
+    "COIN Stock To Face First Trading Test Since Christmas Exploit - Investigator Says Funds Linked To Attack Frozen On Bybit",
+    "Saraswat Bank temporarily suspends digital services after cyber incident",
+    "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed"
   ]
 }
