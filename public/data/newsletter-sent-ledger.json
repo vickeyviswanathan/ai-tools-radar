@@ -205,7 +205,8 @@
     "Chinese LLaMA Alpaca",
     "LMCache",
     "Soup",
-    "bitsandbytes"
+    "bitsandbytes",
+    "BELLE"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -348,12 +349,10 @@
     "Wallets drained across nine chains in overnight sweep as traced losses pass $1.43m",
     "Cyberattacks, AI threats and deepfakes: How India's digital defences were tested in 2026",
     "Vodafone hit by cyberattack, says customer data accessed amid UK cyber crisis",
-    "Axis Bank says it detected cybersecurity incident but no impact on operations"
+    "Axis Bank says it detected cybersecurity incident but no impact on operations",
+    "France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials"
   ],
   "sentQuickHitTitles": [
-    "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-    "Mercado Bitcoin Resumes Cryptocurrency Withdrawals After Hack",
-    "Crypto Theft Hits Record High in 2026 Amid AI Flaws",
     "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
     "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
     "South Korea plans to double hacking prison terms as data breaches surge, Digital News",
@@ -500,6 +499,9 @@
     "India sees 66 lakh digital arrest complaints, ₹55,000 crore losses in 5 years; Centre plans crackdown",
     "COIN Stock To Face First Trading Test Since Christmas Exploit - Investigator Says Funds Linked To Attack Frozen On Bybit",
     "Saraswat Bank temporarily suspends digital services after cyber incident",
-    "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed"
+    "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed",
+    "Darknet, AI fuelling rise in cyber fraud; no single solution to emerging mule account menace: FM Sitharaman",
+    "8 banks in 14 days: What's behind the string of cyberattacks at Axis Bank, Kotak and others?",
+    "MeitY Advances India's AI Roadmap with Trillion-Parameter Models, CERT-In Expansion and Proposed AI Agent Regulations."
   ]
 }
