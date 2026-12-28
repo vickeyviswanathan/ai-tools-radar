@@ -206,7 +206,8 @@
     "LMCache",
     "Soup",
     "bitsandbytes",
-    "BELLE"
+    "BELLE",
+    "cc switch"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -350,12 +351,10 @@
     "Cyberattacks, AI threats and deepfakes: How India's digital defences were tested in 2026",
     "Vodafone hit by cyberattack, says customer data accessed amid UK cyber crisis",
     "Axis Bank says it detected cybersecurity incident but no impact on operations",
-    "France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials"
+    "France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials",
+    "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say"
   ],
   "sentQuickHitTitles": [
-    "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-    "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-    "South Korea plans to double hacking prison terms as data breaches surge, Digital News",
     "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
     "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
     "Top Cop Lands In Cyber Fraud Net: Bihar Gang Uses Punjab Ruse To Hack Nagaland Police Chief's WhatsApp",
@@ -502,6 +501,9 @@
     "Canada's Rogers says cyber incident hit some internet, TV customers; data accessed",
     "Darknet, AI fuelling rise in cyber fraud; no single solution to emerging mule account menace: FM Sitharaman",
     "8 banks in 14 days: What's behind the string of cyberattacks at Axis Bank, Kotak and others?",
-    "MeitY Advances India's AI Roadmap with Trillion-Parameter Models, CERT-In Expansion and Proposed AI Agent Regulations."
+    "MeitY Advances India's AI Roadmap with Trillion-Parameter Models, CERT-In Expansion and Proposed AI Agent Regulations.",
+    "ASSOCHAM urges RBI, govt, banks to unite on banking cybersecurity",
+    "India news: Cybersecurity incidents hit Indian banks, raising concerns over financial sector",
+    "Can India's digital banks withstand cyberattacks through vendors and shared cloud services?"
   ]
 }
