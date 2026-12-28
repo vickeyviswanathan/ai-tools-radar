@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-28",
+  "lastUpdatedDate": "2026-12-29",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -208,7 +208,8 @@
     "bitsandbytes",
     "BELLE",
     "cc switch",
-    "OmniRoute"
+    "OmniRoute",
+    "Aider"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -354,12 +355,10 @@
     "Axis Bank says it detected cybersecurity incident but no impact on operations",
     "France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials",
     "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say",
-    "China banks lift cybersecurity as firm says 'we did come under attack'"
+    "China banks lift cybersecurity as firm says 'we did come under attack'",
+    "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More"
   ],
   "sentQuickHitTitles": [
-    "Mule Accounts and Digital Arrest Scams: How Better Onboarding Checks Can Cut Fraud at the Source",
-    "Record US$8 billion in crypto stolen as North Korean hackers embrace AI tools",
-    "Mercado Bitcoin Reopens Crypto Withdrawals After Nov. 2 Hack",
     "Cybersecurity for Small Businesses in India: A Practical Guide to Protecting Your Business",
     "Aave DAO Considers Proposal to Commit $53 Million to Close Deficit From April Exploit",
     "FBI ties fake startup CITA Lab to record $6.3B Binance crypto heist",
@@ -506,6 +505,9 @@
     "Can India's digital banks withstand cyberattacks through vendors and shared cloud services?",
     "Assocham calls for joint action to bolster cybersecurity in banking",
     "Rs 92 crore fraud, dark web data leak: Why Indian banks are facing cyberattacks",
-    "Separate North Korean Group Hacked at Least Five Binance Workers Before October Heist: WSJ"
+    "Separate North Korean Group Hacked at Least Five Binance Workers Before October Heist: WSJ",
+    "A quantum/AI hack on vulnerable wallets would unlock 446,000 Bitcoin, Daniel Batten says",
+    "India asks state-run banks to review cybersecurity preparedness after recent breaches",
+    "Cybersecurity top priority, Centre ready to deploy all resources: IT Secy amid rise in attacks on banks"
   ]
 }
