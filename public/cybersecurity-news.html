@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <script>
@@ -2012,7 +2012,7 @@
     .top-command-row { gap: 6px !important; }
     .top-actions-right { gap: 6px !important; }
     .top-pill-btn[data-open-subscribe] { padding: 6px 10px !important; font-size: 12px !important; white-space: nowrap; }
-    .global-omnibox-wrap { margin-right: 2px !important; }
+    .global-omnibox-wrap { margin-right: 2px !important; } .global-omnibox-input::placeholder { color: transparent !important; }
   }
   .threat-card.is-highlighted { outline: 2.5px solid var(--accent); box-shadow: 0 0 0 5px rgba(37,99,235,0.16); }
 </style>
@@ -2193,7 +2193,6 @@
         <a href="./feed.xml" class="top-pill-btn" style="text-decoration:none;">RSS Feed ↗</a>
       </div>
     </div>
-      <button type="button" class="push-optin-cta" id="cyber-alert-cta-btn" onclick="togglePushNotifications()">Turn on Alerts</button>
     </div>
 
     <div class="threat-cards-grid" id="threats-container">
