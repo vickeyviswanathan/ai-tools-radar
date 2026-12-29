@@ -18,7 +18,8 @@ function loadSentLedger() {
         sentRealityIds: Array.isArray(parsed.sentRealityIds) ? parsed.sentRealityIds : [],
         sentToolNames: Array.isArray(parsed.sentToolNames) ? parsed.sentToolNames : [],
         sentLeadTitles: Array.isArray(parsed.sentLeadTitles) ? parsed.sentLeadTitles : [],
-        sentQuickHitTitles: Array.isArray(parsed.sentQuickHitTitles) ? parsed.sentQuickHitTitles : []
+        sentQuickHitTitles: Array.isArray(parsed.sentQuickHitTitles) ? parsed.sentQuickHitTitles : [],
+        sentAiFailureIds: Array.isArray(parsed.sentAiFailureIds) ? parsed.sentAiFailureIds : []
       };
     } catch {}
   }
@@ -28,7 +29,8 @@ function loadSentLedger() {
     sentRealityIds: [],
     sentToolNames: [],
     sentLeadTitles: [],
-    sentQuickHitTitles: []
+    sentQuickHitTitles: [],
+    sentAiFailureIds: []
   };
 }
 
@@ -253,6 +255,20 @@ export function generateDailyBriefing() {
     ? (existingBriefing.realityPick ? (REALITIES_DATA.find((r) => r.id === existingBriefing.realityPick.id) || existingBriefing.realityPick) : null)
     : (unsentRealities.length > 0 ? unsentRealities[dayOfYear % unsentRealities.length] : null);
 
+  // 5. Optional AI Failure Alert: include ONLY when a fresh unsent auto-scraped item exists in data/ai-failures-ledger.json; else skip completely.
+  let liveAiFailures = [];
+  if (existsSync("data/ai-failures-ledger.json")) {
+    try {
+      const parsedAi = JSON.parse(readFileSync("data/ai-failures-ledger.json", "utf8"));
+      liveAiFailures = Array.isArray(parsedAi.items) ? parsedAi.items : [];
+    } catch {}
+  }
+  const prevSentAiFailures = new Set(ledger.sentAiFailureIds || []);
+  const unsentAiFailures = liveAiFailures.filter((x) => x && x.id && !prevSentAiFailures.has(x.id));
+  const aiFailurePick = existingBriefing && "aiFailurePick" in existingBriefing
+    ? existingBriefing.aiFailurePick
+    : (unsentAiFailures[0] || null);
+
   // Always keep today's lead/quickHits stable on same-day rebuilds if already generated
   if (existingBriefing?.leadThreat) {
     leadThreat = existingBriefing.leadThreat;
@@ -284,6 +300,9 @@ export function generateDailyBriefing() {
   if (realityPick && !ledger.sentRealityIds.includes(realityPick.id)) {
     ledger.sentRealityIds.push(realityPick.id);
   }
+  if (aiFailurePick && aiFailurePick.id && !ledger.sentAiFailureIds.includes(aiFailurePick.id)) {
+    ledger.sentAiFailureIds.push(aiFailurePick.id);
+  }
 
   const briefing = {
     date: todayStr,
@@ -292,7 +311,8 @@ export function generateDailyBriefing() {
     quickHits,
     topScam,
     featuredTool,
-    realityPick
+    realityPick,
+    aiFailurePick
   };
 
   mkdirSync("public/data", { recursive: true });
@@ -557,13 +577,40 @@ Manage preferences or unsubscribe: https://cipherati.com/#newsletter-unsubscribe
         : ""
     }
 
+    ${
+      aiFailurePick
+        ? `<!-- AI FAILURE ALERT (ONLY WHEN NEW) -->
+    <div style="margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid #e5e7eb;">
+      <div style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#b45309;margin-bottom:8px;">
+        ${fmtSec()} · AI FAILURE ALERT
+      </div>
+
+      <h2 style="margin:0 0 6px;font-size:16.5px;line-height:1.35;font-weight:700;color:#111827;">
+        <a href="${escHtml(safeHttpsUrl(aiFailurePick.sourceUrl, "https://cipherati.com/ai-failures.html"))}" style="color:#111827;text-decoration:underline;">
+          ${escHtml(aiFailurePick.title)} ↗
+        </a>
+      </h2>
+
+      <p style="margin:0 0 10px;font-size:14px;color:#374151;">
+        ${escHtml(aiFailurePick.whatHappened || "")}
+      </p>
+
+      <div style="font-size:12.5px;color:#6b7280;">
+        Source: <strong>${escHtml(aiFailurePick.sourceName || "Primary Feed")}</strong> · <a href="https://cipherati.com/ai-failures.html" style="color:#2563eb;text-decoration:none;font-weight:600;">All AI Breaches &amp; Failures →</a>
+      </div>
+    </div>`
+        : ""
+    }
+
     <!-- EDITORIAL FOOTER -->
     <div style="font-size:12px;color:#6b7280;line-height:1.6;">
       <p style="margin:0 0 6px;color:#111827;font-weight:600;">
         <a href="https://cipherati.com/ai-tools.html" style="color:#111827;text-decoration:none;">AI Tools</a> &nbsp;·&nbsp;
         <a href="https://cipherati.com/ai-realities.html" style="color:#111827;text-decoration:none;">AI Realities</a> &nbsp;·&nbsp;
-        <a href="https://cipherati.com/cybersecurity-news.html" style="color:#111827;text-decoration:none;">Cybersecurity News</a> &nbsp;·&nbsp;
-        <a href="https://cipherati.com/scam-alerts.html" style="color:#111827;text-decoration:none;">Scam Alerts</a>
+        <a href="https://cipherati.com/ai-failures.html" style="color:#111827;text-decoration:none;">AI Breaches</a> &nbsp;·&nbsp;
+        <a href="https://cipherati.com/cybersecurity-news.html" style="color:#111827;text-decoration:none;">Cyber News</a> &nbsp;·&nbsp;
+        <a href="https://cipherati.com/scam-alerts.html" style="color:#111827;text-decoration:none;">Scam Alerts</a> &nbsp;·&nbsp;
+        <a href="https://cipherati.com/cyber-self-defense.html" style="color:#111827;text-decoration:none;">Safety Course</a>
       </p>
       <p style="margin:0;">
         Published by <a href="https://cipherati.com/" style="color:#2563eb;text-decoration:none;">Cipherati.com</a> · Sent with explicit consent under the India DPDP Act 2023.<br>

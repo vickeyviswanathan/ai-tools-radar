@@ -104,5 +104,6 @@
     "isNew2026": false,
     "slug": "cosyvoice"
   },
-  "realityPick": null
+  "realityPick": null,
+  "aiFailurePick": null
 }
