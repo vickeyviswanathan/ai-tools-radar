@@ -451,6 +451,7 @@ function buildHubHtml() {
   </main>
   <div class="wrap" style="padding-top:0;padding-bottom:28px;" data-csub-slot></div>
   <script src="/js/subscribe.js" defer></script>
+  <script src="/js/nav-drawer.js" defer></script>
 </body>
 </html>`;
 }
@@ -606,6 +607,7 @@ function buildSkillPageHtml(skill) {
   </script>
   <div class="wrap" style="padding-top:0;padding-bottom:28px;" data-csub-slot></div>
   <script src="/js/subscribe.js" defer></script>
+  <script src="/js/nav-drawer.js" defer></script>
 </body>
 </html>`;
 }

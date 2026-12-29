@@ -557,6 +557,7 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
     })();
   </script>
   <script src="/js/subscribe.js" defer></script>
+  <script src="/js/nav-drawer.js" defer></script>
 </body>
 </html>`;
 }
