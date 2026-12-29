@@ -209,7 +209,8 @@
     "BELLE",
     "cc switch",
     "OmniRoute",
-    "Aider"
+    "Aider",
+    "Browser-Use"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -356,12 +357,10 @@
     "France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials",
     "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say",
     "China banks lift cybersecurity as firm says 'we did come under attack'",
-    "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More"
+    "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+    "Cybersecurity incidents hit Bandhan Bank, Info Edge platforms: What we know"
   ],
   "sentQuickHitTitles": [
-    "Cybersecurity for Small Businesses in India: A Practical Guide to Protecting Your Business",
-    "Aave DAO Considers Proposal to Commit $53 Million to Close Deficit From April Exploit",
-    "FBI ties fake startup CITA Lab to record $6.3B Binance crypto heist",
     "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
     "Binance $6.3 Billion Crypto Heist: North Korean Hackers Allegedly Used Fake Startup CITA Lab To Target",
     "Stolen stablecoins now move in just 29 minutes: How North Korea-linked hackers are racing to beat crypto f",
@@ -508,6 +507,9 @@
     "Separate North Korean Group Hacked at Least Five Binance Workers Before October Heist: WSJ",
     "A quantum/AI hack on vulnerable wallets would unlock 446,000 Bitcoin, Daniel Batten says",
     "India asks state-run banks to review cybersecurity preparedness after recent breaches",
-    "Cybersecurity top priority, Centre ready to deploy all resources: IT Secy amid rise in attacks on banks"
+    "Cybersecurity top priority, Centre ready to deploy all resources: IT Secy amid rise in attacks on banks",
+    "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+    "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+    "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation"
   ]
 }
