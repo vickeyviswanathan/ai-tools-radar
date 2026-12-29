@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://docs.google.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; upgrade-insecure-requests;" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>WhatsApp &amp; Phone Safety Checklist (Android &amp; iPhone) | Cipherati</title>
@@ -477,7 +477,7 @@
     }
   </style>
 </head>
-<body>
+<body data-no-sub-popup="true">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./" aria-label="Cipherati home">
@@ -564,6 +564,7 @@
       </div>
     </div>
 
+    <div data-csub-slot></div>
     <footer class="footer">
       <span id="privFoot" hidden></span>
       <div class="footer-links">
@@ -628,8 +629,8 @@
       },
       hi: {
         h1: "6 आसान चरणों में पूरा फ़ोन सुरक्षित करें।",
-        lead: "WhatsApp, Android, iPhone, खाते, चोरी, SIM, UPI और आधार की 40 असली सुरक्षा जाँच — ऑफलाइन सेव।",
-        wiz: "विज़ार्ड", list: "चेकलिस्ट", brand: "Android ब्रांड:",
+        lead: "WhatsApp, कॉल, बैंकिंग और लॉक स्क्रीन की आसान सुरक्षा जाँच।",
+        wiz: "Wizard", list: "पूरी सूची", brand: "Android ब्रांड:",
         doneNext: "हो गया — अगला →", next: "अगला →", uncheck: "टिक हटाएँ", markDone: "पूरा करें", doneTag: "पूरा ✓",
         back: "← पीछे", skip: "छोड़ें", seeAll: "पूरी सूची देखें", listen: "सुनें", stop: "रोकें",
         share: "WhatsApp पर प्रगति शेयर करें", print: "प्रिंट करें", reset: "रीसेट",
@@ -991,6 +992,22 @@
       } catch { return {}; }
     };
 
+    
+    const HI_STEPS = {
+      w2: { title: "मीडिया ऑटो-डाउनलोड बंद करें", hint: "मोबाइल डेटा, Wi-Fi व रोमिंग → सब OFF / Never", why: "नकली PDF, वीडियो और APK अपने-आप डाउनलोड होने से रोकता है।" },
+      w3: { title: "निजी जानकारी छिपाएँ और अनजान कॉल साइलेंट करें", hint: "प्राइवेसी → My contacts · अनजान कॉल → Silence", why: "स्पैम ग्रुप और अनजान स्कैम कॉल रोकता है।" },
+      a1: { title: "पहले ईमेल जोड़ें, फिर Two-step PIN लगाएँ", hint: "पहले ईमेल जोड़ने से 7-दिन लॉकआउट नहीं होता", why: "SMS OTP चोरी होने पर भी WhatsApp सुरक्षित रहता है।" },
+      a4: { title: "Linked devices और Blocked contacts जाँचें", hint: "कोई अनजान ब्राउज़र या लैपटॉप हो तो Log out करें", why: "चुपचाप चल रही WhatsApp Web जासूसी पकड़ता है।" },
+      a5: { title: "Advanced सेटिंग्स: ऊपर के 3 विकल्प ON करें", hint: "स्पैम रोकें, IP सुरक्षित रखें, लिंक प्रीव्यू बंद", why: "WhatsApp के सबसे मजबूत सुरक्षा विकल्प।" },
+      d1: { title: "अनजान APK इंस्टॉल करना बंद करें", hint: "Android का सबसे ज़रूरी मालवेयर लॉक", why: "WhatsApp पर आई नकली .apk फ़ाइल को इंस्टॉल होने से रोकता है।" },
+      d2: { title: "रिमोट-एक्सेस ऐप्स हटाएँ", hint: "AnyDesk, TeamViewer, RustDesk, AirDroid", why: "स्कैमर इन्हीं ऐप्स से आपका फ़ोन स्क्रीन देखकर पैसे निकालते हैं।" },
+      t1: { title: "लॉक स्क्रीन पर OTP और संदेश छिपाएँ", hint: "Hide content / Title only / When Unlocked", why: "लॉक फ़ोन से कोई OTP नहीं पढ़ पाता।" },
+      u2: { title: "छिपी कॉल फॉरवर्डिंग जाँचें व रद्द करें", hint: "जाँचने को *#21# · रद्द करने को ##002#", why: "OTP कॉल फॉरवर्ड करके होने वाली चोरी रोकता है।" },
+      u5: { title: "UPI व बैंक ऐप्स लॉक करें + दैनिक लिमिट घटाएँ", hint: "पैसे पाने के लिए कभी UPI PIN न डालें", why: "गलती होने पर भी बड़ा नुकसान रोकता है।" }
+    };
+    const itemTitle = (it) => (state.lang === "hi" && HI_STEPS[it.id]?.title) || it.title;
+    const itemHint = (it) => (state.lang === "hi" && HI_STEPS[it.id]?.hint) || it.hint;
+    const itemWhy = (it) => (state.lang === "hi" && HI_STEPS[it.id]?.why) || it.why;
     const QUICK_IDS = new Set(["w2","w3","a1","a4","a5","d1","d2","t1","u2","u5"]);
     const def = { plat: "android", brand: "generic", lang: "en", large: false, done: {}, openPhase: "p1", expanded: "w1", mode: "wizard", track: "quick", wIdx: 0, famName: "", famPhone: "" };
     let state = (() => {
@@ -1009,9 +1026,10 @@
       if (!("speechSynthesis" in window)) { toast("Voice unavailable on this browser"); return; }
       if (speakingId === it.id) { stopSpeech(); btn.textContent = `🔊 ${c.listen}`; return; }
       stopSpeech();
-      const ios = state.plat === "ios"; const txt = [it.title, getP(it, ios), ...(getL(it, ios) || []), it.why].filter(Boolean).join(". ");
+      const ios = state.plat === "ios"; const hasHi = state.lang === "hi" && Boolean(HI_STEPS[it.id]);
+      const txt = hasHi ? [itemTitle(it), itemHint(it), itemWhy(it)].join(". ") : [it.title, getP(it, ios), ...(getL(it, ios) || []), it.why].filter(Boolean).join(". ");
       const u = new SpeechSynthesisUtterance(txt);
-      u.lang = "en-IN";
+      u.lang = hasHi ? "hi-IN" : "en-IN";
       speakingId = it.id;
       btn.textContent = `⏹ ${c.stop}`;
       u.onend = () => { speakingId = null; btn.textContent = `🔊 ${c.listen}`; };
@@ -1126,7 +1144,7 @@
             <div class="wiz-card">
               <div class="wiz-text-col">
                 <p class="wiz-kicker">${pi + 1}. ${c.pt[pi]} · ${wi + 1}/${total}</p>
-                <h2 class="wiz-title">${it.title}${it.opt ? `<span class="opt-tag">Optional</span>` : ""}</h2>
+                <h2 class="wiz-title">${itemTitle(it)}${it.opt ? `<span class="opt-tag">Optional</span>` : ""}</h2>
                 <div class="path-bar">${pathHtml}</div>
                 ${!ios && getQuery(it) ? `<div class="search-chip">🔍 Settings search: "${getQuery(it)}"</div>` : ""}
                 ${!ios && it.copy ? it.copy.map(([lbl, val]) => `<button type="button" class="copy-chip" data-copy="${val}">📋 ${lbl}</button>`).join("") : ""}
@@ -1134,7 +1152,7 @@
                 ${getP(it, ios) ? `<p class="detail-p">${getP(it, ios)}</p>` : ""}
                 ${getL(it, ios) ? `<ul class="detail-ul">${getL(it, ios).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
                 ${it.table ? `<table class="detail-table"><tbody>${it.table.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table>` : ""}
-                <p class="why"><strong>Why:</strong> ${it.why}</p>
+                <p class="why"><strong>${state.lang === "hi" ? "क्यों:" : "Why:"}</strong> ${itemWhy(it)}</p>
                 <div class="wiz-actions">
                   <button id="wizNext" class="primary-btn green" type="button">${isDone ? c.next : c.doneNext}</button>
                   ${isDone ? `<button id="wizUndo" class="small-btn" type="button">${c.uncheck}</button>` : ""}
@@ -1203,8 +1221,8 @@
             <div class="item-row">
               <button type="button" class="tick" aria-pressed="${isDone}" aria-label="Mark ${it.title} done">✓</button>
               <button type="button" class="item-trigger" aria-expanded="${isExp}">
-                <span class="item-title">${it.title}${it.opt ? `<span class="opt-tag">Optional</span>` : ""}</span>
-                <span class="item-hint">${it.hint}</span>
+                <span class="item-title">${itemTitle(it)}${it.opt ? `<span class="opt-tag">Optional</span>` : ""}</span>
+                <span class="item-hint">${itemHint(it)}</span>
               </button>
               <button type="button" class="item-arrow" aria-label="Details">${isExp ? "▾" : "▸"}</button>
             </div>
@@ -1217,7 +1235,7 @@
                 ${getP(it, ios) ? `<p class="detail-p">${getP(it, ios)}</p>` : ""}
                 ${getL(it, ios) ? `<ul class="detail-ul">${getL(it, ios).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
                 ${it.table ? `<table class="detail-table"><tbody>${it.table.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table>` : ""}
-                <p class="why"><strong>Why:</strong> ${it.why}</p>
+                <p class="why"><strong>${state.lang === "hi" ? "क्यों:" : "Why:"}</strong> ${itemWhy(it)}</p>
                 <div class="detail-actions">
                   <button type="button" class="small-btn toggle-done${isDone ? " done-btn" : ""}">${isDone ? c.doneTag : c.markDone}</button>
                   <button type="button" class="small-btn speak-btn">🔊 ${c.listen}</button>
@@ -1347,5 +1365,6 @@
     render();
   })();
   </script>
+  <script src="/js/subscribe.js" defer></script>
 </body>
 </html>

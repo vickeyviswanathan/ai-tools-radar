@@ -24,6 +24,52 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "National Cyber Helpline: 1930 ↗",
     actionUrl: "https://cybercrime.gov.in/"
+  ,
+    playbook: {
+      "overview": "Fake police, CBI, ED, or customs officers keep victims trapped on a video call claiming their Aadhaar or parcel is linked to money laundering, pushing them to transfer savings to a fake 'RBI verification account'.",
+      "initialContact": {
+        "channel": "Phone / WhatsApp Video Call",
+        "message": "[Illustrative Example]\n\"Your Aadhaar was found in a seized parcel with illegal items. Stay on this video call — you are under Digital Arrest. Do not tell anyone.\""
+      },
+      "howItWorks": [
+        "Caller claims your Aadhaar/phone is linked to a criminal case.",
+        "Transfers you to a fake officer in uniform on a WhatsApp/video call.",
+        "Shows forged arrest warrants or RBI seals to create panic.",
+        "Demands an immediate 'verification transfer' that is promised to be refunded."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Fake Police Video Call (Simulated)",
+        "screenBody": "Uniformed caller · Police backdrop\n\"Stay on camera. Transfer savings to RBI verification escrow account.\"",
+        "caption": "Indian law has NO concept of 'Digital Arrest'. Real police never interrogate over video call."
+      },
+      "psychology": "Fear of arrest and social shame, reinforced by strict orders not to disconnect or tell family.",
+      "redFlags": [
+        "Threat of 'Digital Arrest' on video call.",
+        "Asked to keep camera on and not inform family.",
+        "Asked to transfer money to a 'verification' or 'escrow' account."
+      ],
+      "consequences": [
+        "Severe loss of life savings.",
+        "Emotional trauma from hours of video-call intimidation."
+      ],
+      "prevention": [
+        "Hang up immediately on any 'Digital Arrest' call.",
+        "Call a trusted family member right away using your family code word.",
+        "Verify claims only in person at a local police station."
+      ],
+      "immediateAction": [
+        "Disconnect the call and block the number.",
+        "If money was sent, dial 1930 within 2 hours and file at cybercrime.gov.in.",
+        "Save call logs, screenshots, and UTR numbers for your bank branch."
+      ],
+      "reportingChannels": [
+        {
+          "name": "National Cyber Crime Helpline 1930",
+          "detail": "Freeze fraudulent transfers within the Golden Hour.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "traffic-echallan-apk",
@@ -39,6 +85,56 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "Official Portal: echallan.parivahan.gov.in ↗",
     actionUrl: "https://echallan.parivahan.gov.in/"
+  ,
+    playbook: {
+      "overview": "SMS alerts claim an unpaid traffic fine and link to a fake .apk app that silently intercepts SMS OTPs and drains bank accounts.",
+      "initialContact": {
+        "channel": "SMS / WhatsApp",
+        "message": "[Illustrative Example]\n\"Pending traffic fine ₹1,000 for MH01-XXXX. Install echallan.apk to clear before court notice.\""
+      },
+      "howItWorks": [
+        "Sends an urgent fine SMS with a downloadable .apk file.",
+        "Victim installs the app and grants SMS/notification permissions.",
+        "Malware silently forwards bank OTPs to attackers.",
+        "Attackers drain linked bank or credit card accounts."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Fake e-Challan APK Prompt (Simulated)",
+        "screenBody": "File: echallan_fine.apk\n\"Allow install from this source?\"\n\"Allow SMS & notification access?\"",
+        "caption": "Traffic police NEVER send .apk files over SMS or WhatsApp."
+      },
+      "psychology": "Fear of court summons or vehicle blacklisting pushes hurried taps.",
+      "redFlags": [
+        "Link ends in .apk instead of echallan.parivahan.gov.in.",
+        "Sent from a personal 10-digit mobile number.",
+        "Asks for SMS or Accessibility permissions."
+      ],
+      "consequences": [
+        "Silent theft of bank OTPs and net banking credentials.",
+        "Unauthorized account debits."
+      ],
+      "prevention": [
+        "Block 'Install unknown apps' on Android.",
+        "Check traffic fines only on echallan.parivahan.gov.in or mParivahan app."
+      ],
+      "immediateAction": [
+        "Turn ON Airplane Mode immediately.",
+        "Uninstall the .apk while still in Airplane Mode.",
+        "Call 1930 and your bank from another phone."
+      ],
+      "reportingChannels": [
+        {
+          "name": "Official e-Challan Portal",
+          "detail": "Verify genuine traffic fines.",
+          "url": "https://echallan.parivahan.gov.in/"
+        },
+        {
+          "name": "National Cyber Helpline 1930",
+          "detail": "Report APK fraud.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "whatsapp-wedding-card-apk",
@@ -54,6 +150,55 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "CERT-In Advisory Desk ↗",
     actionUrl: "https://www.cert-in.org.in/"
+  ,
+    playbook: {
+      "overview": "A compromised contact forwards a 'wedding invitation' that is actually a malicious .apk Trojan which hijacks WhatsApp and steals banking OTPs.",
+      "initialContact": {
+        "channel": "WhatsApp Message",
+        "message": "[Illustrative Example]\n\"Welcome! Please come to the wedding. Wedding_Card.apk (2.4 MB)\""
+      },
+      "howItWorks": [
+        "Scammer sends an .apk disguised as a wedding invite from a hacked contact.",
+        "Tapping and installing grants SMS and Accessibility access.",
+        "Trojan hijacks WhatsApp to forward itself to all your groups.",
+        "Steals banking OTPs and initiates fraudulent transfers."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "WhatsApp Attachment (Simulated)",
+        "screenBody": "Wedding_Invitation.apk\nIcon looks like a card or PDF — but extension is .apk",
+        "caption": "Real wedding invites are images or PDFs, NEVER .apk files."
+      },
+      "psychology": "Trust in a familiar relative or friend lowers suspicion.",
+      "redFlags": [
+        "File extension is .apk (Android app).",
+        "Android warns 'File might be harmful' or 'Allow unknown apps'."
+      ],
+      "consequences": [
+        "WhatsApp hijacked to scam your own family.",
+        "Bank OTP interception and money loss."
+      ],
+      "prevention": [
+        "Turn OFF WhatsApp media auto-download.",
+        "Disable 'Install unknown apps' on Android."
+      ],
+      "immediateAction": [
+        "Turn ON Airplane Mode and uninstall the app.",
+        "Warn the sender via normal phone call.",
+        "If money is lost, call 1930 from another phone."
+      ],
+      "reportingChannels": [
+        {
+          "name": "CERT-In",
+          "detail": "Report Android malware advisories.",
+          "url": "https://www.cert-in.org.in/"
+        },
+        {
+          "name": "1930 Helpline",
+          "detail": "Report financial loss.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "accidental-upi-transfer-trap",
@@ -69,6 +214,48 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "RBI Sachet Portal ↗",
     actionUrl: "https://sachet.rbi.org.in/"
+  ,
+    playbook: {
+      "overview": "Scammers send stolen funds to your bank account and emotionally beg you to send the money back to a different UPI ID, leaving you out of pocket and at risk of a cyber-police freeze.",
+      "initialContact": {
+        "channel": "Bank SMS + Emotional Call",
+        "message": "[Illustrative Example]\n\"₹30,000 credited to your account.\" Followed by: \"My child is in hospital — please return it to this UPI ID!\""
+      },
+      "howItWorks": [
+        "Stolen money is credited to your account.",
+        "Caller begs for an urgent refund to a different UPI ID.",
+        "You send back clean money from your own account.",
+        "Original stolen credit is later reversed or frozen by police."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Call After Genuine Credit (Simulated)",
+        "screenBody": "Credit SMS: +₹30,000\nCaller asks: \"Send back to help123@upi right now!\"",
+        "caption": "Never return unexpected credits directly — let your bank reverse it officially."
+      },
+      "psychology": "Guilt and urgency to help someone in a medical emergency.",
+      "redFlags": [
+        "Caller demands immediate return to a different UPI ID.",
+        "Crying/hospital pressure story."
+      ],
+      "consequences": [
+        "Loss of your own money plus potential bank account freeze."
+      ],
+      "prevention": [
+        "Tell the caller to raise a wrong-transfer dispute with their own bank."
+      ],
+      "immediateAction": [
+        "Do NOT send money back.",
+        "Inform your bank branch about the unexpected credit.",
+        "Dial 1930 if you already transferred money."
+      ],
+      "reportingChannels": [
+        {
+          "name": "RBI Sachet Portal",
+          "detail": "Report banking/UPI fraud.",
+          "url": "https://sachet.rbi.org.in/"
+        }
+      ]
+    }
   },
   {
     id: "olx-qr-code-receive-trap",
@@ -84,6 +271,47 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "NPCI Official Portal ↗",
     actionUrl: "https://www.npci.org.in/"
+  ,
+    playbook: {
+      "overview": "Fake buyers on OLX/Marketplace send a QR code claiming you must scan it and enter your UPI PIN to receive payment — actually debiting your account.",
+      "initialContact": {
+        "channel": "OLX / WhatsApp Chat",
+        "message": "[Illustrative Example]\n\"I am paying ₹15,000 advance now. Just scan this QR and enter your UPI PIN to receive it.\""
+      },
+      "howItWorks": [
+        "Buyer agrees immediately without bargaining.",
+        "Sends a QR code or UPI Collect request.",
+        "Claims entering PIN 'approves incoming money'.",
+        "Entering PIN instantly debits your account."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "UPI PIN Screen (Simulated)",
+        "screenBody": "Amount: ₹15,000\n\"You are PAYING ₹15,000\"\nEnter 4/6-digit UPI PIN",
+        "caption": "Golden Rule: You NEVER enter your UPI PIN to receive money."
+      },
+      "psychology": "Excitement over a quick, full-price sale.",
+      "redFlags": [
+        "Buyer sends a QR code to 'pay you'.",
+        "Asked to enter your UPI PIN for receiving money."
+      ],
+      "consequences": [
+        "Instant debit from your bank account."
+      ],
+      "prevention": [
+        "Never scan a QR code or enter UPI PIN to receive money."
+      ],
+      "immediateAction": [
+        "Call 1930 within 2 hours with the UTR number.",
+        "Report at cybercrime.gov.in and freeze your UPI app."
+      ],
+      "reportingChannels": [
+        {
+          "name": "NPCI Official Portal",
+          "detail": "UPI safety & disputes.",
+          "url": "https://www.npci.org.in/"
+        }
+      ]
+    }
   },
   {
     id: "esim-5g-upgrade-hijack",
@@ -99,6 +327,47 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "Sanchar Saathi Portal ↗",
     actionUrl: "https://sancharsaathi.gov.in/"
+  ,
+    playbook: {
+      "overview": "Fake telecom callers trick victims into texting eSIM <email> to 121, transferring the mobile number and all bank OTPs to the scammer's device.",
+      "initialContact": {
+        "channel": "Phone Call",
+        "message": "[Illustrative Example]\n\"Free 5G eSIM upgrade! Send SMS: eSIM scammer@mail.com to 121 right now.\""
+      },
+      "howItWorks": [
+        "Caller poses as Jio/Airtel/Vi support offering a free 5G upgrade.",
+        "Guides you to SMS an eSIM activation request with the attacker's email.",
+        "Asks you to forward the confirmation link/OTP.",
+        "Your physical SIM loses signal; attacker receives all bank OTPs."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Sudden 'No Service' (Simulated)",
+        "screenBody": "Signal bars drop to SOS / No SIM.\nBank debit SMS now go to the attacker's phone.",
+        "caption": "Never send eSIM or PORT requests dictated on a phone call."
+      },
+      "psychology": "Desire for free upgrade and trust in carrier branding.",
+      "redFlags": [
+        "Caller gives you an email ID to text to 121.",
+        "Unexpected 'SIM will deactivate' urgency."
+      ],
+      "consequences": [
+        "Complete takeover of phone number and bank OTPs."
+      ],
+      "prevention": [
+        "Upgrade to eSIM only in person at an official carrier store or inside the official carrier app."
+      ],
+      "immediateAction": [
+        "Call your carrier immediately to block the SIM.",
+        "Notify your bank to freeze net banking/UPI and dial 1930."
+      ],
+      "reportingChannels": [
+        {
+          "name": "Sanchar Saathi",
+          "detail": "Report telecom fraud.",
+          "url": "https://sancharsaathi.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "fastag-blacklist-panic",
@@ -114,6 +383,46 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "NPCI Official Portal ↗",
     actionUrl: "https://www.npci.org.in/"
+  ,
+    playbook: {
+      "overview": "SMS threats claim your FASTag is blacklisted with a tiny pending fee, leading to a cloned payment page that steals card/UPI credentials.",
+      "initialContact": {
+        "channel": "SMS",
+        "message": "[Illustrative Example]\n\"FASTag blacklisted! Pay ₹45 within 2 hours to avoid double toll: [link]\""
+      },
+      "howItWorks": [
+        "Sends fake urgent FASTag blacklist SMS.",
+        "Opens a cloned highway/bank payment site.",
+        "Captures card number, CVV, and OTP."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Cloned FASTag Site (Simulated)",
+        "screenBody": "URL is NOT .gov.in / official bank.\nAsks for card + CVV + OTP for ₹45 fee.",
+        "caption": "Never click FASTag links inside SMS messages."
+      },
+      "psychology": "Small ₹45 amount feels harmless; urgency of being stopped at a toll creates rush.",
+      "redFlags": [
+        "Urgent SMS with shortened/unofficial link.",
+        "Asks for CVV/OTP to clear a tiny fee."
+      ],
+      "consequences": [
+        "High-value unauthorized card debits."
+      ],
+      "prevention": [
+        "Check FASTag balance only inside your bank or official FASTag app."
+      ],
+      "immediateAction": [
+        "Block the card in your bank app immediately.",
+        "Call 1930 if money was debited."
+      ],
+      "reportingChannels": [
+        {
+          "name": "NPCI Official Portal",
+          "detail": "FASTag & payment safety.",
+          "url": "https://www.npci.org.in/"
+        }
+      ]
+    }
   },
   {
     id: "ai-deepfake-voice-clone",
@@ -129,6 +438,46 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "CERT-In Advisory Desk ↗",
     actionUrl: "https://cert-in.org.in/"
+  ,
+    playbook: {
+      "overview": "Scammers clone a family member's voice from short social media clips and call parents claiming an accident or police detention requiring urgent UPI payment.",
+      "initialContact": {
+        "channel": "Phone Call",
+        "message": "[Illustrative Example]\n\"Mom, I had an accident! Don't tell anyone — send ₹50,000 to this officer's UPI now!\""
+      },
+      "howItWorks": [
+        "Clones a relative's voice from public video/audio.",
+        "Calls from an unknown number crying in panic.",
+        "Pressures victim not to hang up or call the relative directly."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Unknown Number Distress Call",
+        "screenBody": "Voice sounds identical to your child/relative.\nCaller refuses to let you call back.",
+        "caption": "A 2-word private family code word defeats AI voice cloning instantly."
+      },
+      "psychology": "Parental panic shuts down rational checks.",
+      "redFlags": [
+        "Unknown number claiming to be your relative in distress.",
+        "Refuses to answer your private family code word."
+      ],
+      "consequences": [
+        "Large urgent UPI transfers to mule accounts."
+      ],
+      "prevention": [
+        "Agree on a private family code word offline."
+      ],
+      "immediateAction": [
+        "Hang up and call your relative's real saved number directly.",
+        "Call 1930 if money was transferred."
+      ],
+      "reportingChannels": [
+        {
+          "name": "CERT-In Advisory Desk",
+          "detail": "AI threat guidance.",
+          "url": "https://cert-in.org.in/"
+        }
+      ]
+    }
   },
   {
     id: "electricity-bill-disconnection-sms",
@@ -144,6 +493,46 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "National Cyber Helpline: 1930 ↗",
     actionUrl: "https://cybercrime.gov.in/"
+  ,
+    playbook: {
+      "overview": "Fake SMS warns your power will be cut tonight at 9:30 PM, steering you to call a scammer who asks for AnyDesk/QuickSupport to 'update bill KYC'.",
+      "initialContact": {
+        "channel": "SMS",
+        "message": "[Illustrative Example]\n\"Electricity will be disconnected tonight 9:30 PM. Call officer immediately: 98XXX XXXXX\""
+      },
+      "howItWorks": [
+        "Sends fake night-time disconnection threat.",
+        "When called, demands ₹10-₹11 KYC payment via remote-access app.",
+        "Watches you enter UPI PIN/net banking password and drains account."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Remote App Prompt (Simulated)",
+        "screenBody": "Caller asks: \"Install QuickSupport / AnyDesk and read me the 9-digit code.\"",
+        "caption": "Never install screen-sharing apps on any support call."
+      },
+      "psychology": "Fear of losing electricity overnight.",
+      "redFlags": [
+        "Personal mobile number to call 'electricity officer'.",
+        "Request to install AnyDesk/QuickSupport."
+      ],
+      "consequences": [
+        "Full live takeover of banking apps."
+      ],
+      "prevention": [
+        "Pay bills only via your official electricity board portal or trusted UPI biller."
+      ],
+      "immediateAction": [
+        "Turn ON Airplane Mode and uninstall remote-access apps.",
+        "Call 1930 and your bank from another phone."
+      ],
+      "reportingChannels": [
+        {
+          "name": "National Cyber Helpline 1930",
+          "detail": "Report power-bill fraud.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "part-time-youtube-review-job",
@@ -159,6 +548,47 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "I4C Cybercrime Portal ↗",
     actionUrl: "https://cybercrime.gov.in/"
+  ,
+    playbook: {
+      "overview": "Offers ₹2,000–₹5,000/day to like videos or review hotels. Pays ₹300 upfront to build trust, then traps victims in prepaid Telegram 'VIP tasks'.",
+      "initialContact": {
+        "channel": "WhatsApp / Telegram",
+        "message": "[Illustrative Example]\n\"Work from home 15 min/day! Earn ₹3,000 rating hotels. First task pays ₹300 instant.\""
+      },
+      "howItWorks": [
+        "Sends small real payouts early to prove legitimacy.",
+        "Adds victim to a Telegram group full of fake winners.",
+        "Demands large 'prepaid deposits' to unlock bigger commissions.",
+        "Blocks withdrawals and demands more 'tax' fees."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Fake Task Dashboard (Simulated)",
+        "screenBody": "Balance shown: ₹1,85,000\n\"Deposit ₹50,000 more to unlock withdrawal.\"",
+        "caption": "Real jobs NEVER ask you to deposit money to earn salary."
+      },
+      "psychology": "Early real payout + fake group social proof creates sunk-cost pressure.",
+      "redFlags": [
+        "High daily pay for simple likes/reviews.",
+        "Asked to pay money to unlock your own earnings."
+      ],
+      "consequences": [
+        "Escalating losses from ₹50,000 to lakhs."
+      ],
+      "prevention": [
+        "Exit & Report unsolicited job groups immediately."
+      ],
+      "immediateAction": [
+        "Stop depositing immediately — never pay 'release fees'.",
+        "Call 1930 and submit all Telegram/UPI screenshots at cybercrime.gov.in."
+      ],
+      "reportingChannels": [
+        {
+          "name": "I4C Cybercrime Portal",
+          "detail": "Report task-job fraud.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "dot-trai-disconnection-robocall",
@@ -174,6 +604,46 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-11-04",
     actionLinkText: "Sanchar Saathi Official Portal ↗",
     actionUrl: "https://sancharsaathi.gov.in/"
+  ,
+    playbook: {
+      "overview": "Automated IVR warns your phone number will be disconnected in 2 hours and asks you to 'press 9', routing straight to fake police demanding money.",
+      "initialContact": {
+        "channel": "Automated Robocall",
+        "message": "[Illustrative Example]\n\"This is DoT. Your mobile number will be blocked in 2 hours. Press 9 to speak to an officer.\""
+      },
+      "howItWorks": [
+        "IVR triggers panic with a 2-hour disconnection warning.",
+        "Pressing 9 connects to a fake cybercrime/police officer.",
+        "Escalates into a 'Digital Arrest' money demand."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Robocall Script",
+        "screenBody": "\"Press 9 for urgent verification.\"\nFollowed by Aadhaar/arrest threats.",
+        "caption": "DoT and TRAI NEVER disconnect numbers via automated calls."
+      },
+      "psychology": "Fear of sudden mobile/SIM loss combined with authority.",
+      "redFlags": [
+        "Automated call claiming to be DoT/TRAI.",
+        "Instructs you to 'press 9'."
+      ],
+      "consequences": [
+        "Leads into full Digital Arrest extortion."
+      ],
+      "prevention": [
+        "Hang up immediately on automated disconnection calls."
+      ],
+      "immediateAction": [
+        "Verify connections safely on sancharsaathi.gov.in.",
+        "Report the caller on Chakshu or dial 1930 if money was lost."
+      ],
+      "reportingChannels": [
+        {
+          "name": "Sanchar Saathi",
+          "detail": "Check SIMs & report calls.",
+          "url": "https://sancharsaathi.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "fedex-narcotics-customs-parcel",
@@ -189,6 +659,45 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-11-04",
     actionLinkText: "National Cyber Helpline: 1930 ↗",
     actionUrl: "https://cybercrime.gov.in/"
+  ,
+    playbook: {
+      "overview": "Fake courier agents claim a parcel containing drugs was caught with your Aadhaar and transfer the call directly to fake NCB/police on video call.",
+      "initialContact": {
+        "channel": "Automated Call / Phone",
+        "message": "[Illustrative Example]\n\"FedEx alert: A parcel sent on your Aadhaar containing drugs was seized by customs.\""
+      },
+      "howItWorks": [
+        "Claims an illegal international parcel uses your Aadhaar.",
+        "Offers to 'transfer' you to police/NCB right on the call.",
+        "Fake officers coerce a video call and bank transfer."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Fake Transfer Chain",
+        "screenBody": "FedEx/DHL → Fake Crime Branch → Fake RBI escrow transfer.",
+        "caption": "Real courier companies NEVER transfer customer calls to police."
+      },
+      "psychology": "Shock of being falsely accused of a serious drug crime.",
+      "redFlags": [
+        "Courier claims drugs found in your name.",
+        "Transfers you straight to 'police' on video call."
+      ],
+      "consequences": [
+        "Major financial extortion."
+      ],
+      "prevention": [
+        "Hang up immediately; check real courier tracking on the official website."
+      ],
+      "immediateAction": [
+        "Block the caller and dial 1930 if any money was transferred."
+      ],
+      "reportingChannels": [
+        {
+          "name": "National Cyber Helpline 1930",
+          "detail": "Report parcel extortion.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "deepfake-political-welfare-ads",
@@ -204,6 +713,45 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-11-04",
     actionLinkText: "I4C Cybercrime Advisory ↗",
     actionUrl: "https://cybercrime.gov.in/"
+  ,
+    playbook: {
+      "overview": "AI deepfake ads on Facebook/Instagram/YouTube impersonate leaders promising instant government cash relief, leading to UPI collect traps or malware.",
+      "initialContact": {
+        "channel": "Sponsored Social Media Ad",
+        "message": "[Illustrative Example]\n\"Claim ₹5,000 instant government subsidy today — tap link!\""
+      },
+      "howItWorks": [
+        "Deepfake video borrows authority of known leaders.",
+        "Link opens a fake registration page.",
+        "Triggers a UPI Collect request or malicious app download."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Sponsored Deepfake Video Ad",
+        "screenBody": "Promises instant cash transfer via unofficial link.",
+        "caption": "Government welfare schemes are NEVER claimed through social ads or UPI PIN."
+      },
+      "psychology": "Trust in familiar public figures and free-money lure.",
+      "redFlags": [
+        "Non-.gov.in domain.",
+        "Asked to enter UPI PIN to 'receive subsidy'."
+      ],
+      "consequences": [
+        "Unauthorized UPI debits or phone compromise."
+      ],
+      "prevention": [
+        "Verify welfare schemes only on official .gov.in portals."
+      ],
+      "immediateAction": [
+        "Call 1930 immediately if money was debited."
+      ],
+      "reportingChannels": [
+        {
+          "name": "I4C Advisory",
+          "detail": "Report deepfake welfare scams.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "customer-care-screen-share-hijack",
@@ -219,6 +767,45 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-11-04",
     actionLinkText: "RBI Sachet Portal ↗",
     actionUrl: "https://sachet.rbi.org.in/"
+  ,
+    playbook: {
+      "overview": "Fake customer care numbers placed on Google Search trick callers into sharing their screen on WhatsApp or AnyDesk to 'receive a refund', stealing live OTPs.",
+      "initialContact": {
+        "channel": "Google Search Phone Number",
+        "message": "[Illustrative Example]\n\"To refund ₹200, tap Share Screen on WhatsApp video or open AnyDesk.\""
+      },
+      "howItWorks": [
+        "Victim dials a fake helpline from Google Search.",
+        "Agent requests screen share for a 'refund'.",
+        "Reads incoming bank OTP banner live off the victim's screen."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Live Screen Share",
+        "screenBody": "SMS OTP pops up at top of screen while scammer is watching.",
+        "caption": "Never call customer care numbers from Google Search — use the official app."
+      },
+      "psychology": "Frustration over a delayed refund lowers guard.",
+      "redFlags": [
+        "Found the helpline via Google Search/Maps comments.",
+        "Asked to share your screen for a refund."
+      ],
+      "consequences": [
+        "Instant OTP theft and bank debit."
+      ],
+      "prevention": [
+        "Use only in-app support numbers; hide lock-screen OTP previews."
+      ],
+      "immediateAction": [
+        "Stop screen share immediately, freeze bank/UPI, and call 1930."
+      ],
+      "reportingChannels": [
+        {
+          "name": "RBI Sachet Portal",
+          "detail": "Report refund fraud.",
+          "url": "https://sachet.rbi.org.in/"
+        }
+      ]
+    }
   },
   {
     id: "corporate-malware-zip-mca",
@@ -234,6 +821,45 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-11-04",
     actionLinkText: "CERT-In Advisory Desk ↗",
     actionUrl: "https://www.cert-in.org.in/"
+  ,
+    playbook: {
+      "overview": "Fake tax/MCA audit notices arrive as .zip archives carrying disguised Windows infostealers that steal corporate net banking tokens and passwords.",
+      "initialContact": {
+        "channel": "Email / WhatsApp",
+        "message": "[Illustrative Example]\n\"Urgent MCA Audit Notice attached: Statement_of_Account.zip\""
+      },
+      "howItWorks": [
+        "Targets accountants, CAs, and directors.",
+        "Attached ZIP hides an executable payload.",
+        "Extracts saved browser passwords, banking sessions, and DSC data."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Compressed Notice File",
+        "screenBody": "MCA_Notice.zip / Tax_Statement.rar",
+        "caption": "MCA and Income Tax NEVER send audit notices as .zip files on WhatsApp."
+      },
+      "psychology": "Fear of statutory penalties and compliance deadlines.",
+      "redFlags": [
+        "Audit notice sent as .zip/.rar attachment.",
+        "Sent from personal email/WhatsApp."
+      ],
+      "consequences": [
+        "Corporate banking compromise and credential theft."
+      ],
+      "prevention": [
+        "Verify all filings directly on mca.gov.in / incometax.gov.in."
+      ],
+      "immediateAction": [
+        "Disconnect infected PC from Wi-Fi immediately, alert IT, and rotate all passwords."
+      ],
+      "reportingChannels": [
+        {
+          "name": "CERT-In",
+          "detail": "Report corporate malware.",
+          "url": "https://www.cert-in.org.in/"
+        }
+      ]
+    }
   },
   {
     id: "pensioner-jeevan-pramaan-kyc",
@@ -249,6 +875,45 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-11-04",
     actionLinkText: "National Cyber Helpline: 1930 ↗",
     actionUrl: "https://cybercrime.gov.in/"
+  ,
+    playbook: {
+      "overview": "Callers pose as bank/pension officers threatening to stop a senior citizen's pension unless they share Aadhaar OTPs or install remote apps.",
+      "initialContact": {
+        "channel": "Phone Call",
+        "message": "[Illustrative Example]\n\"Your Jeevan Pramaan expires today — share Aadhaar OTP now or pension stops!\""
+      },
+      "howItWorks": [
+        "Targets senior citizens with urgent pension-stop threat.",
+        "Requests Aadhaar OTP or remote-access app to 'scan face'.",
+        "Drains pension savings account."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Urgent KYC Call",
+        "screenBody": "Caller insists on Aadhaar OTP or face scan over AnyDesk.",
+        "caption": "Pension offices NEVER ask for OTPs or banking passwords over the phone."
+      },
+      "psychology": "Fear of losing monthly pension income.",
+      "redFlags": [
+        "Same-day pension freeze threat.",
+        "Request for Aadhaar OTP on phone."
+      ],
+      "consequences": [
+        "Loss of retirement/pension savings."
+      ],
+      "prevention": [
+        "Submit Jeevan Pramaan only via the official app, bank branch, or post office."
+      ],
+      "immediateAction": [
+        "Lock Aadhaar biometrics on mAadhaar; call 1930 if money is lost."
+      ],
+      "reportingChannels": [
+        {
+          "name": "National Cyber Helpline 1930",
+          "detail": "Report pension fraud.",
+          "url": "https://cybercrime.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "airport-lounge-card-expiry-phishing",
@@ -264,6 +929,45 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-11-04",
     actionLinkText: "CERT-In Advisory Desk ↗",
     actionUrl: "https://www.cert-in.org.in/"
+  ,
+    playbook: {
+      "overview": "SMS links claim airport lounge access or credit card reward points expire tonight, cloning bank pages to harvest card number, CVV, and OTP.",
+      "initialContact": {
+        "channel": "SMS",
+        "message": "[Illustrative Example]\n\"Your lounge access & 14,500 points expire tonight! Verify card: [short-link]\""
+      },
+      "howItWorks": [
+        "Shortened SMS link opens a cloned bank/DreamFolks page.",
+        "Requests full card number, expiry, CVV, and OTP.",
+        "Triggers high-value international card charges."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Cloned Reward Page",
+        "screenBody": "Asks for Card + CVV + OTP to 'keep lounge access'.",
+        "caption": "Banks NEVER ask for CVV/OTP via SMS links."
+      },
+      "psychology": "Loss aversion over expiring 'free' points/lounge perks.",
+      "redFlags": [
+        "Shortened/non-bank URL.",
+        "Requests CVV and OTP."
+      ],
+      "consequences": [
+        "Fraudulent card charges."
+      ],
+      "prevention": [
+        "Turn OFF International card transactions when not travelling; check perks in official bank app."
+      ],
+      "immediateAction": [
+        "Block card in bank app immediately and call 1930 if debited."
+      ],
+      "reportingChannels": [
+        {
+          "name": "CERT-In",
+          "detail": "Report phishing sites.",
+          "url": "https://www.cert-in.org.in/"
+        }
+      ]
+    }
   },
   {
     id: "india-post-parcel-address-smishing",
@@ -279,6 +983,45 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "Official India Post Tracking ↗",
     actionUrl: "https://www.indiapost.gov.in/"
+  ,
+    playbook: {
+      "overview": "SMS claiming an incomplete address asks for a ₹25 redelivery fee on a cloned India Post site, stealing card details and OTP.",
+      "initialContact": {
+        "channel": "SMS",
+        "message": "[Illustrative Example]\n\"India Post: incomplete address. Pay ₹25 within 24h or return: [link]\""
+      },
+      "howItWorks": [
+        "Sends fake delivery-failure SMS.",
+        "Cloned site collects debit/credit card details for ₹25 fee.",
+        "Charges large fraudulent amounts once OTP is entered."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Cloned India Post Form",
+        "screenBody": "Asks for ₹25 card payment on unofficial domain.",
+        "caption": "Track parcels ONLY on indiapost.gov.in."
+      },
+      "psychology": "₹25 feels too small to worry about, making victims rush.",
+      "redFlags": [
+        "Domain is not indiapost.gov.in.",
+        "Asks for card fee to fix address."
+      ],
+      "consequences": [
+        "Card compromise and high-value unauthorized charges."
+      ],
+      "prevention": [
+        "Verify tracking numbers directly on indiapost.gov.in."
+      ],
+      "immediateAction": [
+        "Freeze the card immediately and call 1930 if charged."
+      ],
+      "reportingChannels": [
+        {
+          "name": "India Post Official",
+          "detail": "Genuine parcel tracking.",
+          "url": "https://www.indiapost.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "stock-market-whatsapp-ipo-group",
@@ -294,6 +1037,46 @@ export const SCAMS_DATA = [
     verifiedDate: "2026-10-30",
     actionLinkText: "SEBI Investor Portal ↗",
     actionUrl: "https://www.sebi.gov.in/"
+  ,
+    playbook: {
+      "overview": "Fake WhatsApp groups promise guaranteed institutional IPO allocations via custom apps showing fake profits, then demand a 20% 'tax release fee' to withdraw.",
+      "initialContact": {
+        "channel": "WhatsApp Group",
+        "message": "[Illustrative Example]\n\"VIP Institutional IPO Group: 100% guaranteed allotment! Transfer to trading pool.\""
+      },
+      "howItWorks": [
+        "Adds victim to a WhatsApp group full of bots bragging about profits.",
+        "Directs deposits into personal/mule accounts through a fake app.",
+        "Shows fabricated huge profits.",
+        "Demands a 20% 'release fee' and freezes withdrawals."
+      ],
+      "whatVictimSees": {
+        "screenTitle": "Fake Trading App (Simulated)",
+        "screenBody": "Fake profit: ₹8,40,000\n\"Pay ₹1,68,000 tax fee to withdraw.\"",
+        "caption": "SEBI-registered brokers NEVER accept deposits via WhatsApp groups."
+      },
+      "psychology": "Greed + fake group testimonials create FOMO.",
+      "redFlags": [
+        "Added without consent to a 'VIP stock/IPO' group.",
+        "Deposits sent to personal/unknown bank accounts."
+      ],
+      "consequences": [
+        "Total loss of deposited capital."
+      ],
+      "prevention": [
+        "Invest only via SEBI-registered brokers; set WhatsApp Groups → My contacts."
+      ],
+      "immediateAction": [
+        "Stop sending any 'release fee'. Call 1930 and file at cybercrime.gov.in."
+      ],
+      "reportingChannels": [
+        {
+          "name": "SEBI Investor Portal",
+          "detail": "Verify registered brokers.",
+          "url": "https://www.sebi.gov.in/"
+        }
+      ]
+    }
   },
   {
     id: "sim-swap-esim-hijack-scam",

@@ -508,7 +508,7 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
         <a href="/scam-alerts.html" class="nav-link${activeNav === "scams" ? " active" : ""}">🚨 Scam Alerts (1930)</a>
         <a href="/ai-realities.html" class="nav-link${activeNav === "realities" ? " active" : ""}">⚡ 22 AI Realities</a>
         <a href="/ai-tools.html" class="nav-link${activeNav === "tools" ? " active" : ""}">🧭 AI Tools (${toolCount})</a>
-        <a href="/newsletter/today.html" class="nav-link">📬 Daily Briefing</a>
+        <a href="#subscribe" class="nav-link" data-open-subscribe>📬 Subscribe</a>
         <button type="button" class="theme-btn" id="theme-toggle-btn" aria-label="Toggle light or dark theme">🌙 Dark</button>
       </nav>
     </div>
@@ -520,6 +520,7 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
       ${breadcrumbs.map((b) => `<span>›</span> ${b.url ? `<a href="${esc(b.url)}">${esc(b.name)}</a>` : `<span>${esc(b.name)}</span>`}`).join(" ")}
     </nav>
     ${mainHtml}
+    <div data-csub-slot></div>
   </main>
 
   <footer>
@@ -555,6 +556,7 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
       });
     })();
   </script>
+  <script src="/js/subscribe.js" defer></script>
 </body>
 </html>`;
 }

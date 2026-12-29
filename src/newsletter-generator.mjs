@@ -567,6 +567,7 @@ Manage preferences or unsubscribe: https://cipherati.com/#newsletter-unsubscribe
       </p>
       <p style="margin:0;">
         Published by <a href="https://cipherati.com/" style="color:#2563eb;text-decoration:none;">Cipherati.com</a> · Sent with explicit consent under the India DPDP Act 2023.<br>
+        <a href="https://cipherati.com/#subscribe" style="color:#047857;font-weight:700;text-decoration:underline;">Subscribe Free</a> &nbsp;·&nbsp;
         <a href="https://cipherati.com/newsletter/today.html" style="color:#6b7280;text-decoration:underline;">View web version</a> &nbsp;·&nbsp;
         <a href="https://cipherati.com/#newsletter-unsubscribe" style="color:#6b7280;text-decoration:underline;">Unsubscribe</a>
       </p>
