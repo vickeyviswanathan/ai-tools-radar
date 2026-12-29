@@ -7124,7 +7124,7 @@
     <a href="./phone-safety.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px;padding:18px 22px;border-radius:16px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-left:5px solid #059669;box-shadow:0 4px 16px rgba(5,150,105,0.10);text-decoration:none;color:#064e3b;transition:border-color 0.15s ease,transform 0.15s ease;">
       <div style="min-width:0;flex:1 1 260px;">
         <div style="font-size:16px;font-weight:800;letter-spacing:-0.015em;color:#064e3b;margin-bottom:3px;">🔒 WhatsApp &amp; Phone Safety Checklist (Android &amp; iPhone)</div>
-        <div style="font-size:13.5px;color:#065f46;line-height:1.45;">Quick 10 (3 min) or full 40-step lockdown — stop auto-download APKs, hide OTPs, lock SIM/UPI &amp; Aadhaar. 100% offline.</div>
+        <div style="font-size:13.5px;color:#065f46;line-height:1.45;">10 essentials (3 min) or all 40 steps — stop auto-download APKs, hide OTPs, and lock SIM/UPI &amp; Aadhaar.</div>
       </div>
       <span style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:#047857;color:#ffffff;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(4,120,87,0.28);">Start 3-min check →</span>
     </a>
@@ -7183,6 +7183,15 @@
           <input type="search" id="scam-q" placeholder="Search scam alerts (e.g. 'e-Challan', 'Digital Arrest', 'FASTag', 'UPI', 'Deepfake', 'Wedding card')..." oninput="onScamSearch(event)" />
           <button type="button" class="search-clear-btn" id="scam-q-clear" aria-label="Clear search" title="Clear search">✕</button>
         </div>
+      </div>
+      <div class="scam-symptom-row" id="scam-symptom-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" role="group" aria-label="What just happened?">
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;margin-right:2px;">What happened?</span>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('digital arrest')">👮 Police / Customs call</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('apk')">📎 .APK / Challan / Invite</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('upi')">💸 Wrong UPI / QR</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('call forward')">📱 *401* / OTP trick</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('whatsapp')">💼 Job / VIP Stock group</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('kyc')">👴 Pension / KYC / Bill</button>
       </div>
       <div class="threat-subtabs" id="scam-subtabs">
         <button type="button" class="threat-tab-btn active" data-cat="all" onclick="selectScamCategory('all', this)">🔥 All Scam Alerts (15)</button>
@@ -7841,8 +7850,8 @@
       </article>
     </div>
     <div id="scam-empty-state" class="threat-empty-state" style="display: none; margin-top: 16px;">
-      <p style="font-size: 15px; color: #fff; margin-bottom: 6px;">No scam alerts match this filter.</p>
-      <p style="font-size: 13px; color: #94a3b8;">Try clearing search or selecting &quot;All Scam Alerts&quot; above.</p>
+      <p style="font-size: 15px; color: var(--text); margin-bottom: 6px;">No scam alerts match this filter.</p>
+      <p style="font-size: 13px; color: var(--text-muted);">Try clearing search or selecting &quot;All Scam Alerts&quot; above.</p>
     </div>
   </section>
 
@@ -9856,14 +9865,14 @@ function handleUnifiedShare(text, toastMsg) {
 }
 
 function shareEmergencyGuide() {
-  const text = `🚨 Cyber Crime Emergency & Reporting Guide\n\n• National Helpline: Dial 1930\n• File e-FIR: https://cybercrime.gov.in\n• Report Spam Calls & Numbers: https://sancharsaathi.gov.in\n\nIf you lose money to online fraud:\n1. Call 1930 within 2 hours to freeze the transaction.\n2. Screenshot transaction UTR numbers, chats & call logs.\n3. Register your complaint on cybercrime.gov.in.\n4. Hand over the complaint acknowledgement to your bank branch.\n\nScam warnings & guides on Cipherati:\n${SITE_URL}#scams`;
+  const text = `🚨 Cyber Crime Emergency & Reporting Guide\n\n• National Helpline: Dial 1930\n• File e-FIR: https://cybercrime.gov.in\n• Report Spam Calls & Numbers: https://sancharsaathi.gov.in\n\nIf you lose money to online fraud:\n1. Call 1930 within 2 hours to freeze the transaction.\n2. Screenshot transaction UTR numbers, chats & call logs.\n3. Register your complaint on cybercrime.gov.in.\n4. Hand over the complaint acknowledgement to your bank branch.\n\nScam warnings & guides on Cipherati:\n${SITE_URL}scam-alerts.html`;
   handleUnifiedShare(text, "Copied emergency reporting guide — ready to paste into WhatsApp!");
 }
 
 function shareScam(id) {
   const item = SCAMS_DATA.find(s => s.id === id);
   if (!item) return;
-  const text = "🚨 " + item.title + "\n\n" + item.scam + "\n\nHow to protect yourself: " + item.protection + "\n\n📌 Verified by: " + item.sourceName + "\n🛡️ More Scam Defense & Cybersecurity News: " + SITE_URL + "#scams";
+  const text = "🚨 " + item.title + "\n\n" + item.scam + "\n\nHow to protect yourself: " + item.protection + "\n\n📌 Verified by: " + item.sourceName + "\n🛡️ More Scam Defense & Cybersecurity News: " + SITE_URL + "scams/" + item.id + ".html";
   handleUnifiedShare(text, "Copied scam warning — ready to paste into WhatsApp!");
 }
 
@@ -9896,6 +9905,17 @@ function selectScamCategory(catId, btnEl) {
     const matchingBtn = document.querySelector(`#scam-subtabs .threat-tab-btn[data-cat="${catId}"]`);
     if (matchingBtn) matchingBtn.classList.add("active");
   }
+  filterScams();
+}
+
+function quickScamFilter(q) {
+  const input = document.getElementById("scam-q");
+  activeScamCategory = "all";
+  document.querySelectorAll("#scam-subtabs .threat-tab-btn").forEach(b => b.classList.remove("active"));
+  const allBtn = document.querySelector('#scam-subtabs .threat-tab-btn[data-cat="all"]');
+  if (allBtn) allBtn.classList.add("active");
+  if (input) input.value = q;
+  scamSearchQ = String(q || "").toLowerCase().trim();
   filterScams();
 }
 

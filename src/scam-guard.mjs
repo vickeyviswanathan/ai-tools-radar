@@ -53,6 +53,21 @@ export function validateAndSanitizeScams(rawScams = SCAMS_DATA) {
   return verified;
 }
 
+export function safetyStepForScam(item) {
+  const hay = `${item.id || ""} ${item.tag || ""} ${item.title || ""} ${item.platform || ""}`.toLowerCase();
+  if (/apk|overlay|accessibility|zip|malware/.test(hay)) return "d1";
+  if (/anydesk|quicksupport|screen.?share|remote/.test(hay)) return "d2";
+  if (/call.?forward|401|ussd/.test(hay)) return "u2";
+  if (/esim|sim.?swap/.test(hay)) return "u1";
+  if (/linked.?device|qr.*whatsapp|boss.?scam/.test(hay)) return "a4";
+  if (/aadhaar|jeevan|pension|rekyc/.test(hay)) return "u4";
+  if (/autopay|card|lounge|refund|tax|insurance/.test(hay)) return "u6";
+  if (/upi|qr|bank|loan|mule/.test(hay)) return "u5";
+  if (/digital.?arrest|deepfake|voice|sextortion|fedex|customs|dot|trai/.test(hay)) return "u8";
+  if (/whatsapp|telegram|ipo|job|review/.test(hay)) return "w6";
+  return "d1";
+}
+
 export function generateScamsHtml(scams) {
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -66,6 +81,7 @@ export function generateScamsHtml(scams) {
     const platformBadgeHtml = item.platform
       ? `<span class="scam-badge scam-badge-platform">${esc(item.platform)}</span>`
       : "";
+    const stepId = safetyStepForScam(item);
 
     return `      <article class="scam-card" data-category="${esc(item.category || 'all')}" id="scam-${esc(item.id)}">
         <div class="scam-top-bar">
@@ -90,14 +106,19 @@ export function generateScamsHtml(scams) {
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">${esc(item.sourceName)}</span>
           </div>
-          <a class="scam-verify-btn" href="${esc(item.actionUrl || item.sourceUrl)}" target="_blank" rel="noopener noreferrer">
-            ${esc(item.actionLinkText || "Verify Advisory ↗")}
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#${stepId}">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="${esc(item.actionUrl || item.sourceUrl)}" target="_blank" rel="noopener noreferrer">
+              ${esc(item.actionLinkText || "Verify Advisory ↗")}
+            </a>
+          </div>
         </div>
       </article>`;
   }).join("\n\n");

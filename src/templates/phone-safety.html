@@ -582,8 +582,8 @@
         <h2 id="sosHeading">Tapped a bad link, APK, or lost money?</h2>
         <ol id="sosList">
           <li>Turn ON <strong>Airplane Mode</strong> immediately to cut data and stop OTP leaks or remote control.</li>
-          <li>Never share any PIN, UPI password, Google/Apple password, or OTP on any call or screen.</li>
-          <li>Call <strong>1930</strong> immediately for financial fraud, freeze your bank/UPI app, and remove suspicious apps.</li>
+          <li><strong>While still in Airplane Mode</strong>, uninstall any suspicious .apk, AnyDesk, or QuickSupport app.</li>
+          <li>Call <strong>1930</strong> and your bank <strong>from another phone</strong> (or only after uninstalling), freeze your UPI app, then dial <strong>##002#</strong>.</li>
         </ol>
         <div class="sos-actions">
           <a class="call-1930" href="tel:1930" id="call1930Btn">Call 1930 (India)</a>
@@ -620,7 +620,7 @@
         back: "← Back", skip: "Skip", seeAll: "See full checklist", listen: "Listen", stop: "Stop",
         share: "Share on WhatsApp", print: "Print list", reset: "Reset",
         sosTitle: "Tapped a bad link, APK, or lost money?",
-        sos: ["Turn ON Airplane Mode immediately to cut data and stop OTP leaks or remote control.", "Never share any PIN, UPI password, Google/Apple password, or OTP on any call or screen.", "Call 1930 immediately for financial fraud, freeze your bank/UPI app, and remove suspicious apps."],
+        sos: ["Turn ON Airplane Mode immediately to cut data and stop OTP leaks or remote control.", "While still in Airplane Mode, uninstall any suspicious .apk, AnyDesk, or QuickSupport app.", "Call 1930 and your bank from another phone (or only after uninstalling), freeze your UPI app, then dial ##002#."],
         limit: "Key limitation: WhatsApp cannot stop someone from sending you a PDF, video, or APK. Turning off auto-download stops automatic downloads only — someone can still tap manually. That is why Phases 3–6 matter just as much.",
         famTitle: "Trusted family contact (stored only on this phone)", save: "Save locally", clear: "Clear",
         foot: "",
@@ -719,7 +719,7 @@
             why: "Removes SMS-only takeover risk and alerts on encryption key changes.",
             m: () => mk("Account", [["Security notifications", "ON", "hi"], ["Passkeys", "Create ›", "hi"]], "Alerts ON + add Passkey", 1) },
           { id: "a3", title: "App lock & optional Chat lock / Secret code", hint: "Biometric lock for WhatsApp & private chats",
-            ap: { generic: ["Settings → Privacy → App lock", "Long-press chat → Lock chat"] }, ip: ["Settings → Privacy → App lock", "Swipe/hold chat → Lock chat"],
+            ap: { generic: ["Settings → Privacy → App lock", "Long-press chat → Lock chat"] }, ip: ["iOS 18: Long-press WhatsApp icon → Require Face ID", "Or WhatsApp → Privacy → App lock"],
             l: ["App lock: Settings → Privacy → App lock → Fingerprint / Face ID ON.", "Chat lock: Long-press a sensitive chat → More / ⋮ → Lock chat (then Locked chats → Settings → Secret code).", "Optional: Privacy → Default message timer (e.g. 90 days) & Read receipts."],
             why: "Second barrier if someone borrows your unlocked phone.",
             m: (ios) => mk("App lock", [[ios ? "Require Face ID" : "Unlock with biometric", "ON", "hi"], ["Automatically lock", "Immediately"]], "Chat lock is on each chat", 1) },
@@ -730,7 +730,7 @@
             m: () => mk("Linked devices", [["Unknown browser", "Log out", "wn"], ["Own laptop only", "Keep", "hi"]], "Remove unfamiliar sessions", 1) },
           { id: "a5", title: "Advanced: all 4 rows incl. Strict account settings", hint: "Block spam, IP relay, link previews & Strict",
             ap: { generic: ["WhatsApp", "Settings", "Privacy", "Advanced"] }, ip: ["WhatsApp", "Settings (or You tab)", "Privacy", "Advanced"],
-            l: ["Block unknown account messages → ON (stops high-volume unknown spam).", "Protect IP address in calls → ON (relays calls; slightly lowers quality).", "Disable link previews → ON (blocks IP inference).", "Strict account settings → Optional for high-risk targets (locks extra settings; reduces call/messaging quality)."],
+            l: ["Block unknown account messages → ON (stops high-volume unknown spam).", "Protect IP address in calls → ON (relays calls; slightly lowers quality).", "Disable link previews → ON (stops scam links from seeing your IP).", "Strict account settings → Optional for high-risk targets (locks extra settings; reduces call/messaging quality)."],
             why: "Strongest built-in WhatsApp anti-abuse controls.",
             m: () => mk("Advanced", [["Block unknown msgs", "ON", "hi"], ["Protect IP in calls", "ON", "hi"], ["Disable link previews", "ON", "hi"], ["Strict account settings", "Optional ›"]], "Top 3 ON · Strict = high-risk", 1) },
           { id: "a6", title: "End-to-end encrypted chat backup", hint: "Write down your key BEFORE enabling", opt: true,
@@ -759,7 +759,7 @@
               vivo: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"]
             },
             ip: ["iOS blocks APKs by default", "Settings", "Privacy & Security", "Lockdown Mode (optional)"],
-            ap_p: "Turn OFF unknown app installs for WhatsApp, Chrome, File Manager, Telegram, and all browsers. OnePlus OxygenOS calls this 'Installation sources'. Samsung adds 'Auto Blocker'.", ip_p: "iPhone blocks sideloaded APK files natively. For journalists or high-risk targets only, Settings → Privacy & Security → Lockdown Mode adds maximum defense.",
+            ap_p: "Turn OFF unknown app installs for WhatsApp, Chrome, File Manager, Telegram, and all browsers. OnePlus OxygenOS calls this 'Installation sources'. Samsung adds 'Auto Blocker'.", ip_p: "iPhone blocks Android APK files automatically. For journalists or high-risk targets only, Settings → Privacy & Security → Lockdown Mode adds maximum defense.",
             why: "Stops fake .apk files received on WhatsApp from installing.",
             m: (ios, b) => ios
               ? act("iPhone App Safety", [["Sideloaded APKs", "Blocked by iOS", "good"], ["Lockdown Mode", "High-risk only"]])
@@ -787,6 +787,7 @@
             },
             ip: ["Settings", "Privacy & Security", "Safety Check"],
             ap_l: ["Check 4 separate spots (use Settings search!): (1) Permission manager (SMS/Mic/Camera), (2) Device & app notifications (reads OTPs!), (3) Device admin apps, (4) Accessibility → Downloaded apps.", "Scroll All apps top-to-bottom and uninstall any blank-icon or nameless app."], ip_l: ["Turn Allow Apps to Request to Track OFF under Privacy & Security → Tracking.", "Run Settings → Privacy & Security → Safety Check to review people and apps with access."],
+            warn: "Scam red flag (Android 13–15): NEVER tap 'Allow restricted settings' in App info when asked on a call — scammers use it to switch on Accessibility & steal OTPs.",
             why: "Hidden spyware abuses Accessibility & Notification Access to steal OTPs.",
             m: (ios) => ios ? mk("Safety Check", [["Manage Sharing & Access", "Review ›", "hi"], ["Emergency Reset", "If needed"]], "Audit shared apps & people") : act("Audit 4 Android Spots", [["Permission manager", "SMS / Mic", "bad"], ["Device & app notifications", "Reads OTPs", "bad"], ["Device admin apps", "Revoke unknown", "bad"], ["Accessibility apps", "Remove unknown", "bad"]]) },
           { id: "d5", title: "Kill browser site-notification spam & pop-ups", hint: "Stops fake '4 viruses detected!' Chrome alerts",
@@ -836,7 +837,7 @@
             },
             ip: ["Passwords app → Security", "Settings → General → AutoFill & Passwords"],
             p: "Confirm Autofill uses only a trusted manager (Google, Apple Passwords, Bitwarden, or 1Password). Check for leaked or reused banking/email passwords and change them.",
-            why: "Stops credential-stuffing attacks from old data breaches.",
+            why: "Stops scammers from trying leaked passwords from other sites.",
             m: () => act("Password Hygiene", [["Autofill provider", "Trusted only", "good"], ["Leaked / reused logins", "Rotate now", "bad"]]) },
           { id: "n3", title: "App Store / Play Store purchase lock & subscriptions", hint: "Require biometric for every purchase",
             ap: { generic: ["Play Store", "Profile", "Settings", "Authentication"] }, ip: ["Settings → Face ID & Passcode → iTunes & App Store", "Settings → Your Name → Subscriptions"],
@@ -988,7 +989,7 @@
       } catch { return {}; }
     };
 
-    const QUICK_IDS = new Set(["w1","w2","w3","a1","a4","a5","d1","d2","t1","u5"]);
+    const QUICK_IDS = new Set(["w2","w3","a1","a4","a5","d1","d2","t1","u2","u5"]);
     const def = { plat: "android", brand: "generic", lang: "en", large: false, done: {}, openPhase: "p1", expanded: "w1", mode: "wizard", track: "quick", wIdx: 0, famName: "", famPhone: "" };
     let state = (() => {
       try {
@@ -1008,7 +1009,7 @@
       stopSpeech();
       const ios = state.plat === "ios"; const txt = [it.title, getP(it, ios), ...(getL(it, ios) || []), it.why].filter(Boolean).join(". ");
       const u = new SpeechSynthesisUtterance(txt);
-      u.lang = state.lang === "en" ? "en-IN" : state.lang;
+      u.lang = "en-IN";
       speakingId = it.id;
       btn.textContent = `⏹ ${c.stop}`;
       u.onend = () => { speakingId = null; btn.textContent = `🔊 ${c.listen}`; };
@@ -1323,6 +1324,24 @@
       save(); render(); toast("Checklist reset");
     });
 
+    const applyHash = () => {
+      const h = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+      if (!h) return;
+      if (h === "sos") { sosOverlay.classList.add("open"); return; }
+      const allFlat = PHASES.flatMap((ph, pi) => ph.items.map((it) => ({ ph, pi, it })));
+      const idx = allFlat.findIndex((x) => x.it.id === h);
+      if (idx === -1) return;
+      state.mode = "wizard";
+      state.track = QUICK_IDS.has(h) ? state.track : "all";
+      const list = state.track === "all" ? allFlat : allFlat.filter((x) => QUICK_IDS.has(x.it.id));
+      const li = list.findIndex((x) => x.it.id === h);
+      if (li !== -1) state.wIdx = li;
+      state.openPhase = allFlat[idx].ph.id;
+      state.expanded = h;
+      save();
+    };
+    applyHash();
+    window.addEventListener("hashchange", () => { applyHash(); render(); });
     render();
   })();
   </script>

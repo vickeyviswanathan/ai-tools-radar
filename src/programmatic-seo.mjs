@@ -1053,7 +1053,7 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
 
     const faqItems = [
       {
-        q: `How does "${scam.title}" (${scam.tag}) work?`,
+        q: `How does ${scam.title.replace(/"/g, "")} work?`,
         a: `Vector (${scam.platform}): ${scam.scam}`
       },
       {
@@ -1118,6 +1118,7 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
         </div>
         <div class="cta-row">
           <a href="${esc(scam.actionUrl || scam.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${esc(scam.actionLinkText || "Verify Official Government Portal ↗")}</a>
+          <a href="/phone-safety.html#${(/apk|overlay|zip|malware/i.test(scam.id + scam.tag) ? "d1" : /screen|anydesk|remote/i.test(scam.id + scam.tag) ? "d2" : /forward|401|ussd/i.test(scam.id + scam.tag) ? "u2" : /esim|sim/i.test(scam.id + scam.tag) ? "u1" : /aadhaar|pension|kyc/i.test(scam.id + scam.tag) ? "u4" : /upi|qr|bank|loan/i.test(scam.id + scam.tag) ? "u5" : "u8")}" class="btn-secondary">🔒 Block this on your phone →</a>
           <a href="https://wa.me/?text=${encodeURIComponent(`🚨 *Cyber Scam Alert: ${scam.title}*\n\n*⚠️ The Trap:*\n${scam.scam}\n\n*✅ How to Stay Safe:*\n${scam.protection}\n\n*📞 Helpline:* Dial *1930* | Report: cybercrime.gov.in\n*🔗 Full Playbook:*\nhttps://cipherati.com/${canonicalPath}`)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📲 Share on WhatsApp</a>
           <button type="button" class="btn-secondary" data-copy-alert="${esc(`🚨 *Cyber Scam Alert: ${scam.title}*\n\n*⚠️ The Trap:*\n${scam.scam}\n\n*✅ How to Stay Safe:*\n${scam.protection}\n\n*📞 Helpline:* Dial *1930* | Report: cybercrime.gov.in\n*🔗 Full Playbook:*\nhttps://cipherati.com/${canonicalPath}`)}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.copyAlert).then(()=>{const t=this.textContent;this.textContent='✓ Alert Copied!';setTimeout(()=>this.textContent=t,2000)})">📋 Copy Alert</button>
           <a href="/poster.html" class="btn-secondary">🖨️ 1-Page Office Poster</a>

@@ -1272,15 +1272,20 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    width: 100%;
     padding: 8px 11px;
+    border: 0;
     border-radius: 9px;
+    background: transparent;
     cursor: pointer;
+    font: inherit;
     font-size: 12.5px;
     color: var(--text);
+    text-align: left;
     text-decoration: none;
     transition: background 0.12s;
   }
-  .omnibox-hit:hover { background: var(--accent-soft); }
+  .omnibox-hit:hover, .omnibox-hit:focus-visible { background: var(--accent-soft); outline: none; }
   .omnibox-hit-pill {
     font-size: 10px;
     font-weight: 800;
@@ -1665,6 +1670,7 @@
   }
   .newsletter-input {
     flex: 1;
+    min-width: 0;
     padding: 9px 12px;
     border-radius: 9px;
     border: 1px solid var(--line-strong);
@@ -1864,15 +1870,24 @@
     }
     .app-sidebar.open { transform: translateX(0); }
     .sidebar-close-btn { display: inline-flex; align-items: center; justify-content: center; }
-    .mobile-menu-btn { display: inline-flex; }
-    .mobile-brand-group { display: flex; }
+    .mobile-menu-btn { display: inline-flex; min-width: 38px; min-height: 38px; }
+    .mobile-brand-group { display: flex; min-width: 0; gap: 6px; }
+    .mobile-brand-btn { min-height: 36px; }
     .mobile-bottom-nav { display: grid; }
-    .view-toggle { display: flex; }
-    header.top-portal-bar { padding: 10px 12px; width: 100%; max-width: 100%; }
-    .top-command-row { gap: 8px; }
+    .view-toggle { display: none; }
+    header.top-portal-bar { padding: 8px 10px; width: 100%; max-width: 100%; }
+    .top-command-row { gap: 6px; min-width: 0; }
+    .global-omnibox-wrap { flex: 1 1 0; min-width: 0 !important; }
+    .top-actions-right { gap: 6px; flex-shrink: 0; }
+    .top-pill-btn { padding: 7px 9px; font-size: 11.5px; min-height: 36px; }
+    #theme-toggle-label, #push-toggle-label { display: none; }
     .workspace-body { padding: 12px 12px 84px; width: 100%; max-width: 100%; overflow-x: hidden; }
     .omnibox-kbd, .visitor-pill, .top-pill-btn.hide-mobile { display: none; }
-    .global-omnibox-input { padding: 9px 12px 9px 36px !important; font-size: 15px; }
+    .global-omnibox-input { padding: 9px 10px 9px 32px !important; font-size: 15px; width: 100%; }
+    .newsletter-card { padding: 14px; gap: 12px; }
+    .newsletter-card-left, .newsletter-card-right { min-width: 0; width: 100%; max-width: 100%; flex: 1 1 100%; }
+    .newsletter-input-group { flex-direction: column; width: 100%; }
+    .newsletter-input, .newsletter-btn { width: 100%; min-height: 40px; }
     .portal-hero-grid { display: flex; flex-direction: column; gap: 12px; width: 100%; }
     .hero-blue-banner { padding: 18px 16px; border-radius: 16px; width: 100%; }
     .hero-blue-banner h1 { font-size: 20px; line-height: 1.25; }
@@ -1901,6 +1916,14 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
       width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
   /* ==========================================================================
@@ -2026,6 +2049,10 @@
           <span>🚨 Scam Alerts</span>
           <span class="side-nav-pill" id="side-scams-count">38</span>
         </a>
+        <a href="./ai-agent-skills.html" class="side-nav-btn" id="side-tab-skills">
+          <span>🧩 AI Agent Skills</span>
+          <span class="side-nav-pill">4</span>
+        </a>
       </nav>
     </div>
 
@@ -2066,7 +2093,7 @@
 
         <div class="global-omnibox-wrap" style="position:relative;">
           <span class="global-omnibox-icon">🔍</span>
-          <input type="search" id="global-omnibox" class="global-omnibox-input" placeholder="Search AI tools, AI realities, cybersecurity news, or scam alerts..." oninput="handleOmniboxInput(this.value)" onfocus="handleOmniboxInput(this.value)" />
+          <input type="search" id="global-omnibox" class="global-omnibox-input" aria-label="Search AI tools, AI realities, cybersecurity news, or scam alerts" placeholder="Search AI tools, AI realities, cybersecurity news, or scam alerts..." oninput="handleOmniboxInput(this.value)" onfocus="handleOmniboxInput(this.value)" />
           <span class="omnibox-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
           <div class="omnibox-dropdown" id="omnibox-dropdown"></div>
         </div>
@@ -2132,6 +2159,14 @@
       <span class="reality-count-pill" id="scam-count-badge">Showing all 38 scam alerts</span>
     </div>
 
+    <a href="./phone-safety.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px;padding:18px 22px;border-radius:16px;background:#ecfdf5;border:1.5px solid #6ee7b7;border-left:5px solid #059669;box-shadow:0 4px 16px rgba(5,150,105,0.10);text-decoration:none;color:#064e3b;transition:border-color 0.15s ease,transform 0.15s ease;">
+      <div style="min-width:0;flex:1 1 260px;">
+        <div style="font-size:16px;font-weight:800;letter-spacing:-0.015em;color:#064e3b;margin-bottom:3px;">🔒 WhatsApp &amp; Phone Safety Checklist (Android &amp; iPhone)</div>
+        <div style="font-size:13.5px;color:#065f46;line-height:1.45;">10 essentials (3 min) or all 40 steps — stop auto-download APKs, hide OTPs, and lock SIM/UPI &amp; Aadhaar.</div>
+      </div>
+      <span style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:#047857;color:#ffffff;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(4,120,87,0.28);">Start 3-min check →</span>
+    </a>
+
         <!-- Emergency Reporting & Action Deck -->
     <div class="scam-emergency-box">
       <div class="scam-emergency-header">
@@ -2191,8 +2226,17 @@
           <button type="button" class="search-clear-btn" id="scam-q-clear" aria-label="Clear search" title="Clear search">✕</button>
         </div>
       </div>
+      <div class="scam-symptom-row" id="scam-symptom-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" role="group" aria-label="What just happened?">
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;margin-right:2px;">What happened?</span>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('digital arrest')">👮 Police / Customs call</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('apk')">📎 .APK / Challan / Invite</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('upi')">💸 Wrong UPI / QR</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('call forward')">📱 *401* / OTP trick</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('whatsapp')">💼 Job / VIP Stock group</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('kyc')">👴 Pension / KYC / Bill</button>
+      </div>
       <div class="threat-subtabs" id="scam-subtabs">
-        <button type="button" class="threat-tab-btn active" data-cat="all" onclick="selectScamCategory('all', this)">🔥 All Scam Alerts (15)</button>
+        <button type="button" class="threat-tab-btn active" data-cat="all" onclick="selectScamCategory('all', this)">🔥 All Scam Alerts (38)</button>
         <button type="button" class="threat-tab-btn" data-cat="messaging" onclick="selectScamCategory('messaging', this)">📱 WhatsApp &amp; Phone (12)</button>
         <button type="button" class="threat-tab-btn" data-cat="banking" onclick="selectScamCategory('banking', this)">💳 UPI &amp; Bank Frauds (16)</button>
         <button type="button" class="threat-tab-btn" data-cat="apk-malware" onclick="selectScamCategory('apk-malware', this)">🤖 APK Malware (4)</button>
@@ -2224,14 +2268,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C &amp; PM Mann Ki Baat Cyber Alert</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            National Cyber Helpline: 1930 ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u8">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              National Cyber Helpline: 1930 ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2258,14 +2307,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C (Ministry of Home Affairs) Cyber Alert</span>
           </div>
-          <a class="scam-verify-btn" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener noreferrer">
-            Official Portal: echallan.parivahan.gov.in ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener noreferrer">
+              Official Portal: echallan.parivahan.gov.in ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2292,14 +2346,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">CERT-In Cyber Security Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
-            CERT-In Advisory Desk ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
+              CERT-In Advisory Desk ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2326,14 +2385,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">Reserve Bank of India (RBI Sachet Advisory)</span>
           </div>
-          <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
-            RBI Sachet Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u5">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
+              RBI Sachet Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2360,14 +2424,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">NPCI &amp; National Cyber Crime Reporting Portal</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">
-            NPCI Official Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u5">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">
+              NPCI Official Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2394,14 +2463,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">DoT (Department of Telecommunications) / Sanchar Saathi</span>
           </div>
-          <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
-            Sanchar Saathi Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
+              Sanchar Saathi Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2428,14 +2502,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">NPCI &amp; Cyber Crime Coordination Centre</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">
-            NPCI Official Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">
+              NPCI Official Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2462,14 +2541,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">CERT-In AI Threat Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cert-in.org.in/" target="_blank" rel="noopener noreferrer">
-            CERT-In Advisory Desk ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u8">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cert-in.org.in/" target="_blank" rel="noopener noreferrer">
+              CERT-In Advisory Desk ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2496,14 +2580,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">Ministry of Power &amp; I4C Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            National Cyber Helpline: 1930 ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d2">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              National Cyber Helpline: 1930 ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2530,14 +2619,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">Indian Cyber Crime Coordination Centre (I4C)</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            I4C Cybercrime Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#w6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              I4C Cybercrime Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2564,14 +2658,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">DoT &amp; Sanchar Saathi Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
-            Sanchar Saathi Official Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u8">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
+              Sanchar Saathi Official Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2598,14 +2697,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C &amp; Narcotics Control Bureau (NCB) Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            National Cyber Helpline: 1930 ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u8">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              National Cyber Helpline: 1930 ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2632,14 +2736,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C National Cybercrime Threat Analytics Unit (NCTAU)</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            I4C Cybercrime Advisory ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u8">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              I4C Cybercrime Advisory ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2666,14 +2775,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">Reserve Bank of India (RBI Sachet Advisory)</span>
           </div>
-          <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
-            RBI Sachet Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d2">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
+              RBI Sachet Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2700,14 +2814,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C Corporate Threat Advisory &amp; CERT-In</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
-            CERT-In Advisory Desk ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
+              CERT-In Advisory Desk ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2734,14 +2853,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">Ministry of Personnel, Public Grievances and Pensions &amp; I4C</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            National Cyber Helpline: 1930 ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u4">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              National Cyber Helpline: 1930 ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2768,14 +2892,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">CERT-In Financial Phishing Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
-            CERT-In Advisory Desk ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
+              CERT-In Advisory Desk ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2802,14 +2931,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">India Post &amp; PIB Fact Check</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.indiapost.gov.in/" target="_blank" rel="noopener noreferrer">
-            Official India Post Tracking ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.indiapost.gov.in/" target="_blank" rel="noopener noreferrer">
+              Official India Post Tracking ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2836,14 +2970,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">Securities and Exchange Board of India (SEBI)</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer">
-            SEBI Investor Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#w6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer">
+              SEBI Investor Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2870,14 +3009,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">DoT Sanchar Saathi &amp; RBI Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
-            DoT Sanchar Saathi Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
+              DoT Sanchar Saathi Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2904,14 +3048,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">CERT-In &amp; I4C Cyber Dost Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
-            CERT-In Official Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#a4">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
+              CERT-In Official Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2938,14 +3087,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">NPCI &amp; RBI Digital Payment Safety</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">
-            NPCI Official Safety Info ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer">
+              NPCI Official Safety Info ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -2972,14 +3126,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">RBI Sachet &amp; I4C Cybercrime Portal</span>
           </div>
-          <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
-            Verify Lenders on RBI Sachet ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u5">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
+              Verify Lenders on RBI Sachet ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3006,14 +3165,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C &amp; State Cyber Police Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            Report at Cybercrime.gov.in ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u8">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              Report at Cybercrime.gov.in ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3040,14 +3204,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C &amp; SEBI Investor Alert</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer">
-            Verify SEBI Intermediaries ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.sebi.gov.in/" target="_blank" rel="noopener noreferrer">
+              Verify SEBI Intermediaries ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3074,14 +3243,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">RBI Kehta Hai &amp; CERT-In</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">
-            RBI Consumer Guidance ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d2">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">
+              RBI Consumer Guidance ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3108,14 +3282,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C &amp; PIB Fact Check</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            Report Fake Jobs on 1930 ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#w6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              Report Fake Jobs on 1930 ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3142,14 +3321,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">RBI &amp; I4C Anti-Mule Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">
-            RBI Safe Banking Advisory ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u5">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">
+              RBI Safe Banking Advisory ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3176,14 +3360,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">UIDAI, Income Tax &amp; CERT-In</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            Report Phishing on Cybercrime ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u4">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              Report Phishing on Cybercrime ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3210,14 +3399,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">IRDAI &amp; RBI Sachet Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
-            Report on RBI Sachet ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sachet.rbi.org.in/" target="_blank" rel="noopener noreferrer">
+              Report on RBI Sachet ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3244,14 +3438,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C National Cybercrime Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            Official Free 1930 Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              Official Free 1930 Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3278,14 +3477,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C &amp; PIB Cyber Security Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            Report Corporate Fraud: 1930 ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#a4">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              Report Corporate Fraud: 1930 ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3312,14 +3516,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">CERT-In &amp; RBI Digital Payment Safety</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
-            CERT-In Security Advisories ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#d1">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.cert-in.org.in/" target="_blank" rel="noopener noreferrer">
+              CERT-In Security Advisories ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3346,14 +3555,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">MHA &amp; I4C Overseas Employment Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            Verify on MEA / Report I4C ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#w6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              Verify on MEA / Report I4C ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3380,14 +3594,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">RBI Kehta Hai &amp; CERT-In</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">
-            RBI Safe Banking Advisory ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u4">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">
+              RBI Safe Banking Advisory ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3414,14 +3633,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">DoT Sanchar Saathi &amp; I4C Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
-            DoT Sanchar Saathi Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u2">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener noreferrer">
+              DoT Sanchar Saathi Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3448,14 +3672,19 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">Income Tax Dept &amp; CERT-In</span>
           </div>
-          <a class="scam-verify-btn" href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer">
-            Official e-Filing Portal ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u6">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer">
+              Official e-Filing Portal ↗
+            </a>
+          </div>
         </div>
       </article>
 
@@ -3482,20 +3711,25 @@
           </div>
         </div>
 
-        <div class="scam-footer-row">
+        <div class="scam-footer-row" style="flex-wrap:wrap;gap:8px;">
           <div class="scam-source-pill">
             <span class="scam-source-icon">🏛️</span>
             <span class="scam-source-name">I4C &amp; State Cyber Police Advisory</span>
           </div>
-          <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
-            Report Booking Fraud: 1930 ↗
-          </a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="scam-verify-btn" style="background:#ecfdf5;color:#065f46;border-color:#6ee7b7;" href="./phone-safety.html#u5">
+              🔒 Block on phone →
+            </a>
+            <a class="scam-verify-btn" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+              Report Booking Fraud: 1930 ↗
+            </a>
+          </div>
         </div>
       </article>
     </div>
     <div id="scam-empty-state" class="threat-empty-state" style="display: none; margin-top: 16px;">
-      <p style="font-size: 15px; color: #fff; margin-bottom: 6px;">No scam alerts match this filter.</p>
-      <p style="font-size: 13px; color: #94a3b8;">Try clearing search or selecting &quot;All Scam Alerts&quot; above.</p>
+      <p style="font-size: 15px; color: var(--text); margin-bottom: 6px;">No scam alerts match this filter.</p>
+      <p style="font-size: 13px; color: var(--text-muted);">Try clearing search or selecting &quot;All Scam Alerts&quot; above.</p>
     </div>
   </section>
 
@@ -3508,7 +3742,7 @@
     </main>
 
 <!-- Morning Briefing Preview Modal -->
-<div class="briefing-modal-overlay" id="briefing-modal" style="display:none;" onclick="closeBriefingModal(event)">
+<div class="briefing-modal-overlay" id="briefing-modal" role="dialog" aria-modal="true" aria-labelledby="briefing-modal-date" style="display:none;" onclick="closeBriefingModal(event)">
   <div class="briefing-modal-dialog" onclick="event.stopPropagation()">
     <div class="briefing-modal-header">
       <div>
@@ -3539,8 +3773,10 @@
       <a href="./ai-tools.html">AI Developer Tools Directory</a> •
       <a href="./ai-realities.html">AI Realities in Production</a> •
       <a href="./ai-agent-playbook.html">How to Work With AI Agents</a> •
+      <a href="./ai-agent-skills.html">AI Agent Skills</a> •
       <a href="./cybersecurity-news.html">Cybersecurity News</a> •
       <a href="./scam-alerts.html">Scam Alerts (1930 Helpline)</a> •
+      <a href="./phone-safety.html">WhatsApp &amp; Phone Safety Checklist</a> •
       <a href="/scam-defense/upi-fraud-what-to-do/">UPI Fraud Guide</a> •
       <a href="/scam-defense/digital-arrest-scam-india/">Digital Arrest Guide</a> •
       <a href="/scam-defense/report-scam-call-india/">Report a Scam Call</a> •
@@ -4416,10 +4652,10 @@ function handleOmniboxInput(val) {
 
   const escAttr = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   dd.innerHTML = hits.map(h => `
-    <div class="omnibox-hit" onclick="selectOmniboxHit('${escAttr(h.type)}', '${escAttr(h.id)}')">
+    <button type="button" class="omnibox-hit" onclick="selectOmniboxHit('${escAttr(h.type)}', '${escAttr(h.id)}')">
       <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;">${escAttr(h.label)}</span>
       <span class="omnibox-hit-pill">${escAttr(h.pill)}</span>
-    </div>
+    </button>
   `).join("");
   dd.classList.add("open");
 }
@@ -4484,10 +4720,10 @@ function renderHeroNewsTicker(threats) {
     const rawTag = (item.sourceName || item.impactBadge || "News").replace(/\.com$/i, "").trim();
     const shortTag = rawTag.length > 16 ? rawTag.slice(0, 15) + "…" : rawTag;
     return `
-      <div class="hero-news-item" onclick="jumpToThreatStory('${escHtml(item.id)}')" title="Click to view story in Cyber News">
+      <button type="button" class="hero-news-item" style="width:100%;text-align:left;font:inherit;" onclick="jumpToThreatStory('${escHtml(item.id)}')" title="Click to view story in Cyber News">
         <span class="hero-news-item-title">${escHtml(item.title)}</span>
         <span class="hero-news-tag">${escHtml(shortTag)}</span>
-      </div>
+      </button>
     `;
   }).join("");
 }
@@ -5513,14 +5749,14 @@ function handleUnifiedShare(text, toastMsg) {
 }
 
 function shareEmergencyGuide() {
-  const text = `🚨 Cyber Crime Emergency & Reporting Guide\n\n• National Helpline: Dial 1930\n• File e-FIR: https://cybercrime.gov.in\n• Report Spam Calls & Numbers: https://sancharsaathi.gov.in\n\nIf you lose money to online fraud:\n1. Call 1930 within 2 hours to freeze the transaction.\n2. Screenshot transaction UTR numbers, chats & call logs.\n3. Register your complaint on cybercrime.gov.in.\n4. Hand over the complaint acknowledgement to your bank branch.\n\nScam warnings & guides on Cipherati:\n${SITE_URL}#scams`;
+  const text = `🚨 Cyber Crime Emergency & Reporting Guide\n\n• National Helpline: Dial 1930\n• File e-FIR: https://cybercrime.gov.in\n• Report Spam Calls & Numbers: https://sancharsaathi.gov.in\n\nIf you lose money to online fraud:\n1. Call 1930 within 2 hours to freeze the transaction.\n2. Screenshot transaction UTR numbers, chats & call logs.\n3. Register your complaint on cybercrime.gov.in.\n4. Hand over the complaint acknowledgement to your bank branch.\n\nScam warnings & guides on Cipherati:\n${SITE_URL}scam-alerts.html`;
   handleUnifiedShare(text, "Copied emergency reporting guide — ready to paste into WhatsApp!");
 }
 
 function shareScam(id) {
   const item = SCAMS_DATA.find(s => s.id === id);
   if (!item) return;
-  const text = "🚨 " + item.title + "\n\n" + item.scam + "\n\nHow to protect yourself: " + item.protection + "\n\n📌 Verified by: " + item.sourceName + "\n🛡️ More Scam Defense & Cybersecurity News: " + SITE_URL + "#scams";
+  const text = "🚨 " + item.title + "\n\n" + item.scam + "\n\nHow to protect yourself: " + item.protection + "\n\n📌 Verified by: " + item.sourceName + "\n🛡️ More Scam Defense & Cybersecurity News: " + SITE_URL + "scams/" + item.id + ".html";
   handleUnifiedShare(text, "Copied scam warning — ready to paste into WhatsApp!");
 }
 
@@ -5553,6 +5789,17 @@ function selectScamCategory(catId, btnEl) {
     const matchingBtn = document.querySelector(`#scam-subtabs .threat-tab-btn[data-cat="${catId}"]`);
     if (matchingBtn) matchingBtn.classList.add("active");
   }
+  filterScams();
+}
+
+function quickScamFilter(q) {
+  const input = document.getElementById("scam-q");
+  activeScamCategory = "all";
+  document.querySelectorAll("#scam-subtabs .threat-tab-btn").forEach(b => b.classList.remove("active"));
+  const allBtn = document.querySelector('#scam-subtabs .threat-tab-btn[data-cat="all"]');
+  if (allBtn) allBtn.classList.add("active");
+  if (input) input.value = q;
+  scamSearchQ = String(q || "").toLowerCase().trim();
   filterScams();
 }
 
@@ -5662,7 +5909,7 @@ try {
 } catch(e) {}
 
 // --- Cipherati Morning Intelligence Briefing & Newsletter Logic ---
-let BRIEFING_DATA = {"date":"2026-12-03","dateFormatted":"Thu, Dec 3, 2026","leadThreat":{"id":"live-crypto-heists-7095156285","category":"crypto-heists","severity":"high","impactBadge":"📰 Security Report","title":"Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss","sourceName":"Coin Gabbar","sourceUrl":"https://news.google.com/rss/articles/CBMikAFBVV95cUxNdlU2TjhtaTR3YUNjMFlseFFKU2owRmdMUE5CUjdZQUxPb1FjdDE5ZHRVdVl4ekxnd3hLMWJEZHJ6d1p5YlRNR2NSTHhPV0hGV1JqX2tWXzJGZVRHV0F2NHRRMWtxNF9fbUtsTUQ4NWcyWkZ1NHpLTk5zVkdyc0FQZmNYaHJlMENoU3JqWnhhZDI?oc=5","provenanceBadge":"⛓️ Crypto & Web3","badgeType":"onchain","ref":"Coin Gabbar","date":"2026-11-24","pubDate":"Tue, 24 Nov 2026 05:50:00 GMT","timestamp":1795499400000,"timeAgo":"just now","entities":"Crypto & Digital Assets","incident":"","rootCause":"Primary source reporting.","consequence":"Read reporting on Coin Gabbar.","synthesizedContext":"Primary source reporting."},"quickHits":[{"id":"live-india-bfsi-270610537","category":"india-bfsi","severity":"medium","impactBadge":"📰 Security Report","title":"AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush","sourceName":"Business Standard","sourceUrl":"https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQXNub25wTmtvUEp6b0VOaDB5bEJ2LUY3ckhwVUxSRGc4R1YwX2twRk9jb3A5MUZDdFo0MmM3WTJQRFM1WmdVMl9jTEZqR3ByOVpXWmN2QTh2Qm5TSVVfenZrV1Jjb25RYUl4N0lDaUJaa19lX1F5bTVsWHZDcDdydVBxaVo4VmFobnZOSnpvNDVjZFgxSThPcm9mSFByOERsZTlud1ItVjV0bXpDQk1vc3NKdzF2MnAwSXowZHdySEF0b1dHU1RZUmFac0d0VUhiTFh2VXRFRdIB3AFBVV95cUxQVlZiQ2g3MkVKNkxkampZTEpHbkR2Vm11VFI0WWJ1cW9nbHpJMzJSdWRFVmtMZV84eWNfOXNXcWdyNVhPSDZRS29MQUV4OFdWQ2VKSlkwR0k1M2tHLVZTb2dWS2U3ZlFiTnZoUHROdVgzYThhUGRiSXZKdjgyZFpQVlpPbGpHbl8xS3h4NHRqdnlkdU8zYzRTWktSWU1zZ1BXbFlQN2RDMzVZd2dOZkswLXNXQVpJazJXd3NtbzZwaGkwd3B4eF93ZUtHNnFVX2p2VmFCNTdWNmJ1bV8z?oc=5","provenanceBadge":"🤖 AI & Cloud","badgeType":"regulatory","ref":"Business Standard","date":"2026-11-24","pubDate":"Tue, 24 Nov 2026 05:20:40 GMT","timestamp":1795497640000,"timeAgo":"just now","entities":"AI & Cloud Security","incident":"Key updates: RBI discusses with NBFCs, HFCs the need to strengthen cybersecurity, manage IT risks and fair practices better; RBI Guv meets UCB Leaders; Stresses Cybersecurity, Prudent Lending.","rootCause":"Primary source reporting.","consequence":"Read reporting on Business Standard."},{"id":"live-global-ransomware-10613144074","category":"global-ransomware","severity":"medium","impactBadge":"⚠️ Active Incident","title":"Law firm K&L Gates notifies clients, state authorities about data security breach","sourceName":"Reuters","sourceUrl":"https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ1J3cU9Tb2tIcUVKczU5TzBaek5FM1FHaWhjbmt2d1FaTzdsSVNzOGl4VEh5NFVFX2pFOXJNTVBHTkhUUEYxZTVNMGdWQmtLWG9GZkVaMVh5ZGxGM0dwbm5NN014aWV2TGJuOWp1YnpBNFBwNWRxemhndGFoYzFneVVzS0ZJTUxlRWZocjZaNGlYTXV0aTUtYVZMR3NLOHJNWllSZG1oV2ZvVm50Y0FOTklhSVZyb2VrYmhCT1VHdWRxeG9yWmlpeGZ6d3Q?oc=5","provenanceBadge":"📰 Reuters","badgeType":"statutory","ref":"Reuters","date":"2026-11-24","pubDate":"Tue, 24 Nov 2026 04:07:40 GMT","timestamp":1795493260000,"timeAgo":"2 hours ago","entities":"Enterprise & Critical Infrastructure","incident":"Key updates: SBI has told the stock exchanges about its data breach, but not the customers whose data was leaked; After cyberattack, SBI is hiring AI experts at salaries up to ₹1.6 crore - People Matters.","rootCause":"Primary source reporting.","consequence":"Read reporting on Reuters."},{"id":"live-global-ransomware-4672510794","category":"global-ransomware","severity":"high","impactBadge":"⚠️ Active Incident","title":"US probes Iran, Russia link after 50 vessels face cyberattack: Report","sourceName":"The Times of India","sourceUrl":"https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaGJ3a01sNnJ0SXVGZkFuM295aE5JcmRtYUZVRGJBWnpwcG5PUVdaTVRRYnpxLXhobThBNHhPaFVQZEFCRTk3WjRxdFlGd21Ta2hfU3hNRVpUY21PYU9OcklMRTlrU3JRMVFwQUlOc3lFeUZtUGg5bWk3R0hDNko3RlJDeFV5V2RkUy1PbmRWeDRNU0lTdEpEa1hTZ1d4b2RESUlQN0R4WFpENmJPWHZxRVN2Z1NDZkJSM0d1V0RoRjRES21CbFMzaWU2T1g4SXZxMEhTRlUwUDVSbEVrTU14YtIB5gFBVV95cUxORms1Ym1NQzZ6a0tJY3Y1T2tOQlR5Q0RYZ2RVVHhFM1AyczZ6VGhyU0c3SUFSRWYyQkZ1X1RrQUFQalM4QUo2ZkRiYi1CV1NIVXZyWDlvNWxzc2hGdFBGNFN3dWItb3ZQSlJXX3NJc3JwZVgxWGU3TXBpdHZCZzA5bWh1MWNyZmtzaXJrc19mb0taa3dWcVEtcEhRMGwya1BFdGdmVXZhOUtiYjRoTjVaVHdmX0xieUc1VEpsMUpzckM0N3RYQ1NIaVVBcGZVeEUxdlp2NG9rd2xhRlhMamhtaFpjN2tsZw?oc=5","provenanceBadge":"🌐 Cyber Desk","badgeType":"statutory","ref":"The Times of India","date":"2026-11-24","pubDate":"Tue, 24 Nov 2026 02:47:00 GMT","timestamp":1795488420000,"timeAgo":"3 hours ago","entities":"Enterprise & Critical Infrastructure","incident":"Key updates: World hockey governing body hit by cyberattack after Russia exclusion.","rootCause":"Primary source reporting.","consequence":"Read reporting on The Times of India."}],"topScam":{"id":"fake-google-maps-hotel-booking-scam","category":"transport","platform":"Google Maps / WhatsApp / UPI","tag":"Booking Advance Fraud","severity":"high","title":"The Fake Google Maps / Hotel & Resort Booking Advance Scam","scam":"Fraudsters exploit 'Suggest an edit' on Google Maps or create lookalike listings for popular hotels, resorts, homestays, and clinics—replacing the real phone number with their own. When travellers call to book a room or pay a refundable security deposit, scammers collect UPI advances into mule accounts or send fake 'refund' QR codes.","protection":"Never trust a phone number on Google Maps alone for advance UPI payments to personal accounts. Cross-check the hotel's official website or book through verified OTAs, and never pay a UPI 'booking advance' to an individual's personal UPI handle.","sourceName":"I4C & State Cyber Police Advisory","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-12-03","actionLinkText":"Report Booking Fraud: 1930 ↗","actionUrl":"https://cybercrime.gov.in/","playbook":{"overview":"Tourist-season and weekend travel bookings have become a prime target for phone-number hijacking on Google Maps and local directories. Scammers monitor popular hill-station resorts, spiritual dharamshalas, and homestays, swap the listed phone number, answer calls pretending to be the front desk, and collect 50–100% advance payments via WhatsApp QR codes.","initialContact":{"channel":"Phone Call from Google Maps Listing + WhatsApp","message":"[Illustrative Educational Example]\n\"Welcome to [Resort Name] Reception! Yes, 2 deluxe rooms are available for this weekend at ₹4,500/night. Send 50% advance (₹4,500) on this WhatsApp UPI QR right now to lock your booking—only 1 room left!\""},"howItWorks":["Listing hijack: Fraudsters either edit an unverified Google Maps business phone number or create a duplicate listing with 'Booking Desk' in the name.","Urgency pitch: When you call, they quote a slightly discounted rate and warn that rooms are selling out within 15 minutes.","Personal UPI collection: They send a polished PDF tariff card on WhatsApp and a QR code linked to a personal savings account or unrelated merchant.","Double-dip refund trap: After you pay ₹4,500, they either block you—or claim 'your booking failed, scan this refund QR and enter your UPI PIN to get ₹4,500 back', stealing even more."],"whatVictimSees":{"screenTitle":"WhatsApp Booking Confirmation & UPI Prompt (Simulated Educational Example)","screenBody":"WhatsApp Business Profile: \"[Resort Name] Official Booking\"\nUPI Payee Name shown in GPay/PhonePe: \"SURESH KUMAR\" (Personal Account, NOT the Hotel's Business Name!)\n\nMessage: \"Send ₹4,500 advance + ₹2,000 refundable gate-pass deposit.\"","caption":"A major red flag is when the UPI payee name shows an unrelated individual rather than the hotel or resort's registered business name."},"psychology":"Vacation excitement and scarcity ('last room available at weekend discount') override normal payment verification.","redFlags":["A hotel or resort asking for UPI transfers to an individual's personal name instead of the property's registered business account.","Pressure to pay immediately within 10–15 minutes to avoid losing a discounted room.","Sending a QR code to 'refund' a failed booking deposit."],"consequences":["Loss of booking advance and arriving at the property to find no reservation exists.","Secondary loss if tricked into scanning a fake 'refund' QR/collect request."],"prevention":["Cross-verify the property's phone number on its official website or established booking platforms before calling.","Always check the verified recipient name in your UPI app—never transfer hotel advances to random personal names.","Prefer credit cards or verified booking platforms with escrow/dispute protection for advance stays."],"immediateAction":["Stop all further transfers—never scan a 'refund' QR code or approve a collect request.","Take screenshots of the Google Maps listing, WhatsApp chats, fake booking receipt, and UPI UTR number.","Dial 1930 within the Golden Hour and file a complaint at cybercrime.gov.in.","Report the hijacked phone number on Google Maps via 'Suggest an edit' so other travellers are protected."],"reportingChannels":[{"name":"National Cyber Crime Helpline 1930 & Portal","detail":"Dial 1930 immediately with the UPI UTR number to freeze the scammer's account.","url":"https://cybercrime.gov.in/"},{"name":"DoT Sanchar Saathi (Chakshu)","detail":"Report the scammer's phone number used on the fake listing.","url":"https://sancharsaathi.gov.in/"}]}},"featuredTool":{"id":373,"name":"firecrawl","tagline":"Supercharge your AI agents with data from the web and beyond. Building the library for superintelligence. 🔥","url":"https://firecrawl.dev/","emoji":null,"category":"Research & Data","why_it_matters":null,"launched_at":1713214949,"score":11.943988567626446,"signals":["github:196933.0"],"rank":196933,"velocity":0,"isRising":false,"isNew2026":false,"slug":"firecrawl"},"realityPick":{"id":22,"title":"The \"Multi-Agent ROI Hallucination\"","category":"Cost & Tokens","symptoms":["uncontrolled token burn","15 dollar ticket cost","infinite agent reasoning loops","negative operational roi","executive","c-suite"],"myth":"Deploying autonomous multi-agent swarms will run complex customer operations 24/7 at near-zero marginal cost.","reality":"Unconstrained recursive reasoning loops burn tokens non-linearly. A single complex ticket can consume $8–$25 in chained API calls with a 15–20% failure/loop rate—costing more than human operational staff with zero predictability.","fix":"Implement hard token spend budgets, semantic response caching, loop-depth limits, and deterministic rule engines for standard workflows. Never invoke autonomous LLM reasoning where deterministic code can solve the problem.","impact":"Operating expenses spiral out of control while autonomous agents deliver hallucinated and inconsistent resolutions.","tools":[{"name":"LiteLLM","url":"https://github.com/BerriAI/litellm"},{"name":"Qdrant","url":"https://github.com/qdrant/qdrant"}]}};
+let BRIEFING_DATA = {"date":"2026-12-29","dateFormatted":"Tue, Dec 29, 2026","leadThreat":{"id":"live-global-ransomware-9567335255","category":"global-ransomware","severity":"medium","impactBadge":"📰 Security Report","title":"Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems","sourceName":"The Hacker News","sourceUrl":"https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html","provenanceBadge":"🛡️ The Hacker News","badgeType":"statutory","ref":"The Hacker News","date":"2026-12-03","pubDate":"Thu, 03 Dec 2026 05:44:47 GMT","timestamp":1796276687000,"timeAgo":"just now","entities":"Enterprise & Critical Infrastructure","incident":"","rootCause":"Primary source reporting.","consequence":"Read reporting on The Hacker News.","synthesizedContext":"Confirmed by The Hacker News; security teams across Enterprise & Critical Infrastructure should assess exposure, review access controls, and monitor vendor advisories."},"quickHits":[{"id":"live-india-bfsi-4734716995","category":"india-bfsi","severity":"medium","impactBadge":"🏦 Financial Incident","title":"​Google Launches AI Security Features in India to Curb Fake Calls and Cyber Fraud","sourceName":"The 420.in","sourceUrl":"https://news.google.com/rss/articles/CBMioAFBVV95cUxOVmdybVU4dUlIT3pXR19neHRBOUpDQm1PZFd5LVV4dGFXU2c1Uk9vc0xkUDlVazhFRDk2cDhDRnZEWi1rU0JQRlJWdml0UVZxQy01OF9NTmNpZEVsdkZ4UWk2M1FkUVBXM0l5TUpncTE5ZmcycDI0RmJrX0MyVzhYSFlzYXMtTS0ybEs1REtob2R5Mk93NmVIdEpQTXJpWWF2?oc=5","provenanceBadge":"🤖 AI & Cloud","badgeType":"regulatory","ref":"The 420.in","date":"2026-12-03","pubDate":"Thu, 03 Dec 2026 01:43:04 GMT","timestamp":1796262184000,"timeAgo":"4 hours ago","entities":"AI & Cloud Security","incident":"","rootCause":"Primary source reporting.","consequence":"Read reporting on The 420.in."},{"id":"live-india-bfsi-7994373864","category":"india-bfsi","severity":"medium","impactBadge":"⚠️ Active Incident","title":"SEBI warns investors on foreign securities after data breach By Investing.com","sourceName":"Investing.com","sourceUrl":"https://news.google.com/rss/articles/CBMivwFBVV95cUxPTXB4ai03cmFSNEttY3lkTkRhaFpNNEpSUVpjUGtRQnZzc242QmFwaWxxZmFza25COHg5cVlHQnpBRXhKVGNneDZmczd0V3dhZEtzSmptRHp5cy1jYnVna3NKYXdnTlNHQTAxbVlvQkdKNHYtU2hOM0Q2bzU0cjBYYVRkNnQ3czRnYVhEQXU5VjRTeXFickxpcExMeDJsQUxIcE9qU1VDa2d2LV9xREp0NlNNUFUwdDNma2taeEtwNA?oc=5","provenanceBadge":"🏦 Banking & Finance","badgeType":"regulatory","ref":"Investing.com","date":"2026-12-02","pubDate":"Wed, 02 Dec 2026 16:23:57 GMT","timestamp":1796228637000,"timeAgo":"13 hours ago","entities":"Banking & Financial Services","incident":"","rootCause":"Primary source reporting.","consequence":"Read reporting on Investing.com."},{"id":"live-india-bfsi-2116490849","category":"india-bfsi","severity":"medium","impactBadge":"🏦 Financial Incident","title":"SBI told to refund Rs 69,000 after cyber fraud in 2020, Ghaziabad consumer commission says banks must pro","sourceName":"The Times of India","sourceUrl":"https://news.google.com/rss/articles/CBMi_wJBVV95cUxQZTgwLXFCVzJHQVlKZUMtNlJjQ2k1Q2p6SkwtVWxNOG9KRTJWdXNvaGtuMkFvakpPVHBNYi1hQV9YbmlhSG91OVdDNUQycGZ6SEdvam9UdFBnSGdmYWEwRUJXZzVrV2loNHhMQ2FScHBDRkdTajJFWkVSdWdWM3hrQzZGZDdVTmx0NUJVSnNOVmdBRlV5TEVWamltejFaSjM1Q0VQZnd2LUpubEJSY1NfYzJwYWhIQUxlamNZdUZyd2ZRVk1KbFI5NVRNYlpDeHpfcDdFX2FudElTUVo4N3hBYWhBc0YzYzhpekRKSTNWU1lRVUx3Qld6bTNGRDR1TXpvUVFRS0V5NWgtWk5fSzJmUGpPSGc0OGw0YkFMa0pYRWpwdkx3aEw3aGs1VTBkMmh0emNua2hTM2xmeGhsSHJHLWY0Z3puclFMV1hUVF9YVHE4azNZclE0VnFOUHdoUEkzV2Z2SWFTSVA0YUFxRUlFaG43UnFqRV9VLXVBamlUc9IBhANBVV95cUxOOVlfdTlHNWRtTUhtNnV1dElLSEJjcUtKZG1sV3hxVU5LWXlZLW9mOHY3QU9QazQtVkxaUkZTNFBqOE5Cci1mOWw2Z2tLdnhzc0pGTG1mdGhramRkYTQ0WUM4OVV1a3owQWVfLU1jMEZpLTFjdnJMT3JkcXlwOUhFRnFqd3pKdXRYQ09qMEphTEl1RDJPb01xWV9GdEdvUVlId1RNZXZEVGd1VHduNWlnakI4V3J0Wk1EZHVOaEY5Ylp6aGFhSXhFMmRtUUE4VWVYMnRvN2xRSHJ0OW13WlhXZFpUV1A5M1ZzeWpoZDh4QVhkcXpoNHMxdmJwUUJHOEVFSmpkdGRnTXctYWZvRjN0MXpyLV9BQ29aa2w0VzNINFY5RHJvdnNRS0pGUTBGX1hXR25MdzNEek00N2gtVjMyRTAwV2VpbXRxUkFhUVRZbTJqVDQzU2RCV2J5UGpmLUY5YkV6Y21ZSVQxdTlRNWhuQmJzRElKbXZzN0d0OXN4S21xdHFS?oc=5","provenanceBadge":"🏦 Banking & Finance","badgeType":"regulatory","ref":"The Times of India","date":"2026-12-02","pubDate":"Wed, 02 Dec 2026 15:05:00 GMT","timestamp":1796223900000,"timeAgo":"14 hours ago","entities":"Banking & Financial Services","incident":"Key updates: State Bank of India reports cyberattack involving nearly 3,900 customer records; After cyberattack, SBI is hiring AI experts at salaries up to ₹1.6 crore - People Matters.","rootCause":"Primary source reporting.","consequence":"Read reporting on The Times of India."}],"topScam":null,"featuredTool":{"id":789,"name":"CosyVoice","tagline":"Multi-lingual large voice generation model, providing inference, training and deployment full-stack ability.","url":"https://github.com/FunAudioLLM/CosyVoice","emoji":null,"category":"Audio & Voice","why_it_matters":null,"launched_at":1719975562,"score":0,"signals":["github:24193.0"],"rank":24193,"velocity":0,"isRising":false,"isNew2026":false,"slug":"cosyvoice"},"realityPick":null};
 
 async function loadBriefingData() {
   if (BRIEFING_DATA) return BRIEFING_DATA;
@@ -5683,7 +5930,16 @@ function handleNewsletterSubmit(e) {
   const modalFb = document.getElementById("modal-newsletter-feedback");
   const email = (input && input.value ? input.value : "").trim().toLowerCase();
   const strictEmailRe = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) return;
+  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) {
+    const activeFb = (formInput && formInput.id === "modal-newsletter-email" && modalFb) ? modalFb : fb;
+    if (activeFb) {
+      activeFb.style.display = "block";
+      activeFb.style.color = "var(--red, #b91c1c)";
+      activeFb.textContent = "Please enter a valid email address (for example, name@company.com).";
+    }
+    if (input) input.focus();
+    return;
+  }
 
   // Rate-limit / cooldown guard (max 1 submit per 30 seconds + deduplicate same email)
   try {
@@ -5848,7 +6104,7 @@ async function openNewsletterPreview() {
       <p style="font-size:13px;color:var(--text-secondary);margin:0 0 8px;">${esc(data.featuredTool.tagline)}</p>` : ""}
       ${data.realityPick ? `
       <div style="background:var(--card);border:1px solid var(--green-border);border-radius:6px;padding:8px 10px;font-size:12.5px;color:var(--green-text);">
-        <strong>⚡ Reality Check (#${data.realityPick.id}: ${esc(data.realityPick.title)}):</strong> ${esc(data.realityPick.fix)}
+        <strong>⚡ Reality Check (#${esc(data.realityPick.id)}: ${esc(data.realityPick.title)}):</strong> ${esc(data.realityPick.fix)}
       </div>` : ""}
     </div>` : ""}
 
@@ -5874,6 +6130,12 @@ function closeBriefingModal(e) {
   const modal = document.getElementById("briefing-modal");
   if (modal) modal.style.display = "none";
 }
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    const modal = document.getElementById("briefing-modal");
+    if (modal && modal.style.display !== "none") closeBriefingModal();
+  }
+});
 
 function openUnsubscribeModal() {
   const modal = document.getElementById("briefing-modal");
@@ -5906,7 +6168,16 @@ function handleNewsletterUnsubscribe(e) {
   const fb = document.getElementById("unsubscribe-feedback");
   const email = (input && input.value ? input.value : "").trim().toLowerCase();
   const strictEmailRe = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) return;
+  if (!email || email.length > 254 || !strictEmailRe.test(email) || /^[=+\-@\t\r]/.test(email)) {
+    const activeFb = (formInput && formInput.id === "modal-newsletter-email" && modalFb) ? modalFb : fb;
+    if (activeFb) {
+      activeFb.style.display = "block";
+      activeFb.style.color = "var(--red, #b91c1c)";
+      activeFb.textContent = "Please enter a valid email address (for example, name@company.com).";
+    }
+    if (input) input.focus();
+    return;
+  }
 
   try {
     const subs = JSON.parse(localStorage.getItem("cipherati_subscribers") || "[]");

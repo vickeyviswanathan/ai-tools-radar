@@ -496,9 +496,14 @@ function updateScamsInHtml(scams) {
     acc[c] = (acc[c] || 0) + 1;
     return acc;
   }, {});
-  html = html.replace(/(<button[^>]*data-cat="all"[^>]*>[^<]*?)\(\d+\)(<\/button>)/, `$1(${scams.length})$2`);
-  for (const cat of ["messaging", "banking", "apk-malware", "transport"]) {
-    html = html.replace(new RegExp(`(<button[^>]*data-cat="${cat}"[^>]*>[^<]*?)\\(\\d+\\)(<\\/button>)`), `$1(${catCounts[cat] || 0})$2`);
+  const subtabsMatch = html.match(/(<div class="threat-subtabs" id="scam-subtabs">)([\s\S]*?)(<\/div>)/);
+  if (subtabsMatch) {
+    let sub = subtabsMatch[2];
+    sub = sub.replace(/(<button[^>]*data-cat="all"[^>]*>[^<]*?)\(\d+\)(<\/button>)/, `$1(${scams.length})$2`);
+    for (const cat of ["messaging", "banking", "apk-malware", "transport"]) {
+      sub = sub.replace(new RegExp(`(<button[^>]*data-cat="${cat}"[^>]*>[^<]*?)\\(\\d+\\)(<\\/button>)`), `$1(${catCounts[cat] || 0})$2`);
+    }
+    html = html.replace(subtabsMatch[0], `${subtabsMatch[1]}${sub}${subtabsMatch[3]}`);
   }
   const compactScams = scams.map(({ playbook, ...rest }) => rest);
   html = html.replace(/let SCAMS_DATA = \[[\s\S]*?\];/, `let SCAMS_DATA = ${JSON.stringify(compactScams).replace(/</g, "\\u003c")};`);
