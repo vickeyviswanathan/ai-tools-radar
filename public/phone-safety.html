@@ -102,6 +102,10 @@
       cursor: pointer; min-height: 34px; white-space: nowrap;
     }
     .sos-pill:hover { background: #fee2e2; }
+    .top-scams { display: none; font-size: 0.8rem; font-weight: 700; color: var(--ink); text-decoration: none; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line, #e5e7eb); white-space: nowrap; }
+    .top-scams:hover { background: var(--surface-2, #f3f4f6); }
+    @media (min-width: 700px) { .top-scams { display: inline-block; } }
+    .scams-next { display: inline-block; margin-top: 12px; text-decoration: none; }
 
     .rail { position: sticky; top: 58px; z-index: 39; height: 3px; background: #f1f1f4; }
     .rail-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.3s ease; }
@@ -501,6 +505,7 @@
         </select>
         <button id="fontBtn" class="top-font" type="button" aria-pressed="false" title="Larger text">A+</button>
         <button id="topShareBtn" class="top-share" type="button" aria-label="Share guide">Share</button>
+        <a id="topScams" class="top-scams" href="./scam-alerts.html">Scam alerts</a>
         <button id="sosJump" class="sos-pill" type="button">1930 SOS</button>
       </div>
     </div>
@@ -570,7 +575,7 @@
       <span id="privFoot" hidden></span>
       <div class="footer-links">
         <a href="./">Home</a>
-        <a href="./scam-alerts.html">Scam Alerts</a>
+        <a href="./scam-alerts.html">See the 38 latest India scam alerts →</a>
         <a href="./cybersecurity-news.html">Cybersecurity News</a>
         <a href="./ai-agent-playbook.html">AI Agent Playbook</a>
       </div>
@@ -1294,7 +1299,7 @@
       if (isWiz) {
         if (done === total) {
           const upgradeBtn = (isQuick || isId) ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Do all 42 steps →</button>` : "";
-          wizBox.innerHTML = `<div class="wiz-done"><h2>${isQuick ? "10 essentials done ✓" : (isId ? "Identity audit done ✓" : `All ${total} protections complete ✓`)}</h2><p>${isQuick ? "You've covered the most common scams. Ready for the remaining steps?" : `Your ${ios ? "iPhone" : "Android"} and WhatsApp are fully hardened.`}</p>${upgradeBtn}<button id="wizReview" class="primary-btn" type="button">${c.seeAll}</button></div>`;
+          wizBox.innerHTML = `<div class="wiz-done"><h2>${isQuick ? "10 essentials done ✓" : (isId ? "Identity audit done ✓" : `All ${total} protections complete ✓`)}</h2><p>${isQuick ? "You've covered the most common scams. Ready for the remaining steps?" : `Your ${ios ? "iPhone" : "Android"} and WhatsApp are fully hardened.`}</p>${upgradeBtn}<button id="wizReview" class="primary-btn" type="button">${c.seeAll}</button><br><a class="primary-btn green scams-next" href="./scam-alerts.html">See scams to watch for →</a></div>`;
           const up = document.getElementById("wizUpgrade");
           if (up) up.addEventListener("click", () => { state.track = "all"; state.wIdx = 0; save(); render(); });
           document.getElementById("wizReview").addEventListener("click", () => { state.mode = "list"; save(); render(); });
