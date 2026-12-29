@@ -1491,10 +1491,6 @@
         window.open(`https://wa.me/?text=${encodeURIComponent(fullMsg)}`, "_blank", "noopener,noreferrer");
       }
     });
-      } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`, "_blank", "noopener,noreferrer");
-      }
-    });
     document.getElementById("printBtn").addEventListener("click", () => window.print());
     document.getElementById("modeWizard").addEventListener("click", () => { stopSpeech(); state.mode = "wizard"; save(); render(); });
     document.getElementById("modeList").addEventListener("click", () => { stopSpeech(); state.mode = "list"; save(); render(); });
