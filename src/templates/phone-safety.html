@@ -330,6 +330,44 @@
     .sv.red { color: var(--danger); }
     .stip { background: #111; color: #fff; font-size: 8.4px; font-weight: 600; padding: 5px 8px; border-radius: 8px; text-align: center; }
 
+    /* Honest Visual Cards: Type B (Dialer/SMS) & Type C (Action / Official Portal) */
+    .vcard {
+      width: 236px; margin: 0 auto; border-radius: 16px; border: 1px solid var(--line);
+      background: #fafafa; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      direction: ltr;
+    }
+    .vcard.dial { background: #f8fafc; border-color: #cbd5e1; }
+    .vcard-head {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--ink-3); display: flex; align-items: center; gap: 6px;
+    }
+    .vcard-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .vcard-list li {
+      font-size: 0.8rem; font-weight: 600; color: var(--ink);
+      background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .vcard-list li.bad { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+    .vcard-list li.good { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    .vcard-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--ink);
+      background: var(--ink); color: #fff; font-size: 0.78rem; font-weight: 700; text-decoration: none;
+    }
+    .vcard-btn.sec { background: #fff; color: var(--ink); border-color: var(--line); }
+    .vcard-btn.warn { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .search-chip {
+      display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px;
+      padding: 4px 10px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe;
+      color: #1e40af; font-size: 0.78rem; font-weight: 600; direction: ltr;
+    }
+    .guard-note {
+      margin: 0 0 10px; padding: 9px 12px; border-radius: 10px;
+      background: var(--warn-soft); border: 1px solid #fcd34d; color: #78350f;
+      font-size: 0.82rem; font-weight: 500; line-height: 1.42;
+    }
+    .guard-note strong { color: #92400e; }
+
     .limit {
       margin-top: 22px; padding: 14px 16px; border-radius: 14px;
       background: var(--warn-soft); border: 1px solid #fcd34d; font-size: 0.87rem;
@@ -471,12 +509,12 @@
         <div id="brandPicker" style="display:flex;align-items:center;gap:6px;">
           <label for="brandSelect" id="lblBrand">Brand:</label>
           <select id="brandSelect">
+            <option value="generic">Pixel / Stock / Motorola</option>
             <option value="oneplus">OnePlus (OxygenOS — Nord CE 4, etc.)</option>
             <option value="oppo">OPPO / Realme (ColorOS)</option>
             <option value="samsung">Samsung (One UI)</option>
             <option value="xiaomi">Xiaomi / Redmi / POCO</option>
             <option value="vivo">Vivo / iQOO (FuntouchOS)</option>
-            <option value="generic">Pixel / Stock / Motorola</option>
             <option value="other">Other Android</option>
           </select>
         </div>
@@ -593,9 +631,12 @@
       ur: { h1: "6 مراحل میں اپنا پورا فون محفوظ بنائیں۔", lead: "WhatsApp، Android، iPhone، SIM، UPI اور Aadhaar کی 40 حفاظتی جانچ۔", wiz: "وزارڈ", list: "فہرست", brand: "Android:", doneNext: "مکمل — اگلا →", next: "اگلا →", uncheck: "ہٹائیں", markDone: "مکمل", doneTag: "مکمل ✓", back: "← پیچھے", skip: "چھوڑیں", seeAll: "مکمل فہرست", listen: "سنیں", stop: "روکیں", share: "WhatsApp پر شیئر", print: "پرنٹ", reset: "ری سیٹ", sosTitle: "غلط لنک پر ٹیپ ہو گیا؟", sos: ["فوراً Airplane Mode آن کریں۔", "PIN، UPI، OTP نہ دیں۔", "فوراً 1930 پر کال کریں۔"], limit: "حد: WhatsApp کسی کو فائل بھیجنے سے مکمل طور پر نہیں روک سکتا۔", famTitle: "قابل اعتماد رابطہ", save: "محفوظ کریں", clear: "صاف", foot: "100% نجی۔", pt: ["WhatsApp: پرائیویسی", "WhatsApp: اکاؤنٹ لاک", "فون: میلویئر تحفظ", "اکاؤنٹس اور نیٹ ورک", "چوری اور لاک اسکرین", "SIM، UPI اور Aadhaar"] }
     };
 
-    // Reusable phone preview builder -> guarantees 40/40 crisp mockups!
+    // 3 Honest Visual Card Types (zero fake Settings toggles for habits/websites):
+    // Type A: mk(...)   -> Real single OS/app Settings screen preview
+    // Type B: dial(...) -> Real dialer / SMS shortcut card with tappable tel:/sms: links
+    // Type C: act(...)  -> Verified action / rule / official-portal card
     const mk = (t, rows, tip, wa = 0) => ({
-      t, wa,
+      kind: "screen", t, wa,
       b: `<div class="sg">${rows.map(([label, val, cls = ""]) => {
         const ctrl = val === "ON" ? `<span class="sw on"></span>`
           : val === "OFF" ? `<span class="sw"></span>`
@@ -603,128 +644,136 @@
         return `<div class="sr${cls ? " " + cls : ""}"><span>${label}</span>${ctrl}</div>`;
       }).join("")}</div><div class="stip">${tip}</div>`
     });
+    const dial = (title, items, btns = []) => ({ kind: "dial", title, items, btns });
+    const act = (title, items, links = []) => ({ kind: "act", title, items, links });
 
     const PHASES = [
       {
         id: "p1", sub: "Privacy checkup, auto-download, Links & screen-share rule · ~2 min",
         items: [
           { id: "w1", title: "Run built-in Privacy checkup", hint: "Fastest 60-second sweep inside WhatsApp",
-            ap: { generic: ["WhatsApp", "⋮", "Settings", "Privacy", "Start checkup"] }, ip: ["WhatsApp", "You", "Privacy", "Start checkup"],
+            ap: { generic: ["WhatsApp", "⋮", "Settings", "Privacy", "Privacy checkup"] }, ip: ["WhatsApp", "Settings (or You tab)", "Privacy", "Privacy checkup"],
             l: ["Choose who can contact you", "Control your personal info", "Add more privacy to your chats", "Add more protection to your account"],
             why: "Official guided checkup inside WhatsApp.",
             m: () => mk("Privacy checkup", [["Who can contact you", "›", "hi"], ["Control personal info", "›", "hi"], ["More chat privacy", "›", "hi"], ["Account protection", "›", "hi"]], "Complete all 4 sections", 1) },
           { id: "w2", title: "Turn off media auto-download", hint: "Mobile data, Wi-Fi & Roaming → all OFF / Never",
-            ap: { generic: ["WhatsApp", "Settings", "Storage and data", "Media auto-download"] }, ip: ["WhatsApp", "You", "Storage and Data", "Media Auto-Download"],
+            ap: { generic: ["WhatsApp", "Settings", "Storage and data", "Media auto-download"] }, ip: ["WhatsApp", "Settings (or You tab)", "Storage and Data", "Media Auto-Download"],
             l: ["Android: untick Photos, Audio, Videos & Documents on Data, Wi-Fi & Roaming.", "iPhone: set Photos, Audio, Video & Documents to Never."],
             why: "Stops scam PDFs, videos, and APKs from downloading automatically.",
-            m: (ios) => mk("Auto-Download", [["Photos", ios ? "Never" : "OFF", "hi"], ["Audio", ios ? "Never" : "OFF"], ["Videos", ios ? "Never" : "OFF"], ["Documents (PDF, APK)", ios ? "Never" : "OFF", "hi"]], "All 4 off on every network", 1) },
+            m: (ios) => mk("Media auto-download", [["Photos", ios ? "Never" : "OFF", "hi"], ["Audio", ios ? "Never" : "OFF"], ["Videos", ios ? "Never" : "OFF"], ["Documents (PDF, APK)", ios ? "Never" : "OFF", "hi"]], "All 4 off on every network", 1) },
           { id: "w3", title: "Lock personal info, Links & silence unknown callers", hint: "Visibility → My contacts · Unknown calls → Silence",
-            ap: { generic: ["WhatsApp", "Settings", "Privacy"] }, ip: ["WhatsApp", "You", "Privacy"],
+            ap: { generic: ["WhatsApp", "Settings", "Privacy"] }, ip: ["WhatsApp", "Settings (or You tab)", "Privacy"],
             table: [["Last seen & Online", "My contacts / Same as last seen"], ["Profile photo, About, Status", "My contacts"], ["Links (if shown)", "My contacts"], ["Groups", "My contacts"], ["Calls", "Silence unknown callers"], ["Live location", "Stop unnecessary sharing"]],
             why: "Cuts spam group adds, profile scraping, and unknown scam calls.",
             m: () => mk("Privacy", [["Last seen & online", "Contacts", "hi"], ["Photo / About / Links", "Contacts"], ["Groups", "Contacts"], ["Silence unknown callers", "ON", "hi"]], "Hide info + silence unknowns", 1) },
           { id: "w4", title: "Keep WhatsApp media out of Gallery / Photos", hint: "Media visibility / Save to Photos → OFF",
-            ap: { generic: ["WhatsApp", "Settings", "Chats", "Media visibility → OFF"] }, ip: ["WhatsApp", "You", "Chats", "Save to Photos → OFF"],
+            ap: { generic: ["WhatsApp", "Settings", "Chats", "Media visibility → OFF"] }, ip: ["WhatsApp", "Settings (or You tab)", "Chats", "Save to Photos → OFF"],
             p: "Stops newly downloaded WhatsApp files from appearing in your camera roll. Existing photos stay safe.",
             why: "Keeps storage clean and avoids accidental forwarding.",
             m: (ios) => mk("Chats", [[ios ? "Save to Photos" : "Media visibility", "OFF", "hi"], ["Keep chats archived", "OFF"]], "Switch OFF", 1) },
           { id: "w5", title: "Enable Advanced chat privacy & Meta AI rule", hint: "Limits export, auto-download & AI sharing",
-            ap: { generic: ["WhatsApp", "Open chat", "Tap name", "Advanced chat privacy → ON"] }, ip: ["WhatsApp", "Open chat", "Tap name", "Advanced Chat Privacy → ON"],
-            p: "Turn ON for banking, ID, medical, and close family chats. Never paste Aadhaar, PAN, OTPs, or bank statements into Meta AI chats.",
-            why: "Keeps sensitive messages inside that chat.",
-            m: () => mk("Chat Info", [["Advanced chat privacy", "ON", "hi"], ["Chat lock", "ON"]], "Enable on sensitive chats", 1) },
+            ap: { generic: ["WhatsApp", "Open chat", "Tap name", "Advanced chat privacy → ON"] }, ip: ["WhatsApp", "Open chat", "Tap name", "Advanced chat privacy (or Restricted chat)"],
+            p: "Turn ON for banking, ID, medical, and close family chats (update WhatsApp if not yet visible). Never paste Aadhaar, PAN, OTPs, or bank statements into Meta AI chats.",
+            why: "Blocks chat export and keeps sensitive messages inside that chat.",
+            m: () => mk("Chat info", [["Advanced chat privacy", "ON", "hi"], ["Chat lock", "ON"]], "Enable on sensitive chats", 1) },
           { id: "w6", title: "Screen-share & spam-group rule", hint: "Never share your screen on an unknown video call",
             ap: { generic: ["WhatsApp call habit", "Exit & Report spam groups"] }, ip: ["WhatsApp call habit", "Exit & Report spam groups"],
             l: ["Never tap Screen Share on an unsolicited bank, courier, or police video call (scammers read live OTP banners).", "Use Exit & Report without clicking links in unsolicited 'VIP stock' or 'task job' groups."],
             why: "Stops the #1 live OTP-theft trick on WhatsApp video calls.",
-            m: () => mk("Call Safety", [["Screen Share (unknown)", "NEVER", "wn"], ["VIP stock / job groups", "Report", "hi"]], "Never share screen for OTPs", 1) }
+            m: () => act("WhatsApp Call Rule", [["Screen Share (unknown call)", "NEVER", "bad"], ["VIP stock / task job groups", "Exit & Report", "good"], ["Meta AI chats", "No IDs / OTPs", "bad"]]) }
         ]
       },
       {
         id: "p2", sub: "2FA, Passkeys, Strict settings, backup & other apps · ~2 min",
         items: [
-          { id: "a1", title: "Two-step verification + recovery email", hint: "6-digit PIN — never share it",
-            ap: { generic: ["WhatsApp", "Settings", "Account", "Two-step verification"] }, ip: ["WhatsApp", "You", "Account", "Two-Step Verification"],
-            p: "Enable a 6-digit PIN and verify a recovery email you control. Never share this PIN or any 6-digit SMS registration code.",
+          { id: "a1", title: "Recovery email first, then Two-step verification", hint: "Email first prevents 7-day PIN lockout",
+            ap: { generic: ["WhatsApp", "Settings", "Account", "Email address → Two-step verification"] }, ip: ["WhatsApp", "Settings (or You tab)", "Account", "Email address → Two-step verification"],
+            l: ["Step 1: Add & verify a recovery email you control (Account → Email address).", "Step 2: Turn on Two-step verification with a 6-digit PIN you will remember.", "Never share this PIN or any 6-digit SMS registration code with anyone."],
+            warn: "Avoid lockout: Verify your recovery email BEFORE setting a 2-Step PIN. Forgetting a PIN with no email causes a 7-day WhatsApp lockout.",
             why: "Stops hijack even if someone steals your SMS OTP.",
-            m: () => mk("2-Step Verification", [["PIN protection", "ON", "hi"], ["Recovery email", "Verified", "hi"]], "Never share your 6-digit PIN", 1) },
+            m: () => mk("Account", [["1. Email address", "Verify first", "hi"], ["2. Two-step verification", "Set PIN", "hi"]], "Email FIRST, then 6-digit PIN", 1) },
           { id: "a2", title: "Passkeys & Security notifications", hint: "Biometric sign-in + key-change alerts",
-            ap: { generic: ["WhatsApp", "Settings", "Account"] }, ip: ["WhatsApp", "You", "Account"],
-            l: ["Security notifications → ON", "Passkeys → Create with fingerprint / Face ID", "Email address → Confirm verified"],
-            why: "Removes SMS-only takeover risk and alerts on key changes.",
-            m: () => mk("Account", [["Security notifications", "ON", "hi"], ["Passkeys", "Active", "hi"], ["Email address", "Verified"]], "Turn alerts ON + add Passkey", 1) },
-          { id: "a3", title: "App lock, Chat lock & Secret code", hint: "Biometric lock for WhatsApp & private chats",
-            ap: { generic: ["WhatsApp", "Settings", "Privacy", "App lock"] }, ip: ["WhatsApp", "You", "Privacy", "App Lock"],
-            l: ["Enable Fingerprint / Face ID app lock.", "Optional: Lock sensitive chats and hide them with a Secret Code.", "Optional: Default message timer (90 days) & Read receipts OFF."],
+            ap: { generic: ["WhatsApp", "Settings", "Account", "Passkeys / Security notifications"] }, ip: ["WhatsApp", "Settings (or You tab)", "Account", "Passkeys / Security notifications"],
+            l: ["Security notifications → Show security notifications ON.", "Passkeys → Create a passkey using fingerprint or Face ID."],
+            why: "Removes SMS-only takeover risk and alerts on encryption key changes.",
+            m: () => mk("Account", [["Security notifications", "ON", "hi"], ["Passkeys", "Create ›", "hi"]], "Alerts ON + add Passkey", 1) },
+          { id: "a3", title: "App lock & optional Chat lock / Secret code", hint: "Biometric lock for WhatsApp & private chats",
+            ap: { generic: ["Settings → Privacy → App lock", "Long-press chat → Lock chat"] }, ip: ["Settings → Privacy → App lock", "Swipe/hold chat → Lock chat"],
+            l: ["App lock: Settings → Privacy → App lock → Fingerprint / Face ID ON.", "Chat lock: Long-press a sensitive chat → More / ⋮ → Lock chat (then Locked chats → Settings → Secret code).", "Optional: Privacy → Default message timer (e.g. 90 days) & Read receipts."],
             why: "Second barrier if someone borrows your unlocked phone.",
-            m: (ios) => mk("Lock & Timer", [[ios ? "Face ID App Lock" : "Fingerprint Lock", "ON", "hi"], ["Chat lock + Secret code", "Optional"], ["Default timer", "90 days"]], "Lock app + sensitive chats", 1) },
-          { id: "a4", title: "Audit Linked devices & Blocked contacts", hint: "Log out anything unfamiliar",
-            ap: { generic: ["WhatsApp", "⋮", "Linked devices"] }, ip: ["WhatsApp", "You", "Linked Devices"],
-            p: "Remove any browser, laptop, or tablet you do not recognize immediately. Review Privacy → Blocked contacts.",
+            m: (ios) => mk("App lock", [[ios ? "Require Face ID" : "Unlock with biometric", "ON", "hi"], ["Automatically lock", "Immediately"]], "Chat lock is on each chat", 1) },
+          { id: "a4", title: "Audit Linked devices & Blocked contacts", hint: "Log out any browser or laptop you don't know",
+            ap: { generic: ["WhatsApp", "⋮ (top-right)", "Linked devices"] }, ip: ["WhatsApp", "Settings (or You tab)", "Linked devices"],
+            p: "Remove any browser, laptop, or tablet you do not recognize immediately. Also check Settings → Privacy → Blocked contacts.",
             why: "Catches silent WhatsApp Web snooping.",
-            m: () => mk("Linked devices", [["Unknown browser", "Log out", "wn"], ["Blocked contacts", "Review ›"]], "Remove unfamiliar sessions", 1) },
+            m: () => mk("Linked devices", [["Unknown browser", "Log out", "wn"], ["Own laptop only", "Keep", "hi"]], "Remove unfamiliar sessions", 1) },
           { id: "a5", title: "Advanced: all 4 rows incl. Strict account settings", hint: "Block spam, IP relay, link previews & Strict",
-            ap: { generic: ["WhatsApp", "Settings", "Privacy", "Advanced"] }, ip: ["WhatsApp", "You", "Privacy", "Advanced"],
-            l: ["Block unknown account messages → ON (high-volume spam).", "Protect IP address in calls → ON (relays calls; slight quality dip).", "Disable link previews → ON (blocks IP inference).", "Strict account settings → Optional for high-risk users (locks extra settings; reduces call/message quality)."],
+            ap: { generic: ["WhatsApp", "Settings", "Privacy", "Advanced"] }, ip: ["WhatsApp", "Settings (or You tab)", "Privacy", "Advanced"],
+            l: ["Block unknown account messages → ON (stops high-volume unknown spam).", "Protect IP address in calls → ON (relays calls; slightly lowers quality).", "Disable link previews → ON (blocks IP inference).", "Strict account settings → Optional for high-risk targets (locks extra settings; reduces call/messaging quality)."],
             why: "Strongest built-in WhatsApp anti-abuse controls.",
             m: () => mk("Advanced", [["Block unknown msgs", "ON", "hi"], ["Protect IP in calls", "ON", "hi"], ["Disable link previews", "ON", "hi"], ["Strict account settings", "Optional ›"]], "Top 3 ON · Strict = high-risk", 1) },
-          { id: "a6", title: "End-to-end encrypted chat backup", hint: "Store password / 64-digit key offline",
-            ap: { generic: ["WhatsApp", "Settings", "Chats", "Chat backup"] }, ip: ["WhatsApp", "You", "Chats", "Chat Backup"],
-            p: "Enable End-to-end encrypted backup so even Google Drive or iCloud cannot read your chats.",
+          { id: "a6", title: "End-to-end encrypted chat backup", hint: "Write down your key BEFORE enabling", opt: true,
+            ap: { generic: ["WhatsApp", "Settings", "Chats", "Chat backup"] }, ip: ["WhatsApp", "Settings (or You tab)", "Chats", "Chat backup"],
+            p: "Enable End-to-end encrypted backup only after writing your backup password / 64-digit key down safely at home.",
+            warn: "Data-loss warning: If you forget this password or 64-digit key, WhatsApp, Google, and Apple can NEVER restore your chats on a new phone.",
             why: "Protects chat history if your cloud account is breached.",
-            m: () => mk("Encrypted backup", [["E2E encrypted backup", "ON", "hi"], ["Backup key", "Saved offline"]], "Save recovery key safely", 1) },
+            m: () => mk("Chat backup", [["End-to-end encrypted", "Optional", "hi"], ["Key saved offline?", "Required"]], "Write key down FIRST", 1) },
           { id: "a7", title: "Lock Telegram & Instagram (if installed)", hint: "2FA, phone hidden & auto-download OFF", opt: true,
             ap: { generic: ["Telegram / Instagram", "Settings", "Privacy & Security"] }, ip: ["Telegram / Instagram", "Settings", "Privacy & Security"],
             l: ["Telegram: Enable 2-Step Verification, Phone Number → Nobody, Auto-download OFF, audit Active Sessions.", "Instagram: Enable 2FA via authenticator app or passkey (not SMS), review Login Activity."],
             why: "Scammers pivot across Telegram task scams & IG DM phishing.",
-            m: () => mk("Other Messaging", [["Telegram 2-Step", "ON", "hi"], ["Phone # visibility", "Nobody", "hi"], ["Instagram 2FA", "App/Key"]], "Secure other chat apps too") }
+            m: () => act("Other Messaging Apps", [["Telegram 2-Step", "Turn ON", "good"], ["Telegram Phone #", "Nobody", "good"], ["Instagram 2FA", "App / Passkey", "good"]]) }
         ]
       },
       {
         id: "p3", sub: "APKs, AnyDesk sweep, Chrome pop-ups, permissions & DNS · ~2 min",
         items: [
-          { id: "d1", title: "Block unknown APK installs & Samsung Auto Blocker", hint: "Android #1 malware lock · iOS blocks APKs",
+          { id: "d1", title: "Block unknown APK installs (OEM-exact)", hint: "Android #1 malware lock · iOS blocks APKs", q: "Installation sources",
             ap: {
               generic: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"],
               oneplus: ["Settings", "Security & privacy", "More security & privacy", "Installation sources → OFF"],
               oppo: ["Settings", "Security & privacy", "More security and privacy", "Install unknown apps → OFF"],
-              samsung: ["Settings", "Security and privacy", "Auto Blocker → ON"],
-              xiaomi: ["Settings", "Privacy protection", "Special permissions", "Install unknown apps → OFF"],
+              samsung: ["Settings", "Security and privacy", "Auto Blocker → ON", "More security settings → Install unknown apps"],
+              xiaomi: ["Settings", "Security & privacy", "More security & privacy", "Special permissions → Install unknown apps"],
               vivo: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"]
             },
             ip: ["iOS blocks APKs by default", "Settings", "Privacy & Security", "Lockdown Mode (optional)"],
-            p: "Android: turn OFF unknown app installation for WhatsApp, Chrome, File Manager, Telegram, and all browsers. On OnePlus OxygenOS it is named 'Installation sources'. Samsung: turn Auto Blocker ON.",
+            p: "Android: turn OFF unknown app installs for WhatsApp, Chrome, File Manager, Telegram, and all browsers. OnePlus OxygenOS calls this 'Installation sources'. Samsung adds 'Auto Blocker'.",
             why: "Stops fake .apk files received on WhatsApp from installing.",
-            m: (ios) => ios ? mk("iOS Install Safety", [["Sideloaded APKs", "Blocked", "hi"], ["Lockdown Mode", "Optional ›"]], "iOS blocks APKs natively") : mk("Installation sources", [["WhatsApp", "OFF", "wn"], ["Chrome / Browsers", "OFF", "wn"], ["File Manager", "OFF", "wn"], ["Auto Blocker (Samsung)", "ON", "hi"]], "Turn ALL unknown sources OFF") },
+            m: (ios, b) => ios
+              ? act("iPhone App Safety", [["Sideloaded APKs", "Blocked by iOS", "good"], ["Lockdown Mode", "High-risk only"]])
+              : b === "samsung"
+                ? mk("Security and privacy", [["Auto Blocker", "ON", "hi"], ["Install unknown apps", "All OFF", "wn"]], "Samsung: enable Auto Blocker")
+                : mk(b === "oneplus" ? "Installation sources" : "Install unknown apps", [["WhatsApp", "OFF", "wn"], ["Chrome / Browsers", "OFF", "wn"], ["File Manager", "OFF", "wn"]], "Turn ALL unknown sources OFF") },
           { id: "d2", title: "Remove remote-access apps", hint: "AnyDesk, TeamViewer, RustDesk, AirDroid",
             ap: { generic: ["Settings", "Apps", "See all apps"] }, ip: ["Settings", "General", "iPhone Storage"],
             p: "Uninstall AnyDesk, TeamViewer QuickSupport, RustDesk, AirDroid, HopToDesk, or UltraViewer unless actively used by you for IT work.",
             why: "Blocking APKs does NOT stop Play Store remote-control apps (#1 bank-drain tool).",
-            m: () => mk("App Sweep", [["AnyDesk / TeamViewer", "Uninstall", "wn"], ["RustDesk / AirDroid", "Uninstall", "wn"]], "Remove unused remote apps") },
+            m: () => act("Uninstall If Unused", [["AnyDesk", "Remove", "bad"], ["TeamViewer QuickSupport", "Remove", "bad"], ["RustDesk / AirDroid", "Remove", "bad"], ["UltraViewer / HopToDesk", "Remove", "bad"]]) },
           { id: "d3", title: "Play Protect / Safari Fraudulent Warning", hint: "Automatic malware & phishing scanning",
-            ap: { generic: ["Play Store", "Profile", "Play Protect", "Settings"] }, ip: ["Settings", "Apps", "Safari", "Fraudulent Website Warning → ON"],
-            p: "Android: turn Scan apps with Play Protect & Improve harmful app detection ON. iPhone: turn Fraudulent Website Warning & Prevent Cross-Site Tracking ON.",
+            ap: { generic: ["Play Store", "Profile", "Play Protect", "Settings"] }, ip: ["Settings", "Apps", "Safari", "Privacy & Security"],
+            p: "Android: turn Scan apps with Play Protect & Improve harmful app detection ON. iPhone 15 (iOS 18): turn Fraudulent Website Warning & Prevent Cross-Site Tracking ON.",
             why: "Warns before dangerous apps or fake banking sites load.",
-            m: (ios) => ios ? mk("Safari", [["Fraudulent Warning", "ON", "hi"], ["Prevent Tracking", "ON", "hi"]], "Keep both ON") : mk("Play Protect", [["Scan apps", "ON", "hi"], ["Harmful app detection", "ON", "hi"]], "Keep both ON") },
-          { id: "d4", title: "Audit high-risk permissions & blank-icon apps", hint: "SMS, Accessibility, Notification Access, Device Admin",
+            m: (ios) => ios ? mk("Safari", [["Fraudulent Website Warning", "ON", "hi"], ["Prevent Cross-Site Tracking", "ON", "hi"]], "iOS 18: Settings → Apps → Safari") : mk("Play Protect settings", [["Scan apps with Play Protect", "ON", "hi"], ["Improve harmful app detection", "ON", "hi"]], "Keep both toggles ON") },
+          { id: "d4", title: "Audit high-risk permissions & blank-icon apps", hint: "SMS, Accessibility, Notification access, Device admin", q: "Notification access",
             ap: {
-              generic: ["Settings", "Security & privacy", "Permission manager"],
-              oneplus: ["Settings", "Security & privacy", "Privacy controls", "Permission manager"],
-              oppo: ["Settings", "Security & privacy", "Permission manager"],
-              samsung: ["Settings", "Security and privacy", "Permission manager"],
-              xiaomi: ["Settings", "Privacy protection", "Special permissions"],
-              vivo: ["Settings", "Privacy", "Permission manager"]
+              generic: ["Settings", "Apps", "Special app access", "Device & app notifications / Overlay"],
+              oneplus: ["Settings", "Apps", "Special app access", "Device & app notifications"],
+              oppo: ["Settings", "Apps", "Special app access", "Device & app notifications"],
+              samsung: ["Settings", "Security and privacy", "Other security settings", "Notification access / Device admin"],
+              xiaomi: ["Settings", "Security & privacy", "More security & privacy", "Special permissions"],
+              vivo: ["Settings", "Apps", "Special app access"]
             },
             ip: ["Settings", "Privacy & Security", "Safety Check"],
-            l: ["Android: remove unknown apps from SMS, Accessibility, Display over other apps, Notification access (reads OTPs!), and Device admin apps. Scroll All apps for blank icons.", "iPhone 15: turn Allow Apps to Track OFF and run Settings → Privacy & Security → Safety Check."],
+            l: ["Android — 4 separate spots (use Settings search!): (1) Permission manager (SMS/Mic/Camera), (2) Device & app notifications (reads OTPs!), (3) Device admin apps, (4) Accessibility → Downloaded apps.", "Scroll All apps top-to-bottom and uninstall any blank-icon or nameless app.", "iPhone 15: turn Allow Apps to Request to Track OFF and run Privacy & Security → Safety Check."],
             why: "Hidden spyware abuses Accessibility & Notification Access to steal OTPs.",
-            m: (ios) => ios ? mk("Safety Check", [["Tracking", "OFF", "hi"], ["Manage Sharing", "Review ›", "hi"]], "Audit shared apps & access") : mk("Permission manager", [["SMS / Accessibility", "Audit ›", "wn"], ["Notification access", "Audit ›", "wn"], ["Device admin apps", "Audit ›", "wn"]], "Revoke unknown apps") },
+            m: (ios) => ios ? mk("Safety Check", [["Manage Sharing & Access", "Review ›", "hi"], ["Emergency Reset", "If needed"]], "Audit shared apps & people") : act("Audit 4 Android Spots", [["Permission manager", "SMS / Mic", "bad"], ["Device & app notifications", "Reads OTPs", "bad"], ["Device admin apps", "Revoke unknown", "bad"], ["Accessibility apps", "Remove unknown", "bad"]]) },
           { id: "d5", title: "Kill browser site-notification spam & pop-ups", hint: "Stops fake '4 viruses detected!' Chrome alerts",
             ap: { generic: ["Chrome", "⋮", "Settings", "Site settings", "Notifications"] }, ip: ["Settings", "Apps", "Safari", "Block Pop-ups → ON"],
             p: "Clear allowed unknown sites under Chrome → Site settings → Notifications, and turn Pop-ups and redirects OFF.",
             why: "90% of scary fake-virus pop-ups on Android come from allowed browser notifications.",
-            m: () => mk("Site settings", [["Notifications (unknown)", "Block", "wn"], ["Pop-ups & redirects", "OFF", "hi"]], "Stop fake virus pop-ups") },
-          { id: "d6", title: "Private DNS / iCloud+ Private Relay", hint: "System-wide phishing domain blocker",
+            m: () => mk("Site settings", [["Notifications (unknown)", "Block", "wn"], ["Pop-ups and redirects", "OFF", "hi"]], "Stops fake virus pop-ups") },
+          { id: "d6", title: "Private DNS / iCloud+ Private Relay", hint: "System-wide phishing domain blocker", q: "Private DNS",
             ap: {
               generic: ["Settings", "Network & internet", "Private DNS", "dns.quad9.net"],
               oneplus: ["Settings", "Connection & sharing", "Private DNS", "Specified DNS"],
@@ -734,14 +783,16 @@
               vivo: ["Settings", "Network & internet", "Private DNS"]
             },
             ip: ["Settings", "Your Name", "iCloud", "Private Relay (iCloud+)"],
-            p: "OnePlus/OPPO: choose 'Specified DNS' (or 'Designated Private DNS'), type dns.quad9.net, and Save. Pixel/Samsung: choose 'Private DNS provider hostname'. iPhone: enable iCloud+ Private Relay if subscribed.",
+            p: "OnePlus/OPPO: choose 'Specified DNS', enter dns.quad9.net, and Save. Pixel/Samsung: choose 'Private DNS provider hostname'. iPhone: rely on built-in Safari Warning + iCloud+ Private Relay (no downloaded DNS profiles needed).",
+            warn: "Wi-Fi tip: If hotel, airport, hospital, or Indian Railways Wi-Fi fails to open its login page, temporarily switch Private DNS back to 'Automatic'.",
             why: "Blocks known phishing domains across all browsers and apps.",
-            m: (ios) => ios ? mk("Private Relay", [["Private Relay", "ON", "hi"], ["IP Location", "General"]], "Encrypts Safari browsing") : mk("Private DNS", [["Specified DNS", "dns.quad9.net", "hi"]], "Type dns.quad9.net → Save") },
-          { id: "d7", title: "Chrome Enhanced Safe Browsing, Spam & Default SMS", hint: "Filter scam calls, SMS & verify default inbox",
-            ap: { generic: ["Chrome → Safe Browsing → Enhanced", "Phone & Messages → Spam ON"] }, ip: ["Settings", "Apps", "Phone / Messages", "Silence & Filter"],
-            l: ["Chrome: Privacy & security → Safe Browsing → Enhanced protection.", "Phone app: Caller ID & spam / Silence Unknown Callers (optional if expecting deliveries).", "Messages: Spam protection / Filter Unknown Senders ON; verify Default SMS is Google/Samsung Messages."],
-            why: "Blocks phishing links and fake courier/KYC calls before you interact.",
-            m: () => mk("Spam Shield", [["Safe Browsing", "Enhanced", "hi"], ["Call & SMS spam filter", "ON", "hi"], ["Default SMS app", "Official"]], "Multi-layer link & call filter") }
+            m: (ios, b) => ios ? mk("Private Relay", [["Private Relay", "ON", "hi"], ["IP Address Location", "General"]], "Only if subscribed to iCloud+") : mk("Private DNS", [[b === "oneplus" || b === "oppo" ? "Specified DNS" : "Provider hostname", "dns.quad9.net", "hi"]], "Switch to Automatic on captive Wi-Fi") },
+          { id: "d7", title: "Chrome Safe Browsing, Spam filters & Default SMS", hint: "Phone-app silencing is Optional (deliveries!)", q: "Default apps",
+            ap: { generic: ["Chrome → Safe Browsing", "Settings → Apps → Default apps → SMS"] }, ip: ["Messages → Filters → Manage Filtering", "Settings → Apps → Phone"],
+            l: ["Chrome: Privacy & security → Safe Browsing → Enhanced protection.", "Messages: Android Spam protection ON · iPhone 15: open Messages → Filters → Manage Filtering → Screen Unknown Senders.", "Default SMS (Android only): Settings → Apps → Default apps → SMS/Messages app = official Google/Samsung Messages.", "Phone app: Use Caller ID / Spam warnings. Keep 'Silence Unknown Callers' OFF if you expect delivery, cab, or doctor calls."],
+            warn: "Delivery warning: Turning ON Silence Unknown Callers in the iPhone/Android Phone app (different from WhatsApp!) silently blocks Swiggy, Amazon, cab, and doctor callbacks.",
+            why: "Blocks phishing links and spam SMS without missing real calls.",
+            m: () => act("Safe Calling & SMS", [["Chrome Safe Browsing", "Enhanced", "good"], ["SMS Spam Filtering", "ON", "good"], ["Phone Silence Unknowns", "Optional", "bad"]]) }
         ]
       },
       {
@@ -751,80 +802,107 @@
             ap: { generic: ["Google Account", "Security", "Your devices / Forwarding"] }, ip: ["Settings", "Your Name", "Devices / Sign-In & Security"],
             l: ["Sign out any device you do not recognize.", "Gmail (web): check Settings → Forwarding and POP/IMAP & Filters for silent bank-email forwarding.", "Save offline 2FA backup codes / add a trusted Recovery Contact."],
             why: "Your email is the master key to reset every bank and social account.",
-            m: () => mk("Master Account", [["Unknown devices", "Sign out", "wn"], ["Email forwarding", "None", "hi"], ["Backup codes", "Saved"]], "Lock down your primary email") },
-          { id: "n2", title: "Password Manager, Autofill & leaked passwords", hint: "Audit autofill provider & rotate reused logins",
-            ap: { generic: ["Settings", "Passwords & accounts", "Autofill service"] }, ip: ["Passwords app", "Security Recommendations"],
+            m: () => act("Master Account Audit", [["Unknown devices", "Sign out", "bad"], ["Gmail forwarding", "Verify empty", "good"], ["Offline backup codes", "Save safely", "good"]], [["Check Google Devices", "https://myaccount.google.com/device-activity"]]) },
+          { id: "n2", title: "Password Manager, Autofill & leaked passwords", hint: "Audit autofill provider & rotate reused logins", q: "Autofill",
+            ap: {
+              generic: ["Settings", "Passwords, passkeys & accounts"],
+              oneplus: ["Settings", "Additional settings", "Keyboard & input method", "Autofill service"],
+              oppo: ["Settings", "Passwords & security", "Autofill service"],
+              samsung: ["Settings", "General management", "Passwords, passkeys and autofill"],
+              xiaomi: ["Settings", "Additional settings", "Languages & input", "Autofill service"],
+              vivo: ["Settings", "Security", "Autofill service"]
+            },
+            ip: ["Passwords app → Security", "Settings → General → AutoFill & Passwords"],
             p: "Confirm Autofill uses only a trusted manager (Google, Apple Passwords, Bitwarden, or 1Password). Check for leaked or reused banking/email passwords and change them.",
             why: "Stops credential-stuffing attacks from old data breaches.",
-            m: () => mk("Passwords", [["Autofill provider", "Trusted", "hi"], ["Compromised logins", "0", "hi"]], "Use unique passwords") },
+            m: () => act("Password Hygiene", [["Autofill provider", "Trusted only", "good"], ["Leaked / reused logins", "Rotate now", "bad"]]) },
           { id: "n3", title: "App Store / Play Store purchase lock & subscriptions", hint: "Require biometric for every purchase",
-            ap: { generic: ["Play Store", "Profile", "Settings", "Authentication"] }, ip: ["Settings", "Your Name", "Media & Purchases / Subscriptions"],
-            p: "Require fingerprint/Face ID/password for ALL purchases. Open Subscriptions and cancel any forgotten 'free trial' apps.",
+            ap: { generic: ["Play Store", "Profile", "Settings", "Authentication"] }, ip: ["Settings → Face ID & Passcode → iTunes & App Store", "Settings → Your Name → Subscriptions"],
+            p: "Android: Play Store → Profile → Settings → Authentication → Require authentication for all purchases. Also check Subscriptions and cancel forgotten 'free trial' apps.",
             why: "Stops accidental taps and sneaky recurring subscription traps.",
-            m: () => mk("Store Safety", [["Purchase verification", "Always", "hi"], ["Active subscriptions", "Audit ›", "hi"]], "Require auth every time") },
-          { id: "n4", title: "Wi-Fi auto-connect, AirDrop / Quick Share & NFC", hint: "Close nearby wireless attack surfaces",
-            ap: { generic: ["Settings", "Network / Connected devices", "NFC & Quick Share"] }, ip: ["Settings", "General", "AirDrop → Contacts Only"],
-            l: ["Turn OFF auto-connect to open public Wi-Fi; forget old café/airport networks.", "AirDrop / Quick Share → Contacts Only (turn off iOS NameDrop if unwanted).", "Turn NFC OFF when unused (or require Unlock device for NFC)."],
+            m: (ios) => ios ? mk("Apple Subscriptions", [["iTunes & App Store auth", "ON", "hi"], ["Subscriptions", "Audit ›", "hi"]], "App Store → Profile → Subscriptions") : mk("Play Authentication", [["Require auth", "All purchases", "hi"], ["Subscriptions", "Audit ›", "hi"]], "Profile → Payments & subs") },
+          { id: "n4", title: "Wi-Fi auto-connect, AirDrop / Quick Share & NFC", hint: "Close nearby wireless attack surfaces", q: "Quick Share",
+            ap: {
+              generic: ["Settings", "Network / Connected devices", "NFC & Quick Share"],
+              oneplus: ["Settings", "Connection & sharing", "Quick Share / NFC"],
+              oppo: ["Settings", "Connection & sharing", "Quick Share / NFC"],
+              samsung: ["Settings", "Connected devices", "Quick Share / NFC"]
+            },
+            ip: ["Settings", "General", "AirDrop → Contacts Only"],
+            l: ["Turn OFF auto-connect to open public Wi-Fi; forget old café/airport networks.", "AirDrop / Quick Share → Contacts Only (iPhone: turn 'Bringing Devices Together' OFF if unwanted).", "Turn NFC OFF when unused (or require Unlock device for NFC)."],
             why: "Prevents unsolicited files and rogue public Wi-Fi interception.",
-            m: (ios) => mk("Wireless", [[ios ? "AirDrop" : "Quick Share", "Contacts", "hi"], ["Open Wi-Fi auto-join", "OFF"], ["NFC lock / OFF", "ON", "hi"]], "Close nearby open channels") },
-          { id: "n5", title: "Location precision, Limited Photos & Clipboard", hint: "Minimize silent background data sharing",
-            ap: { generic: ["Settings", "Location / Privacy", "Show clipboard access"] }, ip: ["Settings", "Privacy & Security", "Location / Photos"],
-            l: ["Set non-map apps to Approximate location (While Using).", "Use Limited Photos / Photo Picker instead of full gallery access.", "Android: Show clipboard access ON · iPhone: Paste from Other Apps → Ask."],
+            m: (ios) => ios ? mk("AirDrop", [["Contacts Only", "Selected", "hi"], ["Bringing Devices Together", "OFF", "hi"]], "Settings → General → AirDrop") : act("Wireless Hygiene", [["Open Wi-Fi auto-join", "OFF", "good"], ["Quick Share", "Contacts only", "good"], ["NFC when unused", "OFF", "good"]]) },
+          { id: "n5", title: "Location precision, Limited Photos & Clipboard", hint: "Minimize silent background data sharing", q: "clipboard",
+            ap: {
+              generic: ["Settings", "Privacy", "Clipboard alert / Location"],
+              oneplus: ["Settings", "Security & privacy", "Privacy controls", "Alert when reading clipboard"],
+              oppo: ["Settings", "Security & privacy", "Privacy controls", "Alert when reading clipboard"],
+              samsung: ["Settings", "Security and privacy", "Privacy", "Alert when clipboard accessed"]
+            },
+            ip: ["Settings → Privacy & Security → Location Services", "Settings → Apps → [App] → Paste from Other Apps"],
+            l: ["Set non-map apps to Approximate location (While Using).", "Use Limited Photos / Photo Picker instead of full gallery access.", "Android: Alert when apps read clipboard ON · iPhone 15: Settings → Apps → [App] → Paste from Other Apps → Ask."],
             why: "Stops apps from quietly reading copied passwords/OTPs or tracking home address.",
-            m: () => mk("Data Minimizing", [["Non-map location", "Approx.", "hi"], ["Photo access", "Limited"], ["Clipboard alert", "ON", "hi"]], "Share less with every app") },
-          { id: "n6", title: "USB Debugging OFF, OS updates & encrypted backup", hint: "Patch exploits & protect cloud device backup", opt: true,
-            ap: { generic: ["Settings", "System", "Software update / Developer options"] }, ip: ["Settings", "General", "Software Update / iCloud Backup"],
-            l: ["Android: turn Developer options → USB debugging OFF if visible.", "Enable Automatic Security Updates on both Android and iPhone.", "iPhone: consider iCloud Advanced Data Protection (optional; requires saving Recovery Key/Contact)."],
+            m: () => act("Data Minimizing", [["Non-map location", "Approximate", "good"], ["Photo access", "Limited", "good"], ["Clipboard alert / Ask", "ON", "good"]]) },
+          { id: "n6", title: "USB Debugging OFF, OS updates & encrypted backup", hint: "If Developer options is hidden, it is already OFF", opt: true,
+            ap: { generic: ["Settings", "System / Additional settings", "Software update"] }, ip: ["Settings", "General", "Software Update / iCloud Backup"],
+            l: ["Android: If you do NOT see 'Developer options' in Settings, USB Debugging is already safely OFF — do not enable it.", "Enable Automatic Security Updates on both Android and iPhone.", "iPhone (Advanced optional): iCloud Advanced Data Protection."],
+            warn: "iCloud warning: Only enable Advanced Data Protection after saving your 28-character Recovery Key / Recovery Contact — losing it permanently locks iCloud Photos & Backups.",
             why: "Closes known OS exploits and protects full device backups.",
-            m: () => mk("System", [["USB debugging", "OFF", "hi"], ["Auto OS updates", "ON", "hi"], ["Encrypted backup", "ON"]], "Keep OS patched & backed up") }
+            m: () => act("System Hygiene", [["Developer options hidden?", "Already OFF", "good"], ["Auto OS updates", "Turn ON", "good"], ["iCloud Adv. Data Prot.", "Optional", "bad"]]) }
         ]
       },
       {
         id: "p5", sub: "Lock screen, Control Center, Theft lock, Find My & Repair · ~1 min",
         items: [
-          { id: "t1", title: "Hide OTPs & sensitive notifications when locked", hint: "Hide content / Display title only / When Unlocked",
+          { id: "t1", title: "Hide OTPs & sensitive notifications when locked", hint: "Hide content / Display title only / When Unlocked", q: "Lock screen",
             ap: {
               generic: ["Settings", "Notifications", "Lock screen", "Hide sensitive content"],
-              oneplus: ["Settings", "Notifications & status bar", "Lock screen", "Hide content"],
+              oneplus: ["Settings", "Notifications & status bar", "Lock screen", "Hide notification details"],
               oppo: ["Settings", "Notifications & status bar", "Lock screen", "Display title only"],
-              samsung: ["Settings", "Lock screen and AOD", "Notifications", "Hide content"],
-              xiaomi: ["Settings", "Notifications", "Lock screen", "Hide content"],
-              vivo: ["Settings", "Notifications", "Lock screen", "Hide sensitive content"]
+              samsung: ["Settings", "Notifications", "Lock screen notifications", "Hide content"],
+              xiaomi: ["Settings", "Notifications & status bar", "Lock screen", "Format → Hide content"],
+              vivo: ["Settings", "Notification and Status bar", "Lock screen"]
             },
             ip: ["Settings", "Notifications", "Show Previews", "When Unlocked"],
             p: "Prevents OTPs, bank alerts, and private messages from showing on a locked phone. On OPPO ColorOS pick 'Display title only' or 'Do not show'.",
             why: "Stops instant lock-screen OTP theft.",
-            m: (ios) => mk("Lock screen", [[ios ? "Show Previews" : "Notifications", ios ? "When Unlocked" : "Hide / Title only", "hi"]], "Hide OTPs while locked") },
-          { id: "t2", title: "Lock notification drawer / Control Center when locked", hint: "Stops thief from switching on Airplane Mode",
+            m: (ios, b) => mk("Lock screen", [[ios ? "Show Previews" : "Content", ios ? "When Unlocked" : (b === "oppo" ? "Title only" : "Hide content"), "hi"]], "Hide OTPs while locked") },
+          { id: "t2", title: "Lock notification drawer / Control Center when locked", hint: "Stops thief from switching on Airplane Mode", q: "Lock screen",
             ap: {
               generic: ["Settings", "Lock screen", "Require unlock for quick settings"],
-              oneplus: ["Settings", "Notifications & status bar", "Lock screen", "Swipe down → OFF"],
-              oppo: ["Settings", "Notifications & status bar", "Lock screen", "Swipe down → OFF"]
+              oneplus: ["Settings", "Notifications & status bar", "Lock screen", "Swipe down drawer → OFF"],
+              oppo: ["Settings", "Notifications & status bar", "Lock screen", "Swipe down drawer → OFF"],
+              samsung: ["Settings", "Lock screen and AOD", "Secure lock settings", "Lock network & security → ON"],
+              xiaomi: ["Settings", "Notifications & status bar", "Lock screen", "Notification shade → OFF"]
             },
             ip: ["Settings", "Face ID & Passcode", "Allow Access When Locked"],
             p: "iPhone 15: turn Control Center & Accessories OFF under Allow Access When Locked. OnePlus/OPPO: turn OFF 'Swipe down on Lock screen to view notification drawer'.",
             why: "Stops thieves from turning on Airplane Mode immediately.",
             m: (ios) => ios ? mk("Allow Access Locked", [["Control Center", "OFF", "hi"], ["Accessories", "OFF", "hi"]], "Block Airplane Mode bypass") : mk("Lock screen", [["Swipe down drawer", "OFF", "hi"]], "Block Airplane Mode bypass") },
-          { id: "t3", title: "Theft Protection / Stolen Device Protection", hint: "Auto-locks if phone is snatched",
-            ap: { generic: ["Settings", "Google", "All services", "Theft protection"] }, ip: ["Settings", "Face ID & Passcode", "Stolen Device Protection → ON"],
-            l: ["Android: enable Theft Detection Lock, Offline Device Lock & Remote Lock.", "iPhone: enable Stolen Device Protection + Security Delay (Away from Familiar Locations)."],
+          { id: "t3", title: "Theft Protection / Stolen Device Protection", hint: "Auto-locks if phone is snatched", q: "Theft protection",
+            ap: {
+              generic: ["Settings", "Google", "All services", "Theft protection"],
+              samsung: ["Settings", "Security and privacy", "Lost device protection", "Theft protection"]
+            },
+            ip: ["Settings", "Face ID & Passcode", "Stolen Device Protection → ON"],
+            l: ["Android: enable Theft Detection Lock, Offline Device Lock & Remote Lock.", "iPhone 15: enable Stolen Device Protection + Security Delay (Away from Familiar Locations)."],
             why: "Blocks passcode-only takeover of passwords and banking.",
-            m: (ios) => mk("Theft Lock", [[ios ? "Stolen Device Prot." : "Theft Detection Lock", "ON", "hi"], [ios ? "Security Delay" : "Offline Device Lock", "ON", "hi"]], "Protects after snatching") },
-          { id: "t4", title: "Strong 6+ digit passcode & 30–60s auto-lock", hint: "Avoid 1234, 0000, or birthdays",
+            m: (ios) => mk("Theft protection", [[ios ? "Stolen Device Prot." : "Theft Detection Lock", "ON", "hi"], [ios ? "Security Delay" : "Offline Device Lock", "ON", "hi"]], "Protects after snatching") },
+          { id: "t4", title: "Strong 6+ digit passcode & 30–60s auto-lock", hint: "Avoid 1234, 0000, or birthdays", q: "Auto-lock",
             ap: { generic: ["Settings", "Security & privacy", "Device unlock"] }, ip: ["Settings", "Display & Brightness", "Auto-Lock → 30s / 1 min"],
             p: "Use a 6-digit+ PIN or alphanumeric passcode with biometrics and set auto-lock to 30 seconds or 1 minute.",
             why: "Much harder to shoulder-surf or guess.",
-            m: () => mk("Passcode", [["Length", "6+ digits", "hi"], ["Auto-Lock", "30s–1m", "hi"]], "No birthdays or 1234") },
-          { id: "t5", title: "Account 2FA & Find My Device / iPhone", hint: "Remote locate, lock & erase",
+            m: (ios) => mk(ios ? "Display & Brightness" : "Device unlock", [["Passcode length", "6+ digits", "hi"], ["Auto-Lock", "30s–1m", "hi"]], "No birthdays or 1234") },
+          { id: "t5", title: "Account 2FA & Find My Device / iPhone", hint: "Remote locate, lock & erase", q: "Find My Device",
             ap: { generic: ["Settings", "Google", "Security", "Find My Device"] }, ip: ["Settings", "Your Name", "Find My", "Find My iPhone → ON"],
             p: "Confirm Google/Apple 2FA is ON, Find My Device/iPhone is ON, and recovery phone/email belong strictly to you.",
             why: "Lets you locate or wipe a lost phone remotely.",
-            m: () => mk("Find My", [["Account 2FA", "ON", "hi"], ["Find My Device", "ON", "hi"]], "Ready for loss or theft") },
+            m: (ios) => mk("Find My", [["Account 2FA", "ON", "hi"], [ios ? "Find My iPhone" : "Find My Device", "ON", "hi"]], "Ready for loss or theft") },
           { id: "t6", title: "Emergency SOS, Medical ID & Repair Mode", hint: "Never give your PIN to a repair shop",
-            ap: { generic: ["Settings", "Safety & emergency", "Maintenance / Repair Mode"], oneplus: ["Settings", "Security & privacy", "System / Repair Mode"], oppo: ["Settings", "Security & privacy", "Repair Mode"] }, ip: ["Health app → Medical ID", "Backup + wipe before repair"],
-            l: ["Set Emergency SOS + safe Medical ID (blood group & family contact only — no home address or ID numbers).", "Before handing a phone for repair: enable Repair/Maintenance Mode if available, or back up & factory wipe."],
+            ap: { generic: ["Samsung: Device care → Maintenance mode", "Pixel: System → Repair mode", "Others: Back up & wipe before repair"] }, ip: ["Health app → Medical ID", "Back up & erase before repair"],
+            l: ["Set Emergency SOS + safe Medical ID (blood group & family contact only — no home address or ID numbers).", "Built-in repair isolation exists on Samsung (Maintenance mode) & Pixel (Repair mode). On OnePlus, OPPO, Xiaomi, Vivo & iPhone: back up and factory-reset before service — never give your unlock PIN."],
             why: "Keeps personal data & photos sealed during service repairs.",
-            m: () => mk("SOS & Repair", [["Emergency SOS", "ON", "hi"], ["Repair Mode", "If available", "hi"]], "Never share unlock PIN") }
+            m: () => act("Repair & SOS Rule", [["Emergency SOS + Medical ID", "Set up", "good"], ["Samsung / Pixel", "Maint./Repair Mode", "good"], ["OnePlus / OPPO / iPhone", "Backup & wipe", "bad"]]) }
         ]
       },
       {
@@ -833,43 +911,45 @@
           { id: "u1", title: "Protect your SIM without SIM PIN lockout", hint: "Consider eSIM · Never send PORT to 1900",
             ap: { generic: ["Carrier app (Jio / Airtel / Vi)", "Ask about eSIM + SIM-swap alerts"] }, ip: ["Carrier app (Jio / Airtel / Vi)", "Settings → Cellular → Add eSIM"],
             l: ["Avoid enabling SIM PIN unless you know your carrier's exact PUK code — 3 wrong PIN tries lock the SIM and 10 wrong PUK tries brick it.", "Consider switching to eSIM where supported (thieves cannot eject a physical SIM tray to stop Find My or steal OTPs).", "Never send 'PORT <number>' to 1900 on anyone's request."],
+            warn: "Lockout warning: Do NOT turn on SIM PIN unless you have your 8-digit PUK written down. Already locked? Check MyJio / Airtel Thanks / Vi App via Wi-Fi.",
             why: "Protects against SIM-swap and physical tray theft without risking accidental lockout.",
-            m: () => mk("SIM Safety", [["SIM PIN", "Skip / Careful", "wn"], ["eSIM upgrade", "Recommended", "hi"], ["PORT to 1900", "NEVER", "wn"]], "Avoid lockouts — keep PUK safe") },
+            m: () => act("Safe SIM Hygiene", [["SIM PIN (unless PUK saved)", "Skip", "bad"], ["eSIM upgrade", "Recommended", "good"], ["PORT to 1900", "NEVER", "bad"]]) },
           { id: "u2", title: "Check & cancel sneaky call forwarding", hint: "Dial *#21# to check · ##002# to clear all",
             ap: { generic: ["Phone dialer", "*#21# (check)", "##002# (cancel all)"] }, ip: ["Phone dialer", "*#21# (check)", "##002# (cancel all)"],
             p: "Dial *#21# to inspect call forwarding. If anything looks unfamiliar, dial ##002# to cancel all forwarding immediately.",
             why: "Stops hidden call-forwarding OTP interception.",
-            m: () => mk("Call Forwarding", [["Check status", "*#21#", "hi"], ["Cancel all", "##002#", "wn"]], "Verify no secret redirect") },
+            m: () => dial("Phone Dialer Codes", [["Check status", "*#21#"], ["Cancel all forwarding", "##002#"]], [["Dial *#21#", "tel:*%2321%23", ""], ["Cancel ##002#", "tel:%23%23002%23", "warn"]]) },
           { id: "u3", title: "Register DND (1909) & check Sanchar Saathi", hint: "Audit ghost SIMs via TAFCOP",
             ap: { generic: ["sancharsaathi.gov.in", "TAFCOP / CEIR / Chakshu"] }, ip: ["sancharsaathi.gov.in", "TAFCOP / CEIR / Chakshu"],
             l: ["SMS START 0 to 1909 to reduce promotional spam (India).", "Check sancharsaathi.gov.in → TAFCOP and disconnect unknown SIMs in your name.", "Use Chakshu to report scam calls/SMS and CEIR to block a stolen phone."],
             why: "Removes unauthorized SIM cards issued on your ID.",
-            m: () => mk("Sanchar Saathi", [["DND 1909", "START 0", "hi"], ["TAFCOP SIM audit", "Check ›", "hi"], ["CEIR / Chakshu", "Bookmark"]], "Disconnect ghost SIMs") },
+            m: () => dial("DND & Sanchar Saathi", [["Spam SMS DND", "START 0 → 1909"], ["Ghost SIM audit", "TAFCOP"]], [["SMS START 0", "sms:1909?body=START%200", ""], ["Sanchar Saathi ↗", "https://sancharsaathi.gov.in/", "sec"]]) },
           { id: "u4", title: "Lock Aadhaar biometrics (AePS fraud shield)", hint: "mAadhaar / myaadhaar.uidai.gov.in",
             ap: { generic: ["mAadhaar app", "Biometric Lock → ON"] }, ip: ["mAadhaar app", "Biometric Lock → ON"],
             p: "Lock your Aadhaar biometrics via mAadhaar or myaadhaar.uidai.gov.in. Unlock temporarily only when completing genuine e-KYC.",
-            why: "Completely blocks AePS fingerprint-cloning bank withdrawals.",
-            m: () => mk("Aadhaar Shield", [["Biometric Lock", "LOCKED", "hi"], ["Unlock only for KYC", "Rule"]], "Stops AePS fingerprint fraud") },
+            warn: "Prerequisite: Only lock if your Aadhaar-linked mobile number is active with you, so you can unlock via OTP before bank, SIM, or pension KYC.",
+            why: "Blocks AePS fingerprint-cloning bank withdrawals.",
+            m: () => act("UIDAI Aadhaar Shield", [["Biometric Lock", "LOCKED", "good"], ["Bank / SIM / Pension KYC", "Unlock via OTP"]], [["myaadhaar.uidai.gov.in ↗", "https://myaadhaar.uidai.gov.in/"]]) },
           { id: "u5", title: "Lock UPI & bank apps + lower daily limits", hint: "Never enter UPI PIN to receive money",
             ap: { generic: ["UPI / Bank app", "App lock + Daily limits"] }, ip: ["UPI / Bank app", "Face ID + Daily limits"],
             l: ["Enable biometric app lock on every banking & UPI app.", "Lower daily transfer limits to what you normally spend.", "Golden rule: NEVER enter your UPI PIN to receive money."],
             why: "Caps worst-case damage if tricked or compromised.",
-            m: () => mk("UPI Safety", [["App Lock", "ON", "hi"], ["Daily limit", "Low cap", "hi"], ["PIN to receive?", "NEVER", "wn"]], "Never enter PIN to receive") },
+            m: () => act("UPI Golden Rules", [["App lock (biometric)", "ON", "good"], ["Daily transfer limit", "Low cap", "good"], ["PIN to receive money?", "NEVER", "bad"]]) },
           { id: "u6", title: "Card controls & UPI Autopay / Collect audit", hint: "Disable unused international & tap-and-pay",
             ap: { generic: ["Bank app", "Manage cards / UPI Autopay"] }, ip: ["Bank app", "Manage cards / UPI Autopay"],
             l: ["Turn OFF International, Contactless (Tap & Pay), and Online toggles on unused debit/credit cards.", "Audit active UPI Autopay mandates and cancel unfamiliar ones.", "Never approve an unexpected UPI 'Collect' request."],
             why: "Stops silent card skimming and unwanted recurring debits.",
-            m: () => mk("Card & Autopay", [["International txn", "OFF", "hi"], ["Unused Tap & Pay", "OFF"], ["Autopay mandates", "Audit ›"]], "Disable unused card channels") },
+            m: () => act("Card & Autopay Check", [["International txn", "OFF if unused", "good"], ["Tap & Pay / Online", "OFF on spare", "good"], ["UPI Autopay / Collect", "Audit", "bad"]]) },
           { id: "u7", title: "Verify files officially before tapping", hint: "APK / PDF / challan / electricity notices",
             ap: { generic: ["Official app check", "mParivahan / DigiLocker / Bank"] }, ip: ["Official app check", "mParivahan / DigiLocker / Bank"],
             p: "Treat forwarded wedding cards, traffic challans, KYC PDFs, and electricity cut notices as scams until verified directly in the official app.",
             why: "Human habit closes the gap auto-download cannot block.",
-            m: () => mk("Verify First", [["Forwarded APK/PDF", "Verify", "wn"], ["mParivahan / Bank app", "Use ›", "hi"]], "Check inside official apps") },
+            m: () => act("Verify Inside Official App", [["Forwarded APK / PDF", "Do not tap", "bad"], ["Traffic challan", "mParivahan app", "good"], ["Bill / KYC notice", "Bank app directly", "good"]]) },
           { id: "u8", title: "Agree on a family code word", hint: "Defeats AI voice clones & Digital Arrest",
             ap: { generic: ["Offline family agreement"] }, ip: ["Offline family agreement"],
             l: ["Pick a private family code word to verify panicked 'I'm in trouble' calls (defeats AI voice clones).", "Police, CBI, RBI, and Customs NEVER conduct a 'Digital Arrest' on video call or demand transfers."],
             why: "Neutralizes high-pressure social engineering scams.",
-            m: () => mk("Family Firewall", [["AI voice clone test", "Code word", "hi"], ["Digital Arrest call", "Hang up", "wn"]], "Verify urgently in private") }
+            m: () => act("Human Firewall", [["Panicked relative call", "Ask code word", "good"], ["'Digital Arrest' video call", "Hang up & 1930", "bad"]]) }
         ]
       }
     ];
@@ -886,7 +966,7 @@
       } catch { return {}; }
     };
 
-    const QUICK_IDS = new Set(["w1","w2","w3","a1","a4","d1","d2","t1","u1","u5"]);
+    const QUICK_IDS = new Set(["w1","w2","w3","a1","a4","a5","d1","d2","t1","u5"]);
     const def = { plat: "android", brand: "generic", lang: "en", large: false, done: {}, openPhase: "p1", expanded: "w1", mode: "wizard", track: "quick", wIdx: 0, famName: "", famPhone: "" };
     let state = (() => {
       try {
@@ -919,6 +999,18 @@
       const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show");
       clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 1800);
     };
+
+    
+    function renderVisual(it, ios) {
+      const m = it.m(ios, state.brand);
+      if (m.kind === "dial") {
+        return `<div class="vcard dial"><div class="vcard-head"><span>📞 Dialer / SMS</span></div><ul class="vcard-list">${m.items.map(([k, v]) => `<li><span>${k}</span><strong style="font-family:ui-monospace,monospace;">${v}</strong></li>`).join("")}</ul>${m.btns.map(([lbl, href, cls]) => `<a class="vcard-btn ${cls || ""}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>${lbl}</a>`).join("")}</div>`;
+      }
+      if (m.kind === "act") {
+        return `<div class="vcard"><div class="vcard-head"><span>✓ ${m.title}</span></div><ul class="vcard-list">${m.items.map(([k, v, cls]) => `<li class="${cls || ""}"><span>${k}</span><strong>${v}</strong></li>`).join("")}</ul>${(m.links || []).map(([lbl, href]) => `<a class="vcard-btn sec" href="${href}" target="_blank" rel="noopener noreferrer">${lbl}</a>`).join("")}</div>`;
+      }
+      return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div class="phone${ios ? "" : " android"}" aria-hidden="true"><div class="screen"><div class="st"><span>9:41</span><span class="${ios ? "island" : "punch"}"></span><span>5G</span></div><div class="ab"><span class="back">${ios ? "‹" : "←"}</span><span>${m.t}</span>${m.wa ? `<span class="wa">WA</span>` : ""}</div><div class="sb">${m.b}</div></div></div><span style="font-size:0.7rem;color:var(--ink-3);text-align:center;">Illustrative screen · wording varies by OS</span></div>`;
+    }
 
     const getPath = (it, ios) => ios ? it.ip : (it.ap[state.brand] || (state.brand === "other" ? ["Settings search", ...it.ap.generic.slice(1)] : it.ap.generic));
 
@@ -958,7 +1050,7 @@
       document.getElementById("trackQuick").setAttribute("aria-pressed", String(isQuick));
       document.getElementById("trackAll").setAttribute("aria-pressed", String(!isQuick));
       document.getElementById("fontBtn").setAttribute("aria-pressed", String(Boolean(state.large)));
-      document.getElementById("phaseSelect").style.display = isWiz ? "inline-block" : "none";
+      document.getElementById("phaseSelect").style.display = (isWiz && !isQuick) ? "inline-block" : "none";
       document.getElementById("wizardBox").style.display = isWiz ? "block" : "none";
       document.getElementById("phases").style.display = isWiz ? "none" : "flex";
       document.getElementById("limitBox").style.display = isWiz ? "none" : "block";
@@ -999,7 +1091,7 @@
           const { pi, it } = flat[wi];
           const isDone = Boolean(state.done[it.id]);
           const pathHtml = getPath(it, ios).map((s) => `<span>${s}</span>`).join('<span class="path-sep">›</span>');
-          const mock = it.m(ios);
+          const visHtml = renderVisual(it, ios);
           const nextUnchecked = flat.findIndex((x, idx) => idx !== wi && !state.done[x.it.id]);
           wizBox.innerHTML = `
             <div class="wiz-card">
@@ -1007,6 +1099,8 @@
                 <p class="wiz-kicker">${pi + 1}. ${c.pt[pi]} · ${wi + 1}/${total}</p>
                 <h2 class="wiz-title">${it.title}${it.opt ? `<span class="opt-tag">Optional</span>` : ""}</h2>
                 <div class="path-bar">${pathHtml}</div>
+                ${!ios && it.q ? `<div class="search-chip">🔍 Settings search: "${it.q}"</div>` : ""}
+                ${it.warn ? `<div class="guard-note"><strong>Heads up:</strong> ${it.warn}</div>` : ""}
                 ${it.p ? `<p class="detail-p">${it.p}</p>` : ""}
                 ${it.l ? `<ul class="detail-ul">${it.l.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
                 ${it.table ? `<table class="detail-table"><tbody>${it.table.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table>` : ""}
@@ -1022,7 +1116,7 @@
                   <button id="wizAll" class="wiz-link" type="button">${c.seeAll}</button>
                 </div>
               </div>
-              <div class="wiz-phone-col"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div class="phone${ios ? "" : " android"}" aria-hidden="true"><div class="screen"><div class="st"><span>9:41</span><span class="${ios ? "island" : "punch"}"></span><span>5G</span></div><div class="ab"><span class="back">${ios ? "‹" : "←"}</span><span>${mock.t}</span>${mock.wa ? `<span class="wa">WA</span>` : ""}</div><div class="sb">${mock.b}</div></div></div><span style="font-size:0.7rem;color:var(--ink-3);text-align:center;">Illustrative guide · exact wording varies by OS</span></div></div>
+              <div class="wiz-phone-col">${visHtml}</div>
             </div>`;
           document.getElementById("wizNext").addEventListener("click", () => {
             stopSpeech();
@@ -1073,7 +1167,7 @@
           const wrap = document.createElement("div");
           wrap.className = `item${isDone ? " is-done" : ""}${isExp ? " is-expanded" : ""}`;
           const pathHtml = getPath(it, ios).map((s) => `<span>${s}</span>`).join('<span class="path-sep">›</span>');
-          const mock = it.m(ios);
+          const visHtml = renderVisual(it, ios);
           wrap.innerHTML = `
             <div class="item-row">
               <button type="button" class="tick" aria-pressed="${isDone}" aria-label="Mark ${it.title} done">✓</button>
@@ -1086,6 +1180,8 @@
             <div class="item-detail">
               <div>
                 <div class="path-bar">${pathHtml}</div>
+                ${!ios && it.q ? `<div class="search-chip">🔍 Settings search: "${it.q}"</div>` : ""}
+                ${it.warn ? `<div class="guard-note"><strong>Heads up:</strong> ${it.warn}</div>` : ""}
                 ${it.p ? `<p class="detail-p">${it.p}</p>` : ""}
                 ${it.l ? `<ul class="detail-ul">${it.l.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
                 ${it.table ? `<table class="detail-table"><tbody>${it.table.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table>` : ""}
@@ -1095,7 +1191,7 @@
                   <button type="button" class="small-btn speak-btn">🔊 ${c.listen}</button>
                 </div>
               </div>
-              <div class="phone${ios ? "" : " android"}" aria-hidden="true"><div class="screen"><div class="st"><span>9:41</span><span class="${ios ? "island" : "punch"}"></span><span>5G</span></div><div class="ab"><span class="back">${ios ? "‹" : "←"}</span><span>${mock.t}</span>${mock.wa ? `<span class="wa">WA</span>` : ""}</div><div class="sb">${mock.b}</div></div></div>
+              ${visHtml}
             </div>`;
           const toggleDone = () => { state.done[it.id] = !state.done[it.id]; save(); render(); };
           const toggleExp = () => { state.expanded = isExp ? "" : it.id; save(); render(); };
