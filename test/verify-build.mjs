@@ -237,7 +237,7 @@ assert(existsSync("src/push-dispatcher.mjs"), "Web push notification dispatcher 
 
 // 12. OWASP Deep Hardening Gates (CSP, Reverse-Tabnabbing, SSRF, Open-Redirect, Auth & Rate Limiting)
 const cspLine = indexHtml.match(/<meta http-equiv="Content-Security-Policy"[^>]+>/i)?.[0] || "";
-assert(cspLine.includes("object-src 'none'") && cspLine.includes("frame-ancestors 'none'") && cspLine.includes("https://docs.google.com"), "CSP includes object-src 'none', frame-ancestors 'none', and explicit Google Forms connect/form-action allowlist");
+assert(cspLine.includes("object-src 'none'") && cspLine.includes("https://docs.google.com") && readFileSync("server.mjs", "utf8").includes("frame-ancestors 'none'"), "CSP includes object-src 'none', Google Forms allowlist, and HTTP frame-ancestors 'none' in server.mjs");
 
 const blankWithoutNoopener = [...indexHtml.matchAll(/<a[^>]+target="_blank"[^>]*>/gi)].filter(m => !m[0].includes("noopener") || !m[0].includes("noreferrer"));
 assert(blankWithoutNoopener.length === 0, `All target="_blank" links include rel="noopener noreferrer" (${blankWithoutNoopener.length} missing)`);

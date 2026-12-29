@@ -8,7 +8,7 @@
 </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cipherati.com https://docs.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://docs.google.com;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cipherati.com https://docs.google.com https://www.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com;" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YXH14ZGPR"></script>
 <script>
@@ -2006,6 +2006,14 @@
     .pillar-grid { grid-template-columns: 1fr; }
     .home-hero { padding: 22px 18px; }
   }
+  /* Mobile header clearance fix */
+  @media (max-width: 540px) {
+    .top-command-row { gap: 6px !important; }
+    .top-actions-right { gap: 6px !important; }
+    .top-pill-btn[data-open-subscribe] { padding: 6px 10px !important; font-size: 12px !important; white-space: nowrap; }
+    .global-omnibox-wrap { margin-right: 2px !important; }
+  }
+  .threat-card.is-highlighted { outline: 2.5px solid var(--accent); box-shadow: 0 0 0 5px rgba(37,99,235,0.16); }
 </style>
 </head>
 <body>
@@ -2099,10 +2107,6 @@
 
         <div class="top-actions-right">
           <button type="button" class="top-pill-btn" data-open-subscribe title="Subscribe to 8 AM IST Morning Briefing">📬 Subscribe</button>
-          <button type="button" class="top-pill-btn push-toggle-btn" id="header-push-btn" onclick="togglePushNotifications()" title="Enable Real-Time Cyber & Scam Alerts">
-            <span id="push-toggle-icon">🔔</span>
-            <span id="push-toggle-label">Alerts</span>
-          </button>
           <button type="button" class="top-pill-btn pwa-install-btn" id="header-pwa-btn" style="display:none;" onclick="triggerPwaInstall()" title="Install Cipherati App on Device">
             <span>📲 Install App</span>
           </button>
@@ -6162,6 +6166,13 @@
           <button type="button" class="search-clear-btn" id="threat-q-clear" aria-label="Clear search" title="Clear search">✕</button>
         </div>
       </div>
+      <div class="threat-citizen-bridge" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:9px 13px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:12.5px;color:var(--text);">
+        <span><strong>Hit by a scam call or suspicious link?</strong></span>
+        <span style="display:flex;gap:12px;flex-wrap:wrap;font-weight:700;">
+          <a href="./scam-alerts.html" style="color:var(--red-text, #b91c1c);text-decoration:underline;">1930 Helpline &amp; Scams →</a>
+          <a href="./phone-safety.html" style="color:#047857;text-decoration:underline;">3-Min Phone Safety →</a>
+        </span>
+      </div>
       <div class="threat-subtabs" id="threat-subtabs">
         <button type="button" class="threat-tab-btn active" data-cat="all" onclick="selectThreatCategory('all', this)">🔥 All Cybersecurity News (21)</button>
         <button type="button" class="threat-tab-btn" data-cat="india-bfsi" onclick="selectThreatCategory('india-bfsi', this)">🇮🇳 India, Banks &amp; NBFCs (8)</button>
@@ -6171,14 +6182,19 @@
     </div>
 
     <!-- PWA & Real-Time Push Notification Banner -->
-    <div class="push-optin-strip" id="push-optin-strip">
+    <div class="push-optin-strip" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
       <div class="push-optin-left">
-        <span class="push-optin-bell">🔔</span>
+        <span class="push-optin-bell">📬</span>
         <div>
-          <strong>Instant Cyber Threat &amp; Scam Alerts</strong>
-          <span>Receive real-time push notifications on mobile and desktop when critical banking breaches or scam waves occur.</span>
+          <strong>Daily 8:00 AM IST Cyber Briefing</strong>
+          <span>Verified CERT-In, RBI &amp; global breach summaries — email or RSS, zero spam.</span>
         </div>
       </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="push-optin-cta" data-open-subscribe>Subscribe Free →</button>
+        <a href="./feed.xml" class="top-pill-btn" style="text-decoration:none;">RSS Feed ↗</a>
+      </div>
+    </div>
       <button type="button" class="push-optin-cta" id="cyber-alert-cta-btn" onclick="togglePushNotifications()">Turn on Alerts</button>
     </div>
 
@@ -7173,6 +7189,16 @@
       </div>
     </div>
 
+    <div style="margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-subtle);">
+      <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:8px;">⚡ Quick check — On a suspicious call or message right now?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:6px 10px;min-height:36px;" onclick="showRedFlagVerdict('otp')">Asked for OTP / UPI PIN / QR to receive</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:6px 10px;min-height:36px;" onclick="showRedFlagVerdict('apk')">Asked to share screen or install .apk / AnyDesk</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:6px 10px;min-height:36px;" onclick="showRedFlagVerdict('arrest')">Threatened arrest, drug parcel, SIM or power cut</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:6px 10px;min-height:36px;" onclick="showRedFlagVerdict('job')">Promised paid likes, VIP IPO, or task payouts</button>
+      </div>
+      <div id="scam-verdict-box" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d;font-size:13px;line-height:1.45;"></div>
+    </div>
     <!-- Scam Categories & Search Filter -->
     <div class="threat-filter-box">
       <div class="threat-search-bar">
@@ -7183,12 +7209,12 @@
       </div>
       <div class="scam-symptom-row" id="scam-symptom-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" role="group" aria-label="What just happened?">
         <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;margin-right:2px;">What happened?</span>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('digital arrest', this)">👮 Police / Customs call</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('apk', this)">📎 .APK / Challan / Invite</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('upi', this)">💸 Wrong UPI / QR</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('call forward', this)">📱 *401* / OTP trick</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('whatsapp', this)">💼 Job / VIP Stock group</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('kyc', this)">👴 Pension / KYC / Bill</button>
+        <button type="button" class="threat-tab-btn" data-group="police" style="font-size:12px;padding:6px 11px;min-height:36px;" onclick="quickScamGroup('police', this)">👮 Police / Customs call</button>
+        <button type="button" class="threat-tab-btn" data-group="apk" style="font-size:12px;padding:6px 11px;min-height:36px;" onclick="quickScamGroup('apk', this)">📎 .APK / Challan / Invite</button>
+        <button type="button" class="threat-tab-btn" data-group="upi" style="font-size:12px;padding:6px 11px;min-height:36px;" onclick="quickScamGroup('upi', this)">💸 Wrong UPI / QR</button>
+        <button type="button" class="threat-tab-btn" data-group="otp" style="font-size:12px;padding:6px 11px;min-height:36px;" onclick="quickScamGroup('otp', this)">📱 *401* / OTP / SIM</button>
+        <button type="button" class="threat-tab-btn" data-group="job" style="font-size:12px;padding:6px 11px;min-height:36px;" onclick="quickScamGroup('job', this)">💼 Job / VIP Stock group</button>
+        <button type="button" class="threat-tab-btn" data-group="kyc" style="font-size:12px;padding:6px 11px;min-height:36px;" onclick="quickScamGroup('kyc', this)">👴 Pension / KYC / Bill</button>
       </div>
       <div class="threat-subtabs" id="scam-subtabs">
         <button type="button" class="threat-tab-btn active" data-cat="all" onclick="selectScamCategory('all', this)">🔥 All Scam Alerts (15)</button>
@@ -9809,9 +9835,7 @@ function renderThreatCards(threats) {
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <div class="threat-meta-time">
-              <span class="threat-date">${esc(item.date)}</span>
-              <span class="threat-sep">·</span>
-              <span class="threat-ago">${esc(liveAgo)}</span>
+              <span class="threat-date">${esc(item.date)}</span>${/ago|just now/i.test(liveAgo) ? ` <span class="threat-sep">·</span> <span class="threat-ago">${esc(liveAgo)}</span>` : ""}
             </div>
             <button class="share-btn" type="button" title="Share cybersecurity news" aria-label="Share news" onclick="shareThreat('${esc(item.id)}')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
@@ -9876,7 +9900,7 @@ function shareScam(id) {
 function shareThreat(id) {
   const item = THREATS_DATA.find(t => t.id === id);
   if (!item) return;
-  const text = "🛡️ " + item.title + "\n\n" + (item.incident || "") + "\n\n📌 Source: " + item.sourceName + (item.ref ? " (" + item.ref + ")" : "") + "\n🔗 Read: " + item.sourceUrl + "\n\nCybersecurity News: " + SITE_URL + "cybersecurity-news.html";
+  const text = "🛡️ " + item.title + "\n\n" + (item.incident || "") + "\n\n📌 Source: " + item.sourceName + (item.ref ? " (" + item.ref + ")" : "") + "\n🔗 Read: " + item.sourceUrl + "\n\nCybersecurity News: " + SITE_URL + "cybersecurity-news.html#threat-" + item.id;
   handleUnifiedShare(text, "Copied cybersecurity news — ready to paste into WhatsApp!");
 }
 
@@ -9892,7 +9916,41 @@ function shareRealityCard(idx) {
 // --- Scam Alerts Client Logic ---
 let SCAMS_DATA = [{"id":"digital-arrest-video-call","category":"messaging","platform":"WhatsApp / Video Call","tag":"Digital Arrest","severity":"critical","title":"The \"Digital Arrest\" Police Video Call","scam":"A caller in uniform claims your Aadhaar or passport was found in an illegal parcel or money laundering probe. They place you on a fraudulent WhatsApp video call or custom video link with a backdrop resembling a police station, CBI, or ED cyber cell, declaring you are under 'Digital Arrest' and coercing you to transfer savings into a fake 'RBI verification escrow'.","protection":"Indian law and law enforcement agencies have NO legal concept of 'Digital Arrest'. Police, CBI, ED, and customs NEVER conduct interrogations, trials, or arrests over video calls. Hang up immediately, block the number, and report to the National Cybercrime Portal or dial 1930.","sourceName":"I4C & PM Mann Ki Baat Cyber Alert","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-10-30","actionLinkText":"National Cyber Helpline: 1930 ↗","actionUrl":"https://cybercrime.gov.in/"},{"id":"traffic-echallan-apk","category":"transport","platform":"SMS / Android APK","tag":"Traffic Challan APK","severity":"critical","title":"The Fake Traffic Fine Message (e-Challan APK)","scam":"You get an SMS claiming your vehicle was caught overspeeding on camera with a pending fine of ₹1,000, and a link to download an app (echallan.apk) to pay before court action. If you install it, the app silently reads all your incoming SMS, steals your bank OTPs, and drains your account.","protection":"Traffic police never send app files to pay fines. Never install any file ending in .apk. Always check and pay traffic fines only on the official government website: echallan.parivahan.gov.in.","sourceName":"I4C (Ministry of Home Affairs) Cyber Alert","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-10-30","actionLinkText":"Official Portal: echallan.parivahan.gov.in ↗","actionUrl":"https://echallan.parivahan.gov.in/"},{"id":"whatsapp-wedding-card-apk","category":"apk-malware","platform":"WhatsApp / Android APK","tag":"Wedding Card Virus","severity":"critical","title":"The WhatsApp \"Wedding Card\" Virus (APK Trojan)","scam":"You receive a message from a friend or relative on WhatsApp saying: \"My cousin is getting married next week, wedding card and venue attached.\" The attached file looks like an invite, but ends in .apk. Installing it infects your phone with a virus that hijacks your WhatsApp, sends the same scam to all your family contacts, and steals your net banking logins.","protection":"Real wedding cards are always photos or PDFs, never an .apk software file. If someone sends an APK file, do not tap it. Call that person on a regular call to tell them their WhatsApp is compromised.","sourceName":"CERT-In Cyber Security Advisory","sourceUrl":"https://www.cert-in.org.in/","verifiedDate":"2026-10-30","actionLinkText":"CERT-In Advisory Desk ↗","actionUrl":"https://www.cert-in.org.in/"},{"id":"accidental-upi-transfer-trap","category":"banking","platform":"UPI / Phone Call","tag":"Wrong UPI Transfer","severity":"high","title":"The \"Wrong UPI Transfer\" Crying Call","scam":"You get a genuine bank alert that ₹30,000 was credited to your account. Seconds later, a crying person calls saying: \"Sir, my child is in the hospital, I sent money to your number by mistake. Please send it back to my UPI ID.\" If you send the money back yourself, you lose your own money—because the original transfer was made using stolen funds. Within 48 hours, cyber police freeze your bank account for receiving criminal money.","protection":"Never transfer the money back yourself. Tell the caller: \"I will not touch this money. Please call your bank and file a wrong-transfer dispute. My bank will reverse it officially.\"","sourceName":"Reserve Bank of India (RBI Sachet Advisory)","sourceUrl":"https://sachet.rbi.org.in/","verifiedDate":"2026-10-30","actionLinkText":"RBI Sachet Portal ↗","actionUrl":"https://sachet.rbi.org.in/"},{"id":"olx-qr-code-receive-trap","category":"banking","platform":"OLX / UPI QR Code","tag":"QR Code Money Trap","severity":"high","title":"The Fake QR Code \"To Receive Payment\" Trap","scam":"You list furniture or a vehicle for sale on OLX or Marketplace. A buyer immediately agrees to the price without negotiation and sends you a UPI QR code saying: \"Scan this QR code and enter your UPI PIN to receive the advance payment of ₹15,000.\" The moment you enter your PIN, ₹15,000 is debited from your account.","protection":"Remember the golden rule of UPI: You NEVER need to enter your UPI PIN or scan a QR code to RECEIVE money. Entering a PIN is only required when money leaves your bank account.","sourceName":"NPCI & National Cyber Crime Reporting Portal","sourceUrl":"https://www.npci.org.in/","verifiedDate":"2026-10-30","actionLinkText":"NPCI Official Portal ↗","actionUrl":"https://www.npci.org.in/"},{"id":"esim-5g-upgrade-hijack","category":"messaging","platform":"eSIM / SMS","tag":"eSIM Hijack","severity":"critical","title":"The \"5G Plus Upgrade\" Number Steal","scam":"A caller claiming to be from Airtel or Jio says they are upgrading your SIM to 5G for free. They tell you to send a simple SMS like eSIM \u003cemail> to 121. The moment you do this, your physical SIM card stops working permanently, and your phone number transfers to the scammer's phone. All your bank SMS OTPs now go to them.","protection":"Never send an eSIM request to any email given by a caller. Telecom companies never call you to set up an eSIM. To upgrade your SIM, always visit an official Airtel/Jio store in person.","sourceName":"DoT (Department of Telecommunications) / Sanchar Saathi","sourceUrl":"https://sancharsaathi.gov.in/","verifiedDate":"2026-10-30","actionLinkText":"Sanchar Saathi Portal ↗","actionUrl":"https://sancharsaathi.gov.in/"},{"id":"fastag-blacklist-panic","category":"transport","platform":"SMS / Web Clone","tag":"FASTag Toll Alert","severity":"high","title":"The FASTag Highway Blacklist Trap","scam":"You get an urgent SMS saying your FASTag is blacklisted or KYC is expired, demanding a ₹45 pending fee within 2 hours or your vehicle will be stopped at the next toll plaza. The link opens a fake cloned website that captures your bank account and debit card details.","protection":"Highway authorities never send SMS links to collect ₹45 or update KYC. Never click links in SMS. If you want to check your FASTag, open your own banking app or Paytm directly.","sourceName":"NPCI & Cyber Crime Coordination Centre","sourceUrl":"https://www.npci.org.in/","verifiedDate":"2026-10-30","actionLinkText":"NPCI Official Portal ↗","actionUrl":"https://www.npci.org.in/"},{"id":"ai-deepfake-voice-clone","category":"messaging","platform":"Phone Call / Audio AI","tag":"AI Voice Clone","severity":"critical","title":"The \"Look-Alike Voice\" AI Deepfake Distress Call","scam":"An elderly parent receives a call that sounds identically like their son or daughter crying in panic: \"Dad, I was in a car crash / police detained me, please send ₹50,000 to this inspector's UPI immediately to avoid lockup.\" The voice is an AI clone generated from a 5-second public Instagram clip.","protection":"Establish a family secret safe-word. Never transfer money under emotional pressure. Hang up immediately and dial your child's number directly on a normal voice call or video call.","sourceName":"CERT-In AI Threat Advisory","sourceUrl":"https://cert-in.org.in/","verifiedDate":"2026-10-30","actionLinkText":"CERT-In Advisory Desk ↗","actionUrl":"https://cert-in.org.in/"},{"id":"electricity-bill-disconnection-sms","category":"banking","platform":"SMS / Remote App","tag":"Power Bill Alert","severity":"high","title":"The Fake Electricity Bill Disconnection Warning","scam":"You get an urgent SMS: \"Dear consumer, your electricity connection will be disconnected tonight at 9:30 PM due to unpaid balance. Call power officer immediately.\" If you call, they tell you to install QuickSupport or AnyDesk to pay ₹11 for KYC update, which gives them full control to drain your bank account.","protection":"Power boards never threaten same-night power cuts over SMS or ask you to call personal mobile numbers. Never install screen-sharing apps on advice from a stranger. Pay bills only via authorized electricity board portals.","sourceName":"Ministry of Power & I4C Advisory","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-10-30","actionLinkText":"National Cyber Helpline: 1930 ↗","actionUrl":"https://cybercrime.gov.in/"},{"id":"part-time-youtube-review-job","category":"messaging","platform":"WhatsApp / Telegram","tag":"Job Task Fraud","severity":"high","title":"The WhatsApp Part-Time \"Hotel Review / Like\" Job","scam":"You get a WhatsApp message offering ₹2,000–₹5,000 per day to like YouTube videos or review hotels. You complete initial tasks and receive ₹300 genuine payout to build trust. Then you are added to a Telegram VIP group and convinced to deposit ₹50,000 to \"unlock\" higher commissions, which you can never withdraw.","protection":"Legitimate businesses never recruit over WhatsApp to pay for video likes. Any scheme paying small token amounts upfront to lure you into depositing larger \"prepaid\" funds is a scam.","sourceName":"Indian Cyber Crime Coordination Centre (I4C)","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-10-30","actionLinkText":"I4C Cybercrime Portal ↗","actionUrl":"https://cybercrime.gov.in/"},{"id":"dot-trai-disconnection-robocall","category":"messaging","platform":"Phone Call / Robocall IVR","tag":"DoT Disconnect Notice","severity":"critical","title":"The DoT / TRAI \"Mobile Number Disconnection in 2 Hours\" Robocall","scam":"An automated IVR robocall says: \"This is the Department of Telecommunications (DoT). Your mobile number will be disconnected in 2 hours due to illegal cybercrime complaints. Press 9 to speak with an officer.\" Pressing 9 routes you to fake police who threaten immediate arrest under PMLA unless you pay money to verify your Aadhaar.","protection":"DoT and TRAI NEVER disconnect phone numbers via automated calls or ask you to press 9. If you receive such a call, hang up immediately. Check your registered mobile connections on the official Sanchar Saathi (sancharsaathi.gov.in) portal or dial 1930.","sourceName":"DoT & Sanchar Saathi Advisory","sourceUrl":"https://sancharsaathi.gov.in/","verifiedDate":"2026-11-04","actionLinkText":"Sanchar Saathi Official Portal ↗","actionUrl":"https://sancharsaathi.gov.in/"},{"id":"fedex-narcotics-customs-parcel","category":"transport","platform":"Phone Call / Video Call","tag":"Customs Drug Parcel","severity":"critical","title":"The FedEx / DHL \"Drugs Found in International Courier\" Threat","scam":"An automated call claiming to be FedEx or DHL claims: \"A courier parcel sent using your Aadhaar to Taiwan or Cambodia containing MDMA drugs, fake passports, and illegal debit cards was intercepted by customs.\" The call is transferred to fake \"Narcotics Control Bureau (NCB)\" or \"Mumbai Crime Branch\" officers over video call who demand financial statements and emergency escrow transfers.","protection":"Courier companies like FedEx and DHL never transfer customer calls to police or narcotics agencies. Police never interrogate suspects or demand security deposits over video calls. Hang up, block, and dial 1930.","sourceName":"I4C & Narcotics Control Bureau (NCB) Advisory","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-11-04","actionLinkText":"National Cyber Helpline: 1930 ↗","actionUrl":"https://cybercrime.gov.in/"},{"id":"deepfake-political-welfare-ads","category":"banking","platform":"Instagram / Facebook / YouTube","tag":"Deepfake Welfare Ads","severity":"high","title":"The Deepfake Government Welfare & PM Yojana Ads","scam":"Sponsored video ads on Facebook, Instagram, or YouTube feature hyper-realistic AI deepfakes of government leaders and ministers announcing instant \"₹5,000 festive relief funds\" or \"free smartphone subsidies\". Clicking the link directs you to an unauthorized portal that triggers a UPI Collect Request (which debits your account) or installs banking malware.","protection":"Government welfare schemes are never disbursed via social media ads or UPI collect requests. Entering your UPI PIN always DEDUCTS money from your bank account. Verify official government schemes only on .gov.in portals.","sourceName":"I4C National Cybercrime Threat Analytics Unit (NCTAU)","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-11-04","actionLinkText":"I4C Cybercrime Advisory ↗","actionUrl":"https://cybercrime.gov.in/"},{"id":"customer-care-screen-share-hijack","category":"banking","platform":"Google Search / WhatsApp Video","tag":"Screen Share Refund","severity":"critical","title":"The Fake Google Customer Care & Screen Share Hijack","scam":"When searching for Swiggy, Zomato, IRCTC, or bank customer support on Google, users dial a fake number placed by scammers. The fake agent says: \"To process your ₹200 refund, share your screen on WhatsApp video call or install AnyDesk/QuickSupport.\" Once screen sharing starts, the scammer initiates a bank transfer and reads the incoming OTP directly off the live screen.","protection":"Never search for customer service phone numbers on Google Search; always use the in-app help section. Never share your mobile screen or accept screen-sharing requests during a customer support call.","sourceName":"Reserve Bank of India (RBI Sachet Advisory)","sourceUrl":"https://sachet.rbi.org.in/","verifiedDate":"2026-11-04","actionLinkText":"RBI Sachet Portal ↗","actionUrl":"https://sachet.rbi.org.in/"},{"id":"corporate-malware-zip-mca","category":"apk-malware","platform":"Email / WhatsApp","tag":"Corporate Infostealer","severity":"critical","title":"The Corporate Tax & MCA Notice Archive Trap (Infostealer ZIP)","scam":"Accountants, CAs, company directors, and finance personnel receive an urgent email or WhatsApp: \"Statutory notice regarding pending tax filing discrepancies / MCA audit. Attached: Statement_of_Account.zip or MCA_Notice.zip.\" Extracting the file runs a disguised Windows executable that quietly exfiltrates corporate net banking tokens, DSC credentials, and browser passwords.","protection":"Tax authorities and the Ministry of Corporate Affairs (MCA) never send audit notices as compressed .zip or .rar files via WhatsApp or personal email. Check all corporate filings directly on the official mca.gov.in portal.","sourceName":"I4C Corporate Threat Advisory & CERT-In","sourceUrl":"https://www.cert-in.org.in/","verifiedDate":"2026-11-04","actionLinkText":"CERT-In Advisory Desk ↗","actionUrl":"https://www.cert-in.org.in/"},{"id":"pensioner-jeevan-pramaan-kyc","category":"banking","platform":"Phone Call / WhatsApp","tag":"Pensioner KYC Fraud","severity":"high","title":"The Pensioner \"Digital Life Certificate / Jeevan Pramaan\" KYC Scam","scam":"Fraudsters call senior citizens posing as bank or pension disbursement officers: \"Your annual digital life certificate (Jeevan Pramaan) is expiring today. Your pension will stop next month unless verified right now.\" The caller asks for Aadhaar OTPs or asks them to install a remote-access app to \"scan their face\", instantly draining the pensioner's life savings.","protection":"Pension authorities never call to ask for Aadhaar OTPs or banking passwords to submit Jeevan Pramaan. Senior citizens should submit life certificates only via the official Jeevan Pramaan Face App or in person at bank branches or post offices.","sourceName":"Ministry of Personnel, Public Grievances and Pensions & I4C","sourceUrl":"https://cybercrime.gov.in/","verifiedDate":"2026-11-04","actionLinkText":"National Cyber Helpline: 1930 ↗","actionUrl":"https://cybercrime.gov.in/"},{"id":"airport-lounge-card-expiry-phishing","category":"banking","platform":"SMS / Web Clone","tag":"Lounge Pass Phishing","severity":"high","title":"The Airport Lounge & Credit Card Points Phishing Link","scam":"You receive an SMS: \"Your complimentary airport lounge access and reward points expire tonight. Re-verify your card benefits immediately: [shortened link]\". The link opens a cloned DreamFolks/bank webpage asking for card number, CVV, expiry, and OTP, allowing fraudsters to make high-value international transactions.","protection":"Banks and airport lounge operators never send SMS links threatening sudden cancellation of lounge privileges. Never enter card CVV or OTPs on links received via SMS. Check card benefits directly in your bank's official app.","sourceName":"CERT-In Financial Phishing Advisory","sourceUrl":"https://www.cert-in.org.in/","verifiedDate":"2026-11-04","actionLinkText":"CERT-In Advisory Desk ↗","actionUrl":"https://www.cert-in.org.in/"},{"id":"india-post-parcel-address-smishing","category":"transport","platform":"SMS / Web Clone","tag":"Courier Address Trap","severity":"high","title":"The Fake Courier Delivery / Incomplete Address Trap","scam":"You receive an SMS from \"India Post\" or \"Courier\": \"Your package cannot be delivered due to an incomplete house number. Update your address within 24 hours or parcel will be returned.\" The link opens an India Post cloned webpage asking for a ₹25 redelivery fee, harvesting your debit card number and OTP.","protection":"India Post never sends SMS links asking for fee payments to correct addresses. Track parcels only using the tracking number directly on the official indiapost.gov.in website.","sourceName":"India Post & PIB Fact Check","sourceUrl":"https://www.indiapost.gov.in/","verifiedDate":"2026-10-30","actionLinkText":"Official India Post Tracking ↗","actionUrl":"https://www.indiapost.gov.in/"},{"id":"stock-market-whatsapp-ipo-group","category":"banking","platform":"WhatsApp / Fake App","tag":"Fake IPO Scheme","severity":"critical","title":"The Bogus Stock Market \"VIP Institutional IPO\" Group","scam":"You are added to a WhatsApp group named after a famous global brokerage. \"Mentors\" promise guaranteed 100% allocation in blockbuster IPOs and instruct you to trade through a customized app. The app shows massive fake profits, but when you attempt to withdraw, they demand a 20% \"tax release fee\" and freeze your account.","protection":"SEBI-registered brokerages never conduct institutional IPO bidding or accept investments via WhatsApp groups. Never deposit money into personal accounts for stock market trading.","sourceName":"Securities and Exchange Board of India (SEBI)","sourceUrl":"https://www.sebi.gov.in/","verifiedDate":"2026-10-30","actionLinkText":"SEBI Investor Portal ↗","actionUrl":"https://www.sebi.gov.in/"}];
 let activeScamCategory = "all";
+let activeScamGroup = "";
 let scamSearchQ = "";
+const SCAM_GROUPS = {
+  police: /digital.?arrest|fedex|customs|narcotics|dot.?trai|robocall|voice.?clone|sextortion|money.?mule/i,
+  apk: /apk|wedding|challan|mca.?zip|zip|accessibility|overlay|malware/i,
+  upi: /upi|qr.?code|autopay|refund|collect|welfare.?ad/i,
+  otp: /call.?forward|401|ussd|esim|sim.?swap|screen.?share|linked.?device|qr.*linked|boss.?scam/i,
+  job: /job|youtube|review|ipo|stock|pig.?butch|overseas|wfh|registration.?fee/i,
+  kyc: /pension|jeevan|rekyc|aadhaar|pan|electricity|bill|fastag|tax|lounge|india.?post|courier|hotel|maps|insurance/i
+};
+function quickScamGroup(grp, btn) {
+  const same = activeScamGroup === grp;
+  activeScamGroup = same ? "" : grp;
+  activeScamCategory = "all";
+  scamSearchQ = "";
+  const input = document.getElementById("scam-q");
+  if (input) input.value = "";
+  document.querySelectorAll("#scam-symptom-chips .threat-tab-btn").forEach(b => b.classList.remove("active"));
+  if (!same && btn) btn.classList.add("active");
+  document.querySelectorAll("#scam-subtabs .threat-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+  filterScams();
+}
+function showRedFlagVerdict(kind) {
+  const map = {
+    otp: ["100% SCAM — Do NOT share any OTP or enter your UPI PIN.", "You NEVER enter a UPI PIN or scan a QR code to receive money or refunds. Hang up immediately.", "upi"],
+    apk: ["100% SCAM — Hang up & DO NOT install or share screen.", "Banks, power boards & police never send .apk files or ask for AnyDesk/QuickSupport. If already installed: Airplane Mode ON, uninstall while offline, call 1930 from another phone.", "apk"],
+    arrest: ["100% SCAM — Hang up immediately.", "There is NO 'Digital Arrest' in Indian law. Police, CBI, DoT, couriers & power boards never demand money over video calls or robocalls.", "police"],
+    job: ["100% SCAM — Stop sending money immediately.", "No real job asks you to deposit money to unlock salary, and SEBI brokers never run VIP IPOs on WhatsApp.", "job"]
+  };
+  const info = map[kind]; if (!info) return;
+  const box = document.getElementById("scam-verdict-box");
+  if (box) { box.style.display = "block"; box.innerHTML = "<strong>" + info[0] + "</strong><br>" + info[1]; }
+  const chip = document.querySelector('#scam-symptom-chips button[data-group="' + info[2] + '"]');
+  if (chip) quickScamGroup(info[2], chip);
+}
 
 function selectScamCategory(catId, btnEl) {
   activeScamCategory = catId;
@@ -9939,6 +9997,10 @@ function filterScams() {
     if (cat !== "all" && s.category !== cat) {
       matches = false;
     }
+    if (activeScamGroup && SCAM_GROUPS[activeScamGroup]) {
+      const grpHay = (s.id + " " + s.title + " " + (s.tag || "") + " " + (s.platform || "") + " " + s.scam).toLowerCase();
+      if (!SCAM_GROUPS[activeScamGroup].test(grpHay)) matches = false;
+    }
     const normQ = scamSearchQ.replace(/[-_]+/g, " ");
     if (normQ && !fullText.includes(normQ)) {
       matches = false;
@@ -9949,7 +10011,7 @@ function filterScams() {
   });
 
   if (countBadge) {
-    if (!scamSearchQ && cat === "all") {
+    if (!scamSearchQ && cat === "all" && !activeScamGroup) {
       countBadge.textContent = "Showing all " + SCAMS_DATA.length + " verified scam alerts";
     } else {
       countBadge.textContent = "Showing " + matchCount + " of " + SCAMS_DATA.length + " scam alerts";
@@ -10236,7 +10298,6 @@ async function openNewsletterPreview() {
       <div id="modal-newsletter-feedback" class="newsletter-feedback" style="display:none;"></div>
       <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--line);padding-top:8px;">
         <span>🔒 1-click unsubscribe anytime</span>
-        <button type="button" onclick="togglePushNotifications()" style="background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;padding:0;">🔔 Turn on Lockscreen Alerts</button>
       </div>
     </div>
   `;
