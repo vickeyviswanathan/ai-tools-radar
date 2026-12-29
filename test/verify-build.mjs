@@ -243,7 +243,7 @@ const blankWithoutNoopener = [...indexHtml.matchAll(/<a[^>]+target="_blank"[^>]*
 assert(blankWithoutNoopener.length === 0, `All target="_blank" links include rel="noopener noreferrer" (${blankWithoutNoopener.length} missing)`);
 
 const swCode = readFileSync("public/sw.js", "utf8");
-assert(swCode.includes('parsed.hostname === "cipherati.com"'), "Service Worker notificationclick enforces strict same-origin / cipherati.com allowlist");
+assert(swCode.includes("url.origin !== self.location.origin") && swCode.includes("parsed.origin === self.location.origin"), "Service Worker enforces strict same-origin guard on fetch and notificationclick");
 
 const serverCode = readFileSync("server.mjs", "utf8");
 assert(serverCode.includes("verifyAdminToken") && serverCode.includes("checkRateLimit") && serverCode.includes("MAX_BODY_BYTES"), "server.mjs enforces admin authentication on /api/refresh, rate limiting on /api/submit, and 16KB body cap");

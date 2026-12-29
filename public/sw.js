@@ -38,6 +38,11 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
+  // Strict same-origin guard: never intercept or cache cross-origin scripts/analytics
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
   // Bypass cache for data feeds and analytics to guarantee real-time threat intelligence
   if (url.pathname.includes("/data/") || url.searchParams.has("v") || event.request.method !== "GET") {
     return;
@@ -102,7 +107,7 @@ self.addEventListener("push", (event) => {
 
     event.waitUntil(self.registration.showNotification(title, options));
   } catch (err) {
-    const text = event.data.text();
+    const text = String(event.data.text() || "").slice(0, 280);
     event.waitUntil(
       self.registration.showNotification("🚨 Cipherati Alert", {
         body: text,
@@ -122,7 +127,7 @@ self.addEventListener("notificationclick", (event) => {
   let targetUrl = "./#news";
   try {
     const parsed = new URL(rawUrl, self.location.origin);
-    if (parsed.origin === self.location.origin || parsed.hostname === "cipherati.com") {
+    if (parsed.origin === self.location.origin && (parsed.protocol === "https:" || parsed.protocol === "http:")) {
       targetUrl = parsed.href;
     }
   } catch {
@@ -132,10 +137,12 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((windowClients) => {
       for (const client of windowClients) {
-        if (client.url.includes("cipherati.com") && "focus" in client) {
-          client.navigate(targetUrl);
-          return client.focus();
-        }
+        try {
+          if (new URL(client.url).origin === self.location.origin && "focus" in client) {
+            client.navigate(targetUrl);
+            return client.focus();
+          }
+        } catch {}
       }
       if (clients.openWindow) {
         return clients.openWindow(targetUrl);

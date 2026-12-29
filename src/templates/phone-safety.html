@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>WhatsApp &amp; Phone Safety Checklist (Android &amp; iPhone) | Cipherati</title>
   <meta name="description" content="Complete 6-phase, 40-check guide to protect any Android or iPhone: WhatsApp Privacy checkup, auto-download off, Strict account settings, remote-access app sweep, Chrome notification block, Theft Protection, eSIM/PORT 1900, Aadhaar lock, and UPI defense." />
   <meta name="robots" content="index, follow" />
@@ -991,7 +994,7 @@
       try {
         const raw = localStorage.getItem(KEY);
         const s = raw ? JSON.parse(raw) : migrateV4();
-        return { ...def, ...s, done: s && typeof s.done === "object" && s.done ? s.done : {} };
+        const merged = { ...def, ...s, done: s && typeof s.done === "object" && s.done ? s.done : {} }; if (!Object.prototype.hasOwnProperty.call(UI, merged.lang)) merged.lang = "en"; merged.famName = String(merged.famName || "").slice(0, 40); merged.famPhone = String(merged.famPhone || "").slice(0, 20); return merged;
       } catch { return { ...def, done: {} }; }
     })();
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
@@ -1296,8 +1299,8 @@
     document.getElementById("modeWizard").addEventListener("click", () => { stopSpeech(); state.mode = "wizard"; save(); render(); });
     document.getElementById("modeList").addEventListener("click", () => { stopSpeech(); state.mode = "list"; save(); render(); });
     document.getElementById("famSaveBtn").addEventListener("click", () => {
-      state.famName = document.getElementById("famName").value.trim();
-      state.famPhone = document.getElementById("famPhone").value.trim();
+      state.famName = document.getElementById("famName").value.trim().slice(0, 40);
+      state.famPhone = document.getElementById("famPhone").value.trim().slice(0, 20);
       save(); render(); toast("Saved on this phone");
     });
     document.getElementById("famClearBtn").addEventListener("click", () => {

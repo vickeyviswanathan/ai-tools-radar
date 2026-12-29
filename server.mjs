@@ -23,6 +23,13 @@ const rateLimitBuckets = new Map();
 
 function checkRateLimit(ip, limitPerMin = 10) {
   const nowMs = Date.now();
+  if (rateLimitBuckets.size > 1000) {
+    for (const [k, tsList] of rateLimitBuckets) {
+      const fresh = tsList.filter((ts) => nowMs - ts < 60_000);
+      if (fresh.length === 0) rateLimitBuckets.delete(k);
+      else rateLimitBuckets.set(k, fresh);
+    }
+  }
   const bucket = rateLimitBuckets.get(ip) || [];
   const active = bucket.filter((ts) => nowMs - ts < 60_000);
   if (active.length >= limitPerMin) {
@@ -98,7 +105,12 @@ if (config.ingestIntervalMin > 0) {
 }
 
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
+  let url;
+  try {
+    url = new URL(req.url || "/", "http://127.0.0.1");
+  } catch {
+    return send(res, 400, { error: "Invalid request URL" });
+  }
 
   try {
     // 1. API: GET /api/data?view=new|trending&period=day|week|month&q=&category=
