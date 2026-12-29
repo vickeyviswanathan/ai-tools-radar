@@ -471,11 +471,12 @@
         <div id="brandPicker" style="display:flex;align-items:center;gap:6px;">
           <label for="brandSelect" id="lblBrand">Brand:</label>
           <select id="brandSelect">
-            <option value="generic">Pixel / Stock / Motorola</option>
+            <option value="oneplus">OnePlus (OxygenOS — Nord CE 4, etc.)</option>
+            <option value="oppo">OPPO / Realme (ColorOS)</option>
             <option value="samsung">Samsung (One UI)</option>
             <option value="xiaomi">Xiaomi / Redmi / POCO</option>
-            <option value="oneplus">OnePlus (OxygenOS)</option>
-            <option value="vivo">Vivo / Oppo / Realme</option>
+            <option value="vivo">Vivo / iQOO (FuntouchOS)</option>
+            <option value="generic">Pixel / Stock / Motorola</option>
             <option value="other">Other Android</option>
           </select>
         </div>
@@ -683,11 +684,18 @@
         id: "p3", sub: "APKs, AnyDesk sweep, Chrome pop-ups, permissions & DNS · ~2 min",
         items: [
           { id: "d1", title: "Block unknown APK installs & Samsung Auto Blocker", hint: "Android #1 malware lock · iOS blocks APKs",
-            ap: { generic: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"], samsung: ["Settings", "Security and privacy", "Auto Blocker → ON"], xiaomi: ["Settings", "Privacy protection", "Special permissions", "Install unknown apps → OFF"], oneplus: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"], vivo: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"] },
-            ip: ["iOS blocks APKs by default", "Privacy & Security", "Lockdown Mode (optional)"],
-            p: "Android: set Allow from this source OFF for WhatsApp, Chrome, File Manager, Telegram, and all browsers. Samsung: turn Auto Blocker ON.",
+            ap: {
+              generic: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"],
+              oneplus: ["Settings", "Security & privacy", "More security & privacy", "Installation sources → OFF"],
+              oppo: ["Settings", "Security & privacy", "More security and privacy", "Install unknown apps → OFF"],
+              samsung: ["Settings", "Security and privacy", "Auto Blocker → ON"],
+              xiaomi: ["Settings", "Privacy protection", "Special permissions", "Install unknown apps → OFF"],
+              vivo: ["Settings", "Apps", "Special app access", "Install unknown apps → OFF"]
+            },
+            ip: ["iOS blocks APKs by default", "Settings", "Privacy & Security", "Lockdown Mode (optional)"],
+            p: "Android: turn OFF unknown app installation for WhatsApp, Chrome, File Manager, Telegram, and all browsers. On OnePlus OxygenOS it is named 'Installation sources'. Samsung: turn Auto Blocker ON.",
             why: "Stops fake .apk files received on WhatsApp from installing.",
-            m: (ios) => ios ? mk("iOS Install Safety", [["Sideloaded APKs", "Blocked", "hi"], ["Lockdown Mode", "Optional ›"]], "iOS blocks APKs natively") : mk("Install unknown apps", [["WhatsApp", "OFF", "wn"], ["Chrome / Browsers", "OFF", "wn"], ["File Manager", "OFF", "wn"], ["Auto Blocker (Samsung)", "ON", "hi"]], "Turn ALL unknown sources OFF") },
+            m: (ios) => ios ? mk("iOS Install Safety", [["Sideloaded APKs", "Blocked", "hi"], ["Lockdown Mode", "Optional ›"]], "iOS blocks APKs natively") : mk("Installation sources", [["WhatsApp", "OFF", "wn"], ["Chrome / Browsers", "OFF", "wn"], ["File Manager", "OFF", "wn"], ["Auto Blocker (Samsung)", "ON", "hi"]], "Turn ALL unknown sources OFF") },
           { id: "d2", title: "Remove remote-access apps", hint: "AnyDesk, TeamViewer, RustDesk, AirDroid",
             ap: { generic: ["Settings", "Apps", "See all apps"] }, ip: ["Settings", "General", "iPhone Storage"],
             p: "Uninstall AnyDesk, TeamViewer QuickSupport, RustDesk, AirDroid, HopToDesk, or UltraViewer unless actively used by you for IT work.",
@@ -699,22 +707,36 @@
             why: "Warns before dangerous apps or fake banking sites load.",
             m: (ios) => ios ? mk("Safari", [["Fraudulent Warning", "ON", "hi"], ["Prevent Tracking", "ON", "hi"]], "Keep both ON") : mk("Play Protect", [["Scan apps", "ON", "hi"], ["Harmful app detection", "ON", "hi"]], "Keep both ON") },
           { id: "d4", title: "Audit high-risk permissions & blank-icon apps", hint: "SMS, Accessibility, Notification Access, Device Admin",
-            ap: { generic: ["Settings", "Security & privacy", "Permission manager"], samsung: ["Settings", "Security and privacy", "Permission manager"], xiaomi: ["Settings", "Privacy protection", "Special permissions"], oneplus: ["Settings", "Privacy", "Permission manager"], vivo: ["Settings", "Privacy", "Permission manager"] },
+            ap: {
+              generic: ["Settings", "Security & privacy", "Permission manager"],
+              oneplus: ["Settings", "Security & privacy", "Privacy controls", "Permission manager"],
+              oppo: ["Settings", "Security & privacy", "Permission manager"],
+              samsung: ["Settings", "Security and privacy", "Permission manager"],
+              xiaomi: ["Settings", "Privacy protection", "Special permissions"],
+              vivo: ["Settings", "Privacy", "Permission manager"]
+            },
             ip: ["Settings", "Privacy & Security", "Safety Check"],
-            l: ["Android: remove unknown apps from SMS, Accessibility, Display over other apps, Notification access (reads OTPs!), and Device admin apps. Scroll All apps for blank icons.", "iPhone: turn Allow Apps to Track OFF and run Privacy & Security → Safety Check."],
+            l: ["Android: remove unknown apps from SMS, Accessibility, Display over other apps, Notification access (reads OTPs!), and Device admin apps. Scroll All apps for blank icons.", "iPhone 15: turn Allow Apps to Track OFF and run Settings → Privacy & Security → Safety Check."],
             why: "Hidden spyware abuses Accessibility & Notification Access to steal OTPs.",
-            m: (ios) => ios ? mk("Safety Check", [["Tracking", "OFF", "hi"], ["Manage Sharing", "Review ›", "hi"]], "Audit shared apps & access") : mk("Risky Permissions", [["SMS / Accessibility", "Audit ›", "wn"], ["Notification access", "Audit ›", "wn"], ["Device admin apps", "Audit ›", "wn"]], "Revoke unknown apps") },
+            m: (ios) => ios ? mk("Safety Check", [["Tracking", "OFF", "hi"], ["Manage Sharing", "Review ›", "hi"]], "Audit shared apps & access") : mk("Permission manager", [["SMS / Accessibility", "Audit ›", "wn"], ["Notification access", "Audit ›", "wn"], ["Device admin apps", "Audit ›", "wn"]], "Revoke unknown apps") },
           { id: "d5", title: "Kill browser site-notification spam & pop-ups", hint: "Stops fake '4 viruses detected!' Chrome alerts",
             ap: { generic: ["Chrome", "⋮", "Settings", "Site settings", "Notifications"] }, ip: ["Settings", "Apps", "Safari", "Block Pop-ups → ON"],
             p: "Clear allowed unknown sites under Chrome → Site settings → Notifications, and turn Pop-ups and redirects OFF.",
             why: "90% of scary fake-virus pop-ups on Android come from allowed browser notifications.",
             m: () => mk("Site settings", [["Notifications (unknown)", "Block", "wn"], ["Pop-ups & redirects", "OFF", "hi"]], "Stop fake virus pop-ups") },
           { id: "d6", title: "Private DNS / iCloud+ Private Relay", hint: "System-wide phishing domain blocker",
-            ap: { generic: ["Settings", "Network & internet", "Private DNS", "dns.quad9.net"], samsung: ["Settings", "Connections", "More connection settings", "Private DNS"], xiaomi: ["Settings", "More connectivity options", "Private DNS"], oneplus: ["Settings", "Connection & sharing", "Private DNS"], vivo: ["Settings", "Network & internet", "Private DNS"] },
+            ap: {
+              generic: ["Settings", "Network & internet", "Private DNS", "dns.quad9.net"],
+              oneplus: ["Settings", "Connection & sharing", "Private DNS", "Specified DNS"],
+              oppo: ["Settings", "Connection & sharing", "Private DNS", "Specified DNS"],
+              samsung: ["Settings", "Connections", "More connection settings", "Private DNS"],
+              xiaomi: ["Settings", "More connectivity options", "Private DNS"],
+              vivo: ["Settings", "Network & internet", "Private DNS"]
+            },
             ip: ["Settings", "Your Name", "iCloud", "Private Relay (iCloud+)"],
-            p: "Android: choose Provider hostname, type dns.quad9.net (free, no account), and Save. iPhone: turn on iCloud+ Private Relay or free Quad9 DNS profile.",
+            p: "OnePlus/OPPO: choose 'Specified DNS' (or 'Designated Private DNS'), type dns.quad9.net, and Save. Pixel/Samsung: choose 'Private DNS provider hostname'. iPhone: enable iCloud+ Private Relay if subscribed.",
             why: "Blocks known phishing domains across all browsers and apps.",
-            m: (ios) => ios ? mk("Private Relay", [["Private Relay", "ON", "hi"], ["IP Location", "General"]], "Encrypts Safari browsing") : mk("Private DNS", [["Provider hostname", "dns.quad9.net", "hi"]], "Type dns.quad9.net → Save") },
+            m: (ios) => ios ? mk("Private Relay", [["Private Relay", "ON", "hi"], ["IP Location", "General"]], "Encrypts Safari browsing") : mk("Private DNS", [["Specified DNS", "dns.quad9.net", "hi"]], "Type dns.quad9.net → Save") },
           { id: "d7", title: "Chrome Enhanced Safe Browsing, Spam & Default SMS", hint: "Filter scam calls, SMS & verify default inbox",
             ap: { generic: ["Chrome → Safe Browsing → Enhanced", "Phone & Messages → Spam ON"] }, ip: ["Settings", "Apps", "Phone / Messages", "Silence & Filter"],
             l: ["Chrome: Privacy & security → Safe Browsing → Enhanced protection.", "Phone app: Caller ID & spam / Silence Unknown Callers (optional if expecting deliveries).", "Messages: Spam protection / Filter Unknown Senders ON; verify Default SMS is Google/Samsung Messages."],
@@ -760,17 +782,29 @@
       {
         id: "p5", sub: "Lock screen, Control Center, Theft lock, Find My & Repair · ~1 min",
         items: [
-          { id: "t1", title: "Hide OTPs & sensitive notifications when locked", hint: "Hide sensitive content / When Unlocked",
-            ap: { generic: ["Settings", "Notifications", "Lock screen", "Hide sensitive content"], samsung: ["Settings", "Lock screen and AOD", "Notifications", "Hide content"], xiaomi: ["Settings", "Notifications", "Lock screen", "Hide content"], oneplus: ["Settings", "Notifications", "Lock screen", "Hide details"], vivo: ["Settings", "Notifications", "Lock screen", "Hide sensitive content"] },
+          { id: "t1", title: "Hide OTPs & sensitive notifications when locked", hint: "Hide content / Display title only / When Unlocked",
+            ap: {
+              generic: ["Settings", "Notifications", "Lock screen", "Hide sensitive content"],
+              oneplus: ["Settings", "Notifications & status bar", "Lock screen", "Hide content"],
+              oppo: ["Settings", "Notifications & status bar", "Lock screen", "Display title only"],
+              samsung: ["Settings", "Lock screen and AOD", "Notifications", "Hide content"],
+              xiaomi: ["Settings", "Notifications", "Lock screen", "Hide content"],
+              vivo: ["Settings", "Notifications", "Lock screen", "Hide sensitive content"]
+            },
             ip: ["Settings", "Notifications", "Show Previews", "When Unlocked"],
-            p: "Prevents OTPs, bank alerts, and private messages from showing on a locked phone.",
+            p: "Prevents OTPs, bank alerts, and private messages from showing on a locked phone. On OPPO ColorOS pick 'Display title only' or 'Do not show'.",
             why: "Stops instant lock-screen OTP theft.",
-            m: (ios) => mk("Lock Screen", [[ios ? "Show Previews" : "Notifications", ios ? "Unlocked" : "Hide", "hi"]], "Hide OTPs while locked") },
-          { id: "t2", title: "Lock Control Center & USB on lock screen", hint: "Stops thief from switching on Airplane Mode",
-            ap: { generic: ["Settings", "Lock screen", "Require unlock for Wi-Fi / Power off"] }, ip: ["Settings", "Face ID & Passcode", "Allow Access When Locked"],
-            p: "iPhone: turn Control Center & Accessories OFF under Allow Access When Locked. Android (if supported): require unlock to turn off Data/Wi-Fi/power.",
-            why: "Stops thieves from disconnecting Find My immediately.",
-            m: () => mk("When Locked", [["Control Center", "OFF", "hi"], ["USB / Accessories", "OFF", "hi"]], "Block Airplane Mode bypass") },
+            m: (ios) => mk("Lock screen", [[ios ? "Show Previews" : "Notifications", ios ? "When Unlocked" : "Hide / Title only", "hi"]], "Hide OTPs while locked") },
+          { id: "t2", title: "Lock notification drawer / Control Center when locked", hint: "Stops thief from switching on Airplane Mode",
+            ap: {
+              generic: ["Settings", "Lock screen", "Require unlock for quick settings"],
+              oneplus: ["Settings", "Notifications & status bar", "Lock screen", "Swipe down → OFF"],
+              oppo: ["Settings", "Notifications & status bar", "Lock screen", "Swipe down → OFF"]
+            },
+            ip: ["Settings", "Face ID & Passcode", "Allow Access When Locked"],
+            p: "iPhone 15: turn Control Center & Accessories OFF under Allow Access When Locked. OnePlus/OPPO: turn OFF 'Swipe down on Lock screen to view notification drawer'.",
+            why: "Stops thieves from turning on Airplane Mode immediately.",
+            m: (ios) => ios ? mk("Allow Access Locked", [["Control Center", "OFF", "hi"], ["Accessories", "OFF", "hi"]], "Block Airplane Mode bypass") : mk("Lock screen", [["Swipe down drawer", "OFF", "hi"]], "Block Airplane Mode bypass") },
           { id: "t3", title: "Theft Protection / Stolen Device Protection", hint: "Auto-locks if phone is snatched",
             ap: { generic: ["Settings", "Google", "All services", "Theft protection"] }, ip: ["Settings", "Face ID & Passcode", "Stolen Device Protection → ON"],
             l: ["Android: enable Theft Detection Lock, Offline Device Lock & Remote Lock.", "iPhone: enable Stolen Device Protection + Security Delay (Away from Familiar Locations)."],
@@ -787,10 +821,10 @@
             why: "Lets you locate or wipe a lost phone remotely.",
             m: () => mk("Find My", [["Account 2FA", "ON", "hi"], ["Find My Device", "ON", "hi"]], "Ready for loss or theft") },
           { id: "t6", title: "Emergency SOS, Medical ID & Repair Mode", hint: "Never give your PIN to a repair shop",
-            ap: { generic: ["Settings", "Safety & emergency", "Maintenance / Repair Mode"] }, ip: ["Health app → Medical ID", "Backup + wipe before repair"],
-            l: ["Set 5-press Emergency SOS + safe Medical ID (blood group & family contact only — no home address or ID numbers).", "Before handing a phone for repair: enable Samsung Maintenance Mode / Pixel Repair Mode (or back up & wipe)."],
+            ap: { generic: ["Settings", "Safety & emergency", "Maintenance / Repair Mode"], oneplus: ["Settings", "Security & privacy", "System / Repair Mode"], oppo: ["Settings", "Security & privacy", "Repair Mode"] }, ip: ["Health app → Medical ID", "Backup + wipe before repair"],
+            l: ["Set Emergency SOS + safe Medical ID (blood group & family contact only — no home address or ID numbers).", "Before handing a phone for repair: enable Repair/Maintenance Mode if available, or back up & factory wipe."],
             why: "Keeps personal data & photos sealed during service repairs.",
-            m: () => mk("SOS & Repair", [["Emergency SOS", "ON", "hi"], ["Repair / Maint. Mode", "Use ›", "hi"]], "Never share unlock PIN") }
+            m: () => mk("SOS & Repair", [["Emergency SOS", "ON", "hi"], ["Repair Mode", "If available", "hi"]], "Never share unlock PIN") }
         ]
       },
       {
