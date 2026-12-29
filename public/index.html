@@ -2006,12 +2006,19 @@
     .pillar-grid { grid-template-columns: 1fr; }
     .home-hero { padding: 22px 18px; }
   }
-  /* Mobile header clearance fix */
-  @media (max-width: 540px) {
-    .top-command-row { gap: 6px !important; }
-    .top-actions-right { gap: 6px !important; }
-    .top-pill-btn[data-open-subscribe] { padding: 6px 10px !important; font-size: 12px !important; white-space: nowrap; }
-    .global-omnibox-wrap { margin-right: 2px !important; } .global-omnibox-input::placeholder { color: transparent !important; }
+  /* Mobile header layout fix: clean 2-row stack, zero collision, zero right-edge clip */
+  @media (max-width: 680px) {
+    .top-command-row { flex-wrap: wrap !important; gap: 8px !important; align-items: center !important; }
+    .mobile-brand-group { flex: 1 1 auto !important; min-width: 0 !important; }
+    .top-actions-right { flex: 0 0 auto !important; gap: 6px !important; margin-left: auto !important; }
+    .top-pill-btn[data-open-subscribe] { padding: 6px 10px !important; font-size: 12px !important; white-space: nowrap !important; }
+    #header-pwa-btn { display: none !important; }
+    #theme-toggle-label { display: none !important; }
+    #header-theme-btn { padding: 6px 9px !important; min-width: 34px !important; justify-content: center !important; }
+    .global-omnibox-wrap { order: 3 !important; flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+    .global-omnibox-input { width: 100% !important; }
+    .global-omnibox-input::placeholder { color: var(--text-muted) !important; }
+    .omnibox-kbd { display: none !important; }
   }
   .threat-card.is-highlighted { outline: 2.5px solid var(--accent); box-shadow: 0 0 0 5px rgba(37,99,235,0.16); }
 </style>
