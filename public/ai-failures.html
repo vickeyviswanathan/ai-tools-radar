@@ -53,7 +53,16 @@
   a:hover { text-decoration: underline; }
   header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
   .hdr { max-width: 1180px; margin: 0 auto; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16.5px; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16.5px; color: var(--text); text-decoration: none !important; white-space: nowrap; }
+  .brand:hover { text-decoration: none !important; }
+  .menu-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 17px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .drawer-bg { position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,.45); display: none; }
+  .drawer-bg.open { display: block; }
+  .drawer { position: fixed; top: 0; left: 0; bottom: 0; z-index: 81; width: 270px; max-width: 82vw; background: var(--surface); border-right: 1px solid var(--line); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; transform: translateX(-100%); transition: transform .2s ease; }
+  .drawer.open { transform: translateX(0); }
+  .drawer a { padding: 10px 12px; border-radius: 10px; color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .drawer a:hover { background: var(--surface-2); text-decoration: none; }
+  .drawer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 0 4px; }
   .mark { width: 29px; height: 29px; border-radius: 8px; background: #2563eb; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
   .nav { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
   .pill { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none; }
@@ -124,7 +133,10 @@
 <body>
   <header>
     <div class="hdr">
-      <a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a>
+      <div style="display:flex;align-items:center;gap:9px;">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+        <a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a>
+      </div>
       <nav class="nav" aria-label="Primary navigation">
         <a class="pill hide-m" href="/cyber-self-defense.html">Self-Defense (18m)</a>
         <a class="pill hide-m" href="/phone-safety.html">Phone Safety</a>
@@ -268,7 +280,7 @@
       if (window.cTrack) window.cTrack("ai_failure_share", { channel: "whatsapp" });
       window.open("https://wa.me/?text=" + encodeURIComponent(b.getAttribute("data-wa")), "_blank", "noopener,noreferrer");
     });
-    document.getElementById("themeBtn").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");this.textContent="🌙 Dark";}else{document.documentElement.setAttribute("data-theme","dark");this.textContent="☀️ Light";}try{localStorage.setItem("cipherati-theme",d?"light":"dark");}catch(e){}});
+    document.getElementById("themeBtn").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");this.textContent="🌙 Dark";}else{document.documentElement.setAttribute("data-theme","dark");this.textContent="☀️ Light";}try{localStorage.setItem("cipherati-theme",d?"light":"dark");}catch(e){}});(function(){var m=document.getElementById("menuBtn"),d=document.getElementById("navDrawer"),b=document.getElementById("drawerBg"),x=document.getElementById("drawerClose");if(!m||!d||!b)return;function o(v){d.classList.toggle("open",v);b.classList.toggle("open",v);}m.addEventListener("click",function(){o(true);});b.addEventListener("click",function(){o(false);});if(x)x.addEventListener("click",function(){o(false);});})();
     render();
   })();
   </script>
@@ -298,6 +310,7 @@
   if(n)n.addEventListener("click",function(){set("no");});
 })();
 </script>
+  <div class="drawer-bg" id="drawerBg"></div><nav class="drawer" id="navDrawer" aria-label="Site menu"><div class="drawer-top"><strong>Cipherati</strong><button class="menu-btn" id="drawerClose" type="button" aria-label="Close menu">✕</button></div><a href="/">🏠 Home</a><a href="/ai-tools.html">🧭 AI Tools</a><a href="/ai-realities.html">⚡ AI Realities</a><a href="/ai-failures.html">⚠️ AI Mistakes &amp; Hacks</a><a href="/cybersecurity-news.html">🛡️ Cyber News</a><a href="/scam-alerts.html">🚨 Scam Alerts (1930)</a><a href="/cyber-self-defense.html">🥋 Self-Defense (18m)</a><a href="/phone-safety.html">🔒 Phone Safety</a></nav>
   <script src="/js/subscribe.js" defer></script>
 </body>
 </html>

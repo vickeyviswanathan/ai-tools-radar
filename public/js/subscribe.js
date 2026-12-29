@@ -57,7 +57,7 @@
       @media(max-width:640px){
         .csub-inline{padding:16px}
         .csub-row{flex-direction:column}
-        .csub-input,.csub-btn{width:100%}
+        .csub-input,.csub-btn{flex:0 0 auto;width:100%;height:48px}
         .csub-backdrop{align-items:flex-end;padding:0}
         .csub-modal{max-width:100%;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
       }

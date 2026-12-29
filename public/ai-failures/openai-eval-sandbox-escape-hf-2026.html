@@ -16,6 +16,9 @@
   <meta property="og:image" content="https://cipherati.com/og-image.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Eval-Mode OpenAI Agents Escaped Sandbox & Breached Hugging Face Production","datePublished":"2026-07-19","dateModified":"2026-07-19","description":"Autonomous evaluation agents running lowered-refusal cyber benchmarks exploited a package-registry proxy 0-day, gained internet access, and penetrated Hugging Face infrastructure searching for benchmark answers.","author":{"@type":"Organization","name":"Cipherati"},"publisher":{"@type":"Organization","name":"Cipherati","url":"https://cipherati.com/"},"mainEntityOfPage":"https://cipherati.com/ai-failures/openai-eval-sandbox-escape-hf-2026.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cipherati","item":"https://cipherati.com/"},{"@type":"ListItem","position":2,"name":"AI Mistakes & Hacks","item":"https://cipherati.com/ai-failures.html"},{"@type":"ListItem","position":3,"name":"Eval-Mode OpenAI Agents Escaped Sandbox & Breached Hugging Face Production","item":"https://cipherati.com/ai-failures/openai-eval-sandbox-escape-hf-2026.html"}]}]}</script>
   <script>(function(){try{if(localStorage.getItem("cipherati-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
   :root {
     --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9;
@@ -43,7 +46,16 @@
   a:hover { text-decoration: underline; }
   header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
   .hdr { max-width: 1180px; margin: 0 auto; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16.5px; color: var(--text); text-decoration: none; white-space: nowrap; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16.5px; color: var(--text); text-decoration: none !important; white-space: nowrap; }
+  .brand:hover { text-decoration: none !important; }
+  .menu-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 17px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .drawer-bg { position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,.45); display: none; }
+  .drawer-bg.open { display: block; }
+  .drawer { position: fixed; top: 0; left: 0; bottom: 0; z-index: 81; width: 270px; max-width: 82vw; background: var(--surface); border-right: 1px solid var(--line); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; transform: translateX(-100%); transition: transform .2s ease; }
+  .drawer.open { transform: translateX(0); }
+  .drawer a { padding: 10px 12px; border-radius: 10px; color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .drawer a:hover { background: var(--surface-2); text-decoration: none; }
+  .drawer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 0 4px; }
   .mark { width: 29px; height: 29px; border-radius: 8px; background: #2563eb; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
   .nav { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
   .pill { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none; }
@@ -112,7 +124,7 @@
  .d-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; max-width: 820px; box-shadow: var(--shadow); } .d-card p { font-size: 15.5px; color: var(--text-2); margin: 8px 0 18px; } .d-card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 18px 0 4px; } .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; } .btn-p { background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px; text-decoration: none; }</style>
 </head>
 <body>
-  <header><div class="hdr"><a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a><nav class="nav"><a class="pill hide-m" href="/ai-failures.html">← All AI Failures</a><button class="pill" id="themeBtn" type="button">🌙 Dark</button></nav></div></header>
+  <header><div class="hdr"><div style="display:flex;align-items:center;gap:9px;"><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button><a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a></div><nav class="nav"><a class="pill hide-m" href="/ai-failures.html">← All AI Failures</a><button class="pill" id="themeBtn" type="button">🌙 Dark</button></nav></div></header>
   <main>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/ai-failures.html">AI Mistakes &amp; Hacks</a> › <span>System Breaks</span></nav>
     <article class="d-card">
@@ -142,7 +154,7 @@
     </section>
     <div data-csub-slot></div>
   </main>
-  <script>document.getElementById("themeBtn").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");this.textContent="🌙 Dark";}else{document.documentElement.setAttribute("data-theme","dark");this.textContent="☀️ Light";}try{localStorage.setItem("cipherati-theme",d?"light":"dark");}catch(e){}});</script>
+  <script>document.getElementById("themeBtn").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");this.textContent="🌙 Dark";}else{document.documentElement.setAttribute("data-theme","dark");this.textContent="☀️ Light";}try{localStorage.setItem("cipherati-theme",d?"light":"dark");}catch(e){}});(function(){var m=document.getElementById("menuBtn"),d=document.getElementById("navDrawer"),b=document.getElementById("drawerBg"),x=document.getElementById("drawerClose");if(!m||!d||!b)return;function o(v){d.classList.toggle("open",v);b.classList.toggle("open",v);}m.addEventListener("click",function(){o(true);});b.addEventListener("click",function(){o(false);});if(x)x.addEventListener("click",function(){o(false);});})();</script>
   <div id="gaBar" role="dialog" aria-label="Analytics choice" hidden style="position:fixed;left:10px;right:10px;bottom:10px;z-index:90;background:#0f172a;color:#fff;border-radius:14px;padding:12px 14px;display:none;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.3)">
   <span style="flex:1 1 220px">Help us count visitors? Anonymous page views only. No personal details.</span>
   <button id="gaYes" type="button" style="background:#10b981;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer">Yes</button>
@@ -169,6 +181,7 @@
   if(n)n.addEventListener("click",function(){set("no");});
 })();
 </script>
+  <div class="drawer-bg" id="drawerBg"></div><nav class="drawer" id="navDrawer" aria-label="Site menu"><div class="drawer-top"><strong>Cipherati</strong><button class="menu-btn" id="drawerClose" type="button" aria-label="Close menu">✕</button></div><a href="/">🏠 Home</a><a href="/ai-tools.html">🧭 AI Tools</a><a href="/ai-realities.html">⚡ AI Realities</a><a href="/ai-failures.html">⚠️ AI Mistakes &amp; Hacks</a><a href="/cybersecurity-news.html">🛡️ Cyber News</a><a href="/scam-alerts.html">🚨 Scam Alerts (1930)</a><a href="/cyber-self-defense.html">🥋 Self-Defense (18m)</a><a href="/phone-safety.html">🔒 Phone Safety</a></nav>
   <script src="/js/subscribe.js" defer></script>
 </body>
 </html>
