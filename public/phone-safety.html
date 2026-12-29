@@ -509,14 +509,14 @@
 
   <main class="wrap">
     <section class="hero" style="margin-bottom:14px;">
-      <h1 id="heroTitle" style="font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:6px;">Protect your whole phone in 6 phases.</h1>
-      <p id="heroLead" style="margin-bottom:12px;font-size:0.96rem;">40 real protections across WhatsApp, Android, iPhone, accounts, theft, SIM, UPI &amp; Aadhaar — saved offline.</p>
+      <h1 id="heroTitle" style="font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:6px;">Make your phone scam-safe.</h1>
+      <p id="heroLead" style="margin-bottom:12px;font-size:0.96rem;">Simple steps for WhatsApp, calls, banking, and lock screen. Free, works offline, and nothing leaves your phone.</p>
       <div class="scope-row">
         <div class="track-seg" role="group" aria-label="Setup track">
-          <button id="trackQuick" type="button" aria-pressed="true">Quick 10 (3 min)</button>
-          <button id="trackAll" type="button" aria-pressed="false">All 40</button>
+          <button id="trackQuick" type="button" aria-pressed="true">10 essentials (3 min)</button>
+          <button id="trackAll" type="button" aria-pressed="false">All 40 steps</button>
         </div>
-        <span class="progress-text" id="progText">0 of 10 done (0%)</span>
+        <span class="progress-text" id="progText">0 of 10 done</span>
       </div>
     </section>
 
@@ -527,22 +527,22 @@
           <button id="platIos" type="button" aria-pressed="false">iPhone</button>
         </div>
         <div id="brandPicker" style="display:flex;align-items:center;gap:6px;">
-          <label for="brandSelect" id="lblBrand">Brand:</label>
+          <label for="brandSelect" id="lblBrand">Phone brand:</label>
           <select id="brandSelect">
-            <option value="generic">Pixel / Stock / Motorola</option>
-            <option value="oneplus">OnePlus (OxygenOS — Nord CE 4, etc.)</option>
-            <option value="oppo">OPPO / Realme (ColorOS)</option>
-            <option value="samsung">Samsung (One UI)</option>
+            <option value="generic">Any Android (Pixel / Motorola)</option>
+            <option value="oneplus">OnePlus</option>
+            <option value="oppo">OPPO / Realme</option>
+            <option value="samsung">Samsung</option>
             <option value="xiaomi">Xiaomi / Redmi / POCO</option>
-            <option value="vivo">Vivo / iQOO (FuntouchOS)</option>
+            <option value="vivo">Vivo / iQOO</option>
             <option value="other">Other Android</option>
           </select>
         </div>
       </div>
       <select id="phaseSelect" class="phase-select" aria-label="Jump to phase"></select>
       <div class="mode-seg" role="group" aria-label="View mode">
-        <button id="modeWizard" type="button" aria-pressed="true">Wizard</button>
-        <button id="modeList" type="button" aria-pressed="false">Checklist</button>
+        <button id="modeWizard" type="button" aria-pressed="true">One by one</button>
+        <button id="modeList" type="button" aria-pressed="false">Full list</button>
       </div>
     </div>
 
@@ -556,7 +556,7 @@
 
     <div class="util-row">
       <div class="util-left">
-        <button id="shareBtn" class="wa-share" type="button">Share progress on WhatsApp</button>
+        <button id="shareBtn" class="wa-share" type="button">Share on WhatsApp</button>
         <button id="printBtn" class="small-btn" type="button" style="min-height:42px;border-radius:999px;padding:0 14px;">Print checklist</button>
       </div>
       <div class="util-right">
@@ -565,7 +565,7 @@
     </div>
 
     <footer class="footer">
-      <span id="privFoot">100% client-side. No tracking, accounts, or data ever leave this device.</span>
+      <span id="privFoot">Your progress stays on this phone. No login, no tracking.</span>
       <div class="footer-links">
         <a href="./">Home</a>
         <a href="./scam-alerts.html">Scam Alerts</a>
@@ -613,17 +613,17 @@
 
     const UI = {
       en: {
-        h1: "Protect your whole phone in 6 phases.",
-        lead: "40 real protections across WhatsApp, Android, iPhone, accounts, theft, SIM, UPI & Aadhaar — for anyone, saved offline in your browser.",
-        wiz: "Wizard", list: "Checklist", brand: "Android brand:",
+        h1: "Make your phone scam-safe.",
+        lead: "Simple steps for WhatsApp, calls, banking, and lock screen. Free, works offline, and nothing leaves your phone.",
+        wiz: "One by one", list: "Full list", brand: "Phone brand:",
         doneNext: "Done — Next step →", next: "Next step →", uncheck: "Uncheck", markDone: "Mark done", doneTag: "Done ✓",
         back: "← Back", skip: "Skip", seeAll: "See full checklist", listen: "Listen", stop: "Stop",
-        share: "Share progress on WhatsApp", print: "Print checklist", reset: "Reset",
+        share: "Share on WhatsApp", print: "Print list", reset: "Reset",
         sosTitle: "Tapped a bad link, APK, or lost money?",
         sos: ["Turn ON Airplane Mode immediately to cut data and stop OTP leaks or remote control.", "Never share any PIN, UPI password, Google/Apple password, or OTP on any call or screen.", "Call 1930 immediately for financial fraud, freeze your bank/UPI app, and remove suspicious apps."],
         limit: "Key limitation: WhatsApp cannot stop someone from sending you a PDF, video, or APK. Turning off auto-download stops automatic downloads only — someone can still tap manually. That is why Phases 3–6 matter just as much.",
         famTitle: "Trusted family contact (stored only on this phone)", save: "Save locally", clear: "Clear",
-        foot: "100% client-side. No tracking, accounts, or data ever leave this device.",
+        foot: "Your progress stays on this phone. No login, no tracking.",
         pt: ["WhatsApp: Privacy & Scam-File Shield", "WhatsApp & Messaging: Account Lockdown", "Phone: Malware, Spyware & Browser Shield", "Phone: Accounts, Passwords & Network", "Phone: Theft, Lock Screen & Repair", "SIM, Banking, UPI & Aadhaar Defense"]
       },
       hi: {
@@ -1087,7 +1087,7 @@
       const done = flat.filter(({ it }) => state.done[it.id]).length;
       const pct = Math.round((done / total) * 100);
       document.getElementById("railFill").style.width = `${pct}%`;
-      document.getElementById("progText").textContent = `${done} of ${total} done (${pct}%)`;
+      document.getElementById("progText").textContent = `${done} of ${total} done`;
 
       const wi = Math.max(0, Math.min(total - 1, state.wIdx || 0));
       state.wIdx = wi;
@@ -1108,8 +1108,8 @@
       const wizBox = document.getElementById("wizardBox");
       if (isWiz) {
         if (done === total) {
-          const upgradeBtn = isQuick ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Continue to All 40 →</button>` : "";
-          wizBox.innerHTML = `<div class="wiz-done"><h2>${isQuick ? "Quick 10 complete ✓" : `All ${total} protections complete ✓`}</h2><p>${isQuick ? "You've blocked ~90% of common scams. Want full phone lockdown?" : `Your ${ios ? "iPhone" : "Android"} and WhatsApp are fully hardened.`}</p>${upgradeBtn}<button id="wizReview" class="primary-btn" type="button">${c.seeAll}</button></div>`;
+          const upgradeBtn = isQuick ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Do all 40 steps →</button>` : "";
+          wizBox.innerHTML = `<div class="wiz-done"><h2>${isQuick ? "10 essentials done ✓" : `All ${total} protections complete ✓`}</h2><p>${isQuick ? "You've covered the most common scams. Ready for the remaining steps?" : `Your ${ios ? "iPhone" : "Android"} and WhatsApp are fully hardened.`}</p>${upgradeBtn}<button id="wizReview" class="primary-btn" type="button">${c.seeAll}</button></div>`;
           const up = document.getElementById("wizUpgrade");
           if (up) up.addEventListener("click", () => { state.track = "all"; state.wIdx = 0; save(); render(); });
           document.getElementById("wizReview").addEventListener("click", () => { state.mode = "list"; save(); render(); });
