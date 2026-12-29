@@ -393,6 +393,17 @@ assert(sitemapLocs.every((u) => u.startsWith("https://cipherati.com/") && /\.htm
 assert(new Set(sitemapLocs).size === sitemapLocs.length, "sitemap.xml has no duplicate URLs");
 assert(!sitemapXml.includes("<changefreq>") && /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemapXml), "sitemap.xml uses ledger-based lastmod and no changefreq hints");
 
+// 17. AI Breaches & Failures + Beginner Cyber Self-Defense Course Gates
+assert(existsSync("public/ai-failures.html") && existsSync("public/cyber-self-defense.html") && existsSync("public/js/nav-drawer.js"), "ai-failures.html, cyber-self-defense.html, and shared nav-drawer.js exist");
+const aiFailHtml = readPage("public/ai-failures.html");
+const selfDefHtml = readPage("public/cyber-self-defense.html");
+assert(aiFailHtml.includes('<article class="card">') && aiFailHtml.includes("nav-drawer.js") && aiFailHtml.includes("FAQPage"), "/ai-failures.html has pre-rendered SSR cards, shared nav-drawer.js, and FAQPage JSON-LD");
+assert(selfDefHtml.includes('class="belt-card"') && selfDefHtml.includes("nav-drawer.js") && selfDefHtml.includes("Course"), "/cyber-self-defense.html has pre-rendered Belt 1 SSR HTML, shared nav-drawer.js, and Course JSON-LD");
+const aiFailDetailSample = readPage("public/ai-failures/bing-sydney-marriage-incident-2023.html");
+assert(aiFailDetailSample.includes("nav-drawer.js") && aiFailDetailSample.includes("Article"), "AI Failures detail pages include shared nav-drawer.js and Article JSON-LD");
+const aiRssCode = readFileSync("src/live-ai-failures-rss.mjs", "utf8");
+assert(aiRssCode.includes("cleanUrl(") && aiRssCode.includes("isCleanAiFailureTitle"), "live-ai-failures-rss.mjs enforces SSRF cleanUrl() and strict title-level anti-noise filters");
+assert(homePage.includes('href="/ai-failures.html"') && homePage.includes('href="/cyber-self-defense.html"') && homePage.includes('href="/phone-safety.html"'), "Homepage pillar cards link to /ai-failures.html, /cyber-self-defense.html, and /phone-safety.html");
 
 // Summary
 console.log("=========================================");

@@ -161,6 +161,7 @@ export function buildHomeViewPage(shell, head, ctx) {
         <div class="pillar-links">
           <a href="/ai-tools.html">Explore the AI tools directory</a>
           <a href="/ai-realities.html">Read production AI lessons</a>
+          <a href="/ai-failures.html">Track AI breaches &amp; blind spots</a>
         </div>
         <h3 class="feature-heading">Featured tool reviews</h3>
         <ul class="feature-list">${ctx.featuredTools.map((t) => featureLink(t.href, t.name, short(t.tagline))).join("")}</ul>
@@ -177,6 +178,8 @@ export function buildHomeViewPage(shell, head, ctx) {
         <div class="pillar-links">
           <a href="/scam-alerts.html">Read scam-defense guides</a>
           <a href="/cybersecurity-news.html">View verified cybersecurity news</a>
+          <a href="/phone-safety.html">Phone Scam Protection (42 checks)</a>
+          <a href="/cyber-self-defense.html">Beginner Safety Course (6 lessons)</a>
         </div>
         <h3 class="feature-heading">Scam-defense guides</h3>
         <ul class="feature-list">${ctx.guides.map((g) => featureLink(g.href, g.title, short(g.summary))).join("")}</ul>

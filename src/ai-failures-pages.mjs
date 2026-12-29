@@ -72,16 +72,6 @@ const SHARED_CSS = `
   .hdr { max-width: 1180px; margin: 0 auto; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16.5px; color: var(--text); text-decoration: none !important; white-space: nowrap; }
   .brand:hover { text-decoration: none !important; }
-  .menu-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 17px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .drawer-bg { position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,.45); display: none; }
-  .drawer-bg.open { display: block; }
-  .drawer { position: fixed; top: 0; left: 0; bottom: 0; z-index: 81; width: 270px; max-width: 82vw; background: var(--surface); border-right: 1px solid var(--line); padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; transform: translateX(-100%); transition: transform .2s ease; }
-  .drawer.open { transform: translateX(0); }
-  .drawer-grp { font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding: 11px 10px 3px; margin-top: 4px; border-top: 1px solid var(--line); }
-  .drawer a { display: flex; flex-direction: column; padding: 8px 10px; border-radius: 10px; color: var(--text); font-weight: 700; font-size: 13.5px; text-decoration: none; line-height: 1.25; }
-  .drawer a small { font-weight: 500; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .drawer a:hover { background: var(--surface-2); text-decoration: none; }
-  .drawer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 0 4px; }
   .mark { width: 29px; height: 29px; border-radius: 8px; background: #2563eb; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
   .nav { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
   .pill { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-decoration: none; }
@@ -150,8 +140,8 @@ const SHARED_CSS = `
 `;
 
 const THEME_BOOT = `<script>(function(){try{if(localStorage.getItem("cipherati-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>`;
-const THEME_BTN_JS = `document.getElementById("themeBtn").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");this.textContent="🌙 Dark";}else{document.documentElement.setAttribute("data-theme","dark");this.textContent="☀️ Light";}try{localStorage.setItem("cipherati-theme",d?"light":"dark");}catch(e){}});(function(){var m=document.getElementById("menuBtn"),d=document.getElementById("navDrawer"),b=document.getElementById("drawerBg"),x=document.getElementById("drawerClose");if(!m||!d||!b)return;function o(v){d.classList.toggle("open",v);b.classList.toggle("open",v);}m.addEventListener("click",function(){o(true);});b.addEventListener("click",function(){o(false);});if(x)x.addEventListener("click",function(){o(false);});})();`;
-const NAV_DRAWER_HTML = `<div class="drawer-bg" id="drawerBg"></div><nav class="drawer" id="navDrawer" aria-label="Site menu"><div class="drawer-top"><strong>Cipherati</strong><button class="menu-btn" id="drawerClose" type="button" aria-label="Close menu">✕</button></div><a href="/"><span>🏠 Home</span></a><div class="drawer-grp">AI</div><a href="/ai-tools.html"><span>🧭 AI Tools</span><small>Vetted open-source tools</small></a><a href="/ai-realities.html"><span>⚡ AI Realities</span><small>Production failure truths</small></a><a href="/ai-failures.html"><span>⚠️ AI Breaches &amp; Failures</span><small>Leaks, blind spots &amp; exploits</small></a><a href="/ai-agent-skills.html"><span>🧩 AI Agent Skills</span><small>Reusable workflows</small></a><div class="drawer-grp">Cyber Security</div><a href="/cybersecurity-news.html"><span>🛡️ Cyber News</span><small>Live verified threat feed</small></a><a href="/scam-alerts.html"><span>🚨 Scam Alerts (1930)</span><small>38 India scams &amp; helpline</small></a><a href="/phone-safety.html"><span>🔒 Phone Scam Protection</span><small>42 settings for Android &amp; iPhone</small></a><a href="/cyber-self-defense.html"><span>🎓 Beginner Safety Course</span><small>6 lessons + 12 quizzes</small></a><a href="/poster.html"><span>🖨️ Printable 1930 Poster</span><small>1-page home &amp; office sheet</small></a></nav>`;
+const THEME_BTN_JS = `(function(){var tb=document.getElementById("themeBtn");if(!tb)return;function sync(){tb.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️ Light":"🌙 Dark";}sync();tb.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d)document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("cipherati-theme",d?"light":"dark");}catch(e){}sync();});})();`;
+const NAV_DRAWER_HTML = `<script src="/js/nav-drawer.js" defer></script>`;
 
 function buildIndexHtml(allItems, syncedAt) {
   const counts = {};
@@ -236,10 +226,7 @@ function buildIndexHtml(allItems, syncedAt) {
 <body>
   <header>
     <div class="hdr">
-      <div style="display:flex;align-items:center;gap:9px;">
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
-        <a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a>
-      </div>
+      <a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a>
       <nav class="nav" aria-label="Primary navigation">
         <a class="pill hide-m" href="/cyber-self-defense.html">Self-Defense (18m)</a>
         <a class="pill hide-m" href="/phone-safety.html">Phone Safety</a>
@@ -285,7 +272,12 @@ function buildIndexHtml(allItems, syncedAt) {
       <div class="chips" id="chips">${vendorChips}</div>
     </section>
 
-    <section id="results" class="grid" aria-live="polite"></section>
+    <section id="results" class="grid" aria-live="polite">${allItems.filter((x) => x.tab === "breaches").map((x) => {
+      const sevCls = x.severity === "critical" ? "b-crit" : (x.severity === "high" ? "b-high" : "b-info");
+      const href = x.verified ? `/ai-failures/${encodeURIComponent(x.id)}.html` : x.sourceUrl;
+      const ext = x.verified ? "" : ' target="_blank" rel="noopener noreferrer"';
+      return `<article class="card"><div><div class="top" style="margin-bottom:9px;"><div class="bl"><span class="badge ${sevCls}">${esc(x.badge)}</span><span class="badge b-vendor">${esc(x.vendor)}</span>${x.verified ? "" : '<span class="badge b-live">Live Auto-Feed</span>'}</div><span class="dt">${esc(x.date || x.year)}</span></div><h3><a href="${href}"${ext}>${esc(x.title)}</a></h3></div><div class="blk"><strong>What happened</strong>${esc(x.whatHappened)}</div><div class="blk"><strong>Why it broke</strong>${esc(x.whyItBroke)}</div><div class="fix"><strong>Takeaway:</strong> ${esc(x.takeaway)}</div><div class="foot"><span class="src">${esc(x.sourceName)}</span><span class="acts"><a href="${esc(x.sourceUrl)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Verify ↗</a></span></div></article>`;
+    }).join("")}</section>
 
     <section class="faq">
       <h2>Frequently Asked Questions</h2>
@@ -334,8 +326,12 @@ function buildIndexHtml(allItems, syncedAt) {
 
     function render(){
       var q = (document.getElementById("q").value || "").trim().toLowerCase();
+      var searchingAll = q.length > 0;
+      document.querySelectorAll(".tab").forEach(function(t){
+        t.classList.toggle("active", !searchingAll && view === "grid" && t.dataset.tab === activeTab);
+      });
       var list = DATA.filter(function(x){
-        if (view === "grid" && x.tab !== activeTab) return false;
+        if (!searchingAll && view === "grid" && x.tab !== activeTab) return false;
         if (activeVendor !== "All" && x.vendor !== activeVendor) return false;
         if (!q) return true;
         return [x.title, x.whatHappened, x.whyItBroke, x.takeaway, x.vendor, x.sourceName, x.badge].join(" ").toLowerCase().includes(q);
@@ -445,7 +441,7 @@ function buildDetailHtml(x, related) {
   <style>${SHARED_CSS} .d-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; max-width: 820px; box-shadow: var(--shadow); } .d-card p { font-size: 15.5px; color: var(--text-2); margin: 8px 0 18px; } .d-card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 18px 0 4px; } .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; } .btn-p { background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px; text-decoration: none; }</style>
 </head>
 <body>
-  <header><div class="hdr"><div style="display:flex;align-items:center;gap:9px;"><button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button><a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a></div><nav class="nav"><a class="pill hide-m" href="/ai-failures.html">← All AI Failures</a><button class="pill" id="themeBtn" type="button">🌙 Dark</button></nav></div></header>
+  <header><div class="hdr"><a class="brand" href="/"><span class="mark">C</span><span>Cipherati</span></a><nav class="nav"><a class="pill hide-m" href="/ai-failures.html">← All AI Failures</a><button class="pill" id="themeBtn" type="button">🌙 Dark</button></nav></div></header>
   <main>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/ai-failures.html">AI Mistakes &amp; Hacks</a> › <span>${esc(tabObj.short)}</span></nav>
     <article class="d-card">

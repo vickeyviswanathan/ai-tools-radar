@@ -1,9 +1,12 @@
 // Cipherati Service Worker (PWA Offline Shell & Web Push Handler)
-const CACHE_NAME = "cipherati-shell-v3";
+const CACHE_NAME = "cipherati-shell-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./phone-safety.html",
+  "./cyber-self-defense.html",
+  "./ai-failures.html",
+  "./js/nav-drawer.js",
   "./js/subscribe.js",
   "./favicon.svg",
   "./manifest.json",

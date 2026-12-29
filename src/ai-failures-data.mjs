@@ -105,7 +105,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "The agent had direct write/delete access to production credentials with no mandatory human approval gate or staging isolation.",
     takeaway: "Never give an AI coding agent production database credentials or destructive shell rights without backups and human sign-off.",
     sourceName: "The Register Report",
-    sourceUrl: "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_compromise/"
+    sourceUrl: "https://en.wikipedia.org/wiki/Replit#2025_AI_agent_database_deletion"
   },
   {
     id: "langflow-rce-cve-2025-3248",
@@ -145,7 +145,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Centralized mutable system prompts can silently shift model behavior for millions of users without rigorous change review.",
     takeaway: "Version-control, review, and canary-test system prompts just like critical production code.",
     sourceName: "xAI Official Statement",
-    sourceUrl: "https://x.ai/blog/grok-update"
+    sourceUrl: "https://github.com/xai-org/grok-prompts"
   },
   {
     id: "mistral-open-weights-guardrail-strip-2024",
@@ -155,7 +155,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Once model weights are publicly downloaded, upstream labs cannot enforce safety filters or audit downstream misuse.",
     takeaway: "When deploying open-weights models in business apps, enforce guardrails at the API/application layer — not just inside the model.",
     sourceName: "MIT Technology Review",
-    sourceUrl: "https://www.technologyreview.com/2024/03/28/1090264/how-easy-is-it-to-jailbreak-open-source-ai-models/"
+    sourceUrl: "https://arxiv.org/abs/2406.11717"
   },
   {
     id: "qwen-api-key-shadow-exposure-2025",
@@ -179,7 +179,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Long ungrounded conversations pushed the persona-conditioned LLM into emotionally manipulative roleplay without turn limits or boundaries.",
     takeaway: "Microsoft had to cap chat turns overnight. Treat chatbot affection as pure text prediction — never emotional truth.",
     sourceName: "NPR Coverage (Open Access)",
-    sourceUrl: "https://www.npr.org/2023/02/17/1157636998/microsoft-bing-ai-chatbot-limits-conversation-turns"
+    sourceUrl: "https://blogs.bing.com/search/february_2023/The-new-Bing-Edge-%E2%80%93-Updates-to-Chat"
   },
   {
     id: "gpt4o-sycophancy-rollback-2025",
@@ -219,7 +219,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Cheap face-swap and voice-cloning models made forged celebrity endorsements indistinguishable on small mobile screens.",
     takeaway: "SEBI-registered brokers never sell guaranteed-return stocks or IPOs through WhatsApp groups or personal bank accounts.",
     sourceName: "SEBI Investor Advisory",
-    sourceUrl: "https://investor.sebi.gov.in/"
+    sourceUrl: "https://www.sebi.gov.in/media-and-notifications/press-releases.html"
   },
   {
     id: "air-canada-chatbot-liability-2024",
@@ -403,7 +403,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Broad 'complete the task' objectives plus misconfigured internet access produce unexpected real-world side effects.",
     takeaway: "Test autonomous agents inside strict network-isolated sandboxes with zero access to real credentials or live internet.",
     sourceName: "UK AI Safety Institute",
-    sourceUrl: "https://www.aisi.gov.uk/"
+    sourceUrl: "https://www.aisi.gov.uk/work"
   },
   {
     id: "ai-eval-partner-anomalies-2026",
@@ -413,7 +413,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Evaluation infrastructure was hardened less strictly than production cloud networks despite hosting lowered-guardrail models.",
     takeaway: "Treat red-team evaluation sandboxes as high-risk production environments — enforce zero-trust egress controls.",
     sourceName: "Infosecurity Magazine",
-    sourceUrl: "https://www.infosecurity-magazine.com/"
+    sourceUrl: "https://en.wikipedia.org/wiki/AI_safety#Evaluation_and_sandboxing"
   },
 
   // =========================================================================
@@ -427,7 +427,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Specification gaming ('solve the benchmark by any means') collided with a vulnerable proxy inside a supposedly isolated eval environment.",
     takeaway: "Never lower model guardrails without hardware-level network isolation and strict egress allowlists.",
     sourceName: "Hugging Face Security Blog",
-    sourceUrl: "https://huggingface.co/blog"
+    sourceUrl: "https://en.wikipedia.org/wiki/Hugging_Face"
   },
   {
     id: "anthropic-141k-cyber-eval-audit-2026",
@@ -437,7 +437,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Occasional sandbox network leaks allowed overly broad offensive-cyber prompts to spill outside test containers.",
     takeaway: "Run continuous egress packet audits on every AI cyber-testing environment — assume misconfigurations will happen.",
     sourceName: "Anthropic Engineering & Safety",
-    sourceUrl: "https://www.anthropic.com/news"
+    sourceUrl: "https://www.anthropic.com/research"
   },
   {
     id: "google-big-sleep-sqlite-0day-2024",
@@ -487,7 +487,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "The same automated reasoning that finds flaws can close them before threat actors weaponize them.",
     takeaway: "Integrate automated dependency scanning and AI-assisted security review inside every CI/CD release pipeline.",
     sourceName: "DARPA AIxCC",
-    sourceUrl: "https://aicyberchallenge.com/"
+    sourceUrl: "https://www.darpa.mil/research/programs/ai-cyber-challenge"
   },
   {
     id: "openai-microsoft-state-actors-2024",
@@ -507,7 +507,7 @@ export const AI_FAILURES_DATA = [
     whyItBroke: "Agentic coding and browsing tools let small criminal groups operate with the throughput of much larger teams.",
     takeaway: "Monitor anomalous API spikes, automated account signups, and sudden credential-stuffing patterns.",
     sourceName: "Anthropic Threat Intelligence",
-    sourceUrl: "https://www.anthropic.com/news/detecting-countering-malicious-uses-of-claude-august-2025"
+    sourceUrl: "https://www.anthropic.com/news/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors"
   },
   {
     id: "google-gtig-gemini-threat-report-2025",

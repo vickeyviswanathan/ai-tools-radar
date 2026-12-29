@@ -1,7 +1,8 @@
 // Automated 4x/Day AI Failures, Breaches & Lab Blind-Spots RSS Scraper
-// Zero-dependency Node 22 fetch + XML parse, anti-PR/anti-paywall filters, permanent ledger persistence.
+// Zero-dependency Node 22 fetch + XML parse, SSRF-safe cleanUrl(), strict title-level filters, permanent ledger.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { cleanUrl } from "./classify.mjs";
 
 const LEDGER_PATH = "./data/ai-failures-ledger.json";
 const LIVE_OUT_PATH = "./public/data/ai-failures-live.json";
@@ -11,9 +12,10 @@ const PAYWALL_DOMAINS = [
   "washingtonpost.com", "theinformation.com", "barrons.com", "businessinsider.com"
 ];
 
-const AI_TERMS_RE = /\b(ai|llm|chatbot|chatgpt|openai|anthropic|claude|gemini|deepmind|copilot|deepseek|grok|xai|llama|mistral|perplexity|qwen|mcp|langchain|langflow|litellm|ollama|vllm|cursor|replit|agentic|ai agent|prompt injection|jailbreak|deepfake|hallucinat|alignment faking|sycophancy|model weights|rag)\b/i;
-const FAILURE_TERMS_RE = /\b(breach|leak|leaked|exposes?|exposed|vulnerability|cve-\d{4}-\d+|zero-day|0-day|exploit|rce|hack|hacked|hijack|backdoor|poison|injection|jailbreak|bypass|outage|lawsuit|sued|sanctioned|fined|deleted|wiped|sandbox escape|blackmail|scheming|misuse|fraud|scam|flaw|bug|compromise|theft|stolen)\b/i;
-const PR_NOISE_RE = /\b(raises \$|series [abcde]|valuation|stock price|shares surge|earnings|quarterly results|announces new|launches new|top 10 ai tools|best ai tools|how to use|webinar|podcast|sponsored|keynote|buy now|promo)\b/i;
+const AI_TERMS_RE = /\b(ai|llm|chatbot|chatgpt|openai|anthropic|claude|gemini|deepmind|copilot|deepseek|grok|xai|llama|mistral|perplexity|qwen|mcp|langchain|langflow|litellm|ollama|vllm|cursor|replit|agentic|ai agent|prompt injection|jailbreak|deepfake|hallucinat|alignment faking|sycophancy|model weights|ui-tars|adalflow)\b/i;
+const FAILURE_TERMS_RE = /\b(breach|leak|leaked|exposes?|exposed|vulnerability|cve-\d{4}-\d+|zero-day|0-day|exploit|exploited|rce|hack|hacked|hijack|backdoor|poison|injection|jailbreak|bypass|outage|lawsuit|sued|sanctioned|fined|deleted|wiped|sandbox escape|blackmail|scheming|misuse|fraud|scam|flaw|flaws|compromise|theft|stolen|steals)\b/i;
+const PR_OR_NOISE_RE = /^(quoting|recap|weekly|threatsday|release)\b|\b(recap|threatsday|roundup|weekly digest|more stories|raises \$|series [abcde]|valuation|stock price|shares surge|earnings|quarterly results|announces new|launches new|top 10 ai tools|best ai tools|how to use|webinar|podcast|sponsored|keynote|buy now|promo|patched\s+[\d,]+\s+flaws?\s+found\s+by|\d+\.\d+(?:a|b|rc)?\d*\s*$)\b/i;
+const NON_AI_PRODUCT_RE = /\b(papercut|fortinet|ivanti|citrix|vmware|cisco|juniper|solarwinds|exchange server|sharepoint only|printer)\b/i;
 
 const FEEDS = [
   { name: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews" },
@@ -34,6 +36,15 @@ function decodeXml(s = "") {
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function isCleanAiFailureTitle(title) {
+  if (!title || title.length < 22) return false;
+  if (PR_OR_NOISE_RE.test(title)) return false;
+  if (!AI_TERMS_RE.test(title)) return false;
+  if (!FAILURE_TERMS_RE.test(title)) return false;
+  if (NON_AI_PRODUCT_RE.test(title) && !/\b(openai|anthropic|claude|gemini|deepseek|grok|copilot|chatgpt|llm|mcp)\b/i.test(title)) return false;
+  return true;
 }
 
 function classifyVendor(text) {
@@ -72,18 +83,20 @@ function parseFeedItems(xml, sourceFallback) {
     const block = m[1];
     const title = decodeXml((block.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "");
     const linkMatch = block.match(/<link[^>]*href=["']([^"']+)["'][^>]*\/?>/i) || block.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
-    const link = decodeXml(linkMatch ? linkMatch[1] : "");
+    const rawLink = decodeXml(linkMatch ? linkMatch[1] : "");
+    const safeLink = cleanUrl(rawLink);
+    if (!safeLink || !/^https:\/\//i.test(safeLink)) continue;
+    if (PAYWALL_DOMAINS.some((d) => safeLink.toLowerCase().includes(d))) continue;
+    if (!isCleanAiFailureTitle(title)) continue;
+
     const desc = decodeXml((block.match(/<(?:description|summary|content)[^>]*>([\s\S]*?)<\/(?:description|summary|content)>/i) || [])[1] || "");
     const dateRaw = decodeXml((block.match(/<(?:pubDate|updated|published)[^>]*>([\s\S]*?)<\/(?:pubDate|updated|published)>/i) || [])[1] || "");
     const srcTag = decodeXml((block.match(/<source[^>]*>([\s\S]*?)<\/source>/i) || [])[1] || "");
-    if (!title || !/^https:\/\//i.test(link)) continue;
-    if (PAYWALL_DOMAINS.some((d) => link.toLowerCase().includes(d))) continue;
     const text = `${title} ${desc}`;
-    if (!AI_TERMS_RE.test(text) || !FAILURE_TERMS_RE.test(text) || PR_NOISE_RE.test(title)) continue;
     const parsedDate = Date.parse(dateRaw);
     const isoDate = Number.isFinite(parsedDate) ? new Date(parsedDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
     const year = Number(isoDate.slice(0, 4)) || new Date().getUTCFullYear();
-    const snippet = desc.replace(title, "").trim().slice(0, 220) || "Verified live AI security/failure report from open-access primary feed.";
+    const snippet = desc.replace(title, "").trim().slice(0, 220) || "Flagged live AI security/failure report from open-access primary feed.";
     out.push({
       id: slugId(title),
       tab: classifyTab(text),
@@ -98,7 +111,7 @@ function parseFeedItems(xml, sourceFallback) {
       whyItBroke: "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
       takeaway: "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       sourceName: srcTag || sourceFallback,
-      sourceUrl: link
+      sourceUrl: safeLink
     });
   }
   return out;
@@ -108,7 +121,7 @@ export function loadAiFailuresLedger() {
   if (!existsSync(LEDGER_PATH)) return [];
   try {
     const raw = JSON.parse(readFileSync(LEDGER_PATH, "utf8"));
-    return Array.isArray(raw.items) ? raw.items : [];
+    return (Array.isArray(raw.items) ? raw.items : []).filter((x) => x && isCleanAiFailureTitle(x.title) && /^https:\/\//i.test(String(x.sourceUrl || "")));
   } catch {
     return [];
   }
@@ -147,9 +160,7 @@ export async function syncLiveAiFailures({ local = false } = {}) {
   mkdirSync(path.dirname(LIVE_OUT_PATH), { recursive: true });
 
   const payload = { syncedAt, schedule: "4× daily (every 6 hours)", count: merged.length, items: merged };
-  if (!local || !existsSync(LEDGER_PATH)) {
-    writeFileSync(LEDGER_PATH, JSON.stringify(payload, null, 2), "utf8");
-  }
+  writeFileSync(LEDGER_PATH, JSON.stringify(payload, null, 2), "utf8");
   writeFileSync(LIVE_OUT_PATH, JSON.stringify(payload, null, 2), "utf8");
   return payload;
 }
