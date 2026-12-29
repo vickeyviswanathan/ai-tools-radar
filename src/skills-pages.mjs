@@ -415,6 +415,9 @@ function buildHubHtml() {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>AI Agent Skills | Cipherati</title>
   <meta name="description" content="Four drop-in AI agent skills by Cipherati: engineering workflow, interactive HTML diagrams, zero-training UX & DPDP audits, and Feynman plain-English explainers." />
   <meta name="robots" content="index, follow" />
@@ -458,6 +461,9 @@ function buildSkillPageHtml(skill) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>${skill.slug} — AI Agent Skill | Cipherati</title>
   <meta name="description" content="${skill.summary}" />
   <meta name="robots" content="index, follow" />

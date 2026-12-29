@@ -85,6 +85,7 @@ export function generateGuidePages(guides, { ledger, buildDate }) {
         <div class="cta-row">
           <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-primary">Report at cybercrime.gov.in ↗</a>
           <a href="tel:1930" class="btn-secondary">Call 1930</a>
+          <a href="/phone-safety.html" class="btn-secondary">🔒 Lock down your phone (3 min) →</a>
           <a href="/scam-alerts.html" class="btn-secondary">← All scam alerts &amp; playbooks</a>
         </div>
       </article>

@@ -370,7 +370,8 @@ function updateThreatsInHtml(categories, threats) {
   let html = readFileSync(indexPath, "utf8");
 
   // Strictly sort reverse-chronological (newest first)
-  const sortedThreats = [...(threats || [])].sort((a, b) => {
+  const cleanThreatTitle = (t) => String(t || "").replace(/[\u200B-\u200F\uFEFF]/g, "").trim();
+  const sortedThreats = [...(threats || [])].map(x => ({ ...x, title: cleanThreatTitle(x.title) })).sort((a, b) => {
     const tA = a.timestamp || new Date(a.pubDate || a.date || 0).getTime();
     const tB = b.timestamp || new Date(b.pubDate || b.date || 0).getTime();
     return tB - tA;
@@ -403,7 +404,7 @@ function updateThreatsInHtml(categories, threats) {
           <div class="threat-meta-time">
             <span class="threat-date">${esc(item.date)}</span>
             <span class="threat-sep">·</span>
-            <span class="threat-ago">${esc(item.timeAgo)}</span>
+            <span class="threat-ago">${esc(item.date || item.timeAgo)}</span>
           </div>
           <button class="share-btn" type="button" title="Share cybersecurity news" aria-label="Share news" onclick="shareThreat('${esc(item.id)}')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>

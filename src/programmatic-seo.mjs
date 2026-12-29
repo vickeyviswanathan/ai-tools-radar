@@ -1493,6 +1493,7 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
         <p class="subtitle">Print or save as PDF for office noticeboards, HR onboarding kits, and apartment/family WhatsApp groups.</p>
         <div class="cta-row">
           <button type="button" class="btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+          <a href="/phone-safety.html" class="btn-secondary">🔒 3-Min Phone Safety Setup</a>
           <a href="https://wa.me/?text=${encodeURIComponent("📌 Free 1-Page India Cyber Scam & 1930 Golden Hour Poster for your office & family: https://cipherati.com/poster.html")}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📲 Share Poster on WhatsApp</a>
           <a href="/scam-alerts.html" class="btn-secondary">← All ${scams.length} Scam Playbooks</a>
         </div>

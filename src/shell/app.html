@@ -2109,10 +2109,6 @@
             <span id="theme-toggle-icon">🌙</span>
             <span id="theme-toggle-label">Dark Mode</span>
           </button>
-          <div class="visitor-pill" title="Live visitors counter">
-            <span class="pulse-dot"></span>
-            <img src="https://visitor-badge.laobi.icu/badge?page_id=elite-ai-radar.main" alt="visitors counter" />
-          </div>
         </div>
       </div>
 
@@ -6142,8 +6138,8 @@
     </div>
 
     <div id="reality-empty-state" style="text-align: center; padding: 60px 0; color: var(--text-muted); display: none;">
-      <p style="font-size: 16px; color: #fff; margin-bottom: 6px;">No production realities match that symptom query.</p>
-      <p style="font-size: 13.5px; color: #94a3b8;">Try broader terms like "cost", "latency", "json", "agent", "pdf", or click "All 22 Realities" above.</p>
+      <p style="font-size: 16px; color: var(--text); margin-bottom: 6px;">No production realities match that symptom query.</p>
+      <p style="font-size: 13.5px; color: var(--text-muted);">Try broader terms like "cost", "latency", "json", "agent", "pdf", or click "All 22 Realities" above.</p>
     </div>
   </section>
 
@@ -7186,12 +7182,12 @@
       </div>
       <div class="scam-symptom-row" id="scam-symptom-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" role="group" aria-label="What just happened?">
         <span style="font-size:12px;font-weight:700;color:var(--text-muted);align-self:center;margin-right:2px;">What happened?</span>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('digital arrest')">👮 Police / Customs call</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('apk')">📎 .APK / Challan / Invite</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('upi')">💸 Wrong UPI / QR</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('call forward')">📱 *401* / OTP trick</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('whatsapp')">💼 Job / VIP Stock group</button>
-        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('kyc')">👴 Pension / KYC / Bill</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('digital arrest', this)">👮 Police / Customs call</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('apk', this)">📎 .APK / Challan / Invite</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('upi', this)">💸 Wrong UPI / QR</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('call forward', this)">📱 *401* / OTP trick</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('whatsapp', this)">💼 Job / VIP Stock group</button>
+        <button type="button" class="threat-tab-btn" style="font-size:12px;padding:5px 10px;" onclick="quickScamFilter('kyc', this)">👴 Pension / KYC / Bill</button>
       </div>
       <div class="threat-subtabs" id="scam-subtabs">
         <button type="button" class="threat-tab-btn active" data-cat="all" onclick="selectScamCategory('all', this)">🔥 All Scam Alerts (15)</button>
@@ -9740,19 +9736,18 @@ function renderThreatSubtabs(categories) {
 }
 
 function computeLiveTimeAgo(ts, pubDate, fallback) {
-  try {
-    const ms = ts || new Date(pubDate || 0).getTime();
-    if (!ms) return fallback || "recently";
-    const diffHours = Math.floor((Date.now() - ms) / (1000 * 60 * 60));
-    if (diffHours < 1) return "just now";
-    if (diffHours === 1) return "1 hour ago";
-    if (diffHours < 24) return diffHours + " hours ago";
-    const diffDays = Math.floor(diffHours / 24);
-    if (diffDays === 1) return "1 day ago";
-    return diffDays + " days ago";
-  } catch (e) {
-    return fallback || "recently";
-  }
+  const ms = Number(ts) || Date.parse(pubDate || "");
+  if (!Number.isFinite(ms) || ms <= 0) return fallback || "";
+  const diffMin = Math.floor((Date.now() - ms) / 60000);
+  if (diffMin < 1) return "just now";
+  if (diffMin < 60) return diffMin + " min ago";
+  const diffH = Math.floor(diffMin / 60);
+  if (diffH === 1) return "1 hour ago";
+  if (diffH < 24) return diffH + " hours ago";
+  const diffD = Math.floor(diffH / 24);
+  if (diffD === 1) return "1 day ago";
+  if (diffD <= 7) return diffD + " days ago";
+  return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
 async function loadThreats() {
@@ -9879,14 +9874,15 @@ function shareScam(id) {
 function shareThreat(id) {
   const item = THREATS_DATA.find(t => t.id === id);
   if (!item) return;
-  const text = "🛡️ " + item.title + "\n\n" + (item.incident || "") + "\n\n📌 Source: " + item.sourceName + (item.ref ? " (" + item.ref + ")" : "") + "\n🔗 Read: " + item.sourceUrl + "\n\nCybersecurity News: " + SITE_URL + "#news";
+  const text = "🛡️ " + item.title + "\n\n" + (item.incident || "") + "\n\n📌 Source: " + item.sourceName + (item.ref ? " (" + item.ref + ")" : "") + "\n🔗 Read: " + item.sourceUrl + "\n\nCybersecurity News: " + SITE_URL + "cybersecurity-news.html";
   handleUnifiedShare(text, "Copied cybersecurity news — ready to paste into WhatsApp!");
 }
 
 function shareRealityCard(idx) {
   const d = REALITIES_DATA[idx];
   if (!d) return;
-  const deepLink = SITE_URL + "#realities/" + (idx + 1);
+  const rSlug = String(d.title || "").toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
+  const deepLink = rSlug ? (SITE_URL + "realities/" + rSlug + ".html") : (SITE_URL + "ai-realities.html");
   const text = "⚡ " + d.title + "\n\nThe Trap: " + d.trap + "\nThe Reality: " + d.reality + "\n\nRead more on Cipherati: " + deepLink;
   handleUnifiedShare(text, "Copied AI reality takeaway — ready to paste into WhatsApp!");
 }
@@ -9908,13 +9904,15 @@ function selectScamCategory(catId, btnEl) {
   filterScams();
 }
 
-function quickScamFilter(q) {
+function quickScamFilter(q, btn) {
+  document.querySelectorAll("#scam-symptom-chips .threat-tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
   const input = document.getElementById("scam-q");
   activeScamCategory = "all";
   document.querySelectorAll("#scam-subtabs .threat-tab-btn").forEach(b => b.classList.remove("active"));
   const allBtn = document.querySelector('#scam-subtabs .threat-tab-btn[data-cat="all"]');
   if (allBtn) allBtn.classList.add("active");
-  if (input) input.value = q;
+  if (input) { input.value = q; input.dispatchEvent(new Event("input", { bubbles: true })); }
   scamSearchQ = String(q || "").toLowerCase().trim();
   filterScams();
 }
@@ -9933,13 +9931,14 @@ function filterScams() {
   SCAMS_DATA.forEach(s => {
     const card = document.getElementById("scam-" + s.id);
     if (!card) return;
-    const fullText = (s.title + " " + s.scam + " " + s.protection + " " + (s.tag || "") + " " + (s.platform || "") + " " + (s.sourceName || "")).toLowerCase();
+    const fullText = (s.title + " " + s.scam + " " + s.protection + " " + (s.tag || "") + " " + (s.platform || "") + " " + (s.sourceName || "")).toLowerCase().replace(/[-_]+/g, " ");
     
     let matches = true;
     if (cat !== "all" && s.category !== cat) {
       matches = false;
     }
-    if (scamSearchQ && !fullText.includes(scamSearchQ)) {
+    const normQ = scamSearchQ.replace(/[-_]+/g, " ");
+    if (normQ && !fullText.includes(normQ)) {
       matches = false;
     }
 
