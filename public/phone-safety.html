@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
@@ -514,7 +514,7 @@
       <div class="scope-row">
         <div class="track-seg" role="group" aria-label="Setup track">
           <button id="trackQuick" type="button" aria-pressed="true">10 essentials (3 min)</button>
-          <button id="trackAll" type="button" aria-pressed="false">All 40 steps</button>
+          <button id="trackAll" type="button" aria-pressed="false">All 42 steps</button>
         </div>
         <span class="progress-text" id="progText">0 of 10 done (0%)</span>
       </div>
@@ -947,15 +947,25 @@
             m: () => dial("Phone Dialer Codes", [["Check status", "*#21#"], ["Cancel all forwarding", "##002#"]], [["Copy *#21#", "copy:*#21#", ""], ["Copy ##002#", "copy:##002#", "warn"]]) },
           { id: "u3", title: "Register DND (1909) & check Sanchar Saathi", hint: "Audit ghost SIMs via TAFCOP",
             ap: { generic: ["sancharsaathi.gov.in", "TAFCOP / CEIR / Chakshu"] }, ip: ["sancharsaathi.gov.in", "TAFCOP / CEIR / Chakshu"],
-            l: ["SMS START 0 to 1909 to reduce promotional spam (India).", "Check sancharsaathi.gov.in → TAFCOP and disconnect unknown SIMs in your name.", "Use Chakshu to report scam calls/SMS and CEIR to block a stolen phone."],
+            l: ["SMS START 0 to 1909 to reduce promotional spam (India).", "Open sancharsaathi.gov.in → Know Mobile Connections in Your Name (TAFCOP), log in with OTP, and mark any unknown number 'Not My Number' for disconnection.", "Use Chakshu to report scam calls/SMS and CEIR to block a stolen phone."],
             why: "Removes unauthorized SIM cards issued on your ID.",
             m: () => dial("DND & Sanchar Saathi", [["Spam SMS DND", "START 0 → 1909"], ["Ghost SIM audit", "TAFCOP"]], [["SMS START 0", "sms:1909?body=START%200", ""], ["Copy START 0", "copy:START 0", "sec"], ["Sanchar Saathi ↗", "https://sancharsaathi.gov.in/", "sec"]]) },
-          { id: "u4", title: "Lock Aadhaar biometrics (AePS fraud shield)", hint: "mAadhaar / myaadhaar.uidai.gov.in",
+          { id: "u4", title: "Review Aadhaar history & lock biometrics", hint: "6-month history + Biometric Lock (myAadhaar)",
             ap: { generic: ["mAadhaar app", "Biometric Lock → ON"] }, ip: ["mAadhaar app", "Biometric Lock → ON"],
-            p: "Lock your Aadhaar biometrics via mAadhaar or myaadhaar.uidai.gov.in. Unlock temporarily only when completing genuine e-KYC.",
+            l: ["Sign in at myaadhaar.uidai.gov.in → Authentication History (covers the last 6 months across OTP, fingerprint & face). Contact the listed agency for any unfamiliar entry.", "Turn ON Biometric Lock (fingerprint, iris, face) via mAadhaar or myaadhaar.uidai.gov.in — unlock temporarily only when genuine e-KYC is needed."],
             warn: "Prerequisite: Only lock if your Aadhaar-linked mobile number is active with you, so you can unlock via OTP before bank, SIM, or pension KYC.",
             why: "Blocks AePS fingerprint-cloning bank withdrawals.",
-            m: () => act("UIDAI Aadhaar Shield", [["Biometric Lock", "LOCKED", "good"], ["Bank / SIM / Pension KYC", "Unlock via OTP"]], [["myaadhaar.uidai.gov.in ↗", "https://myaadhaar.uidai.gov.in/"]]) },
+            m: () => act("UIDAI Aadhaar Audit", [["Auth History (6 mo)", "Check entries", "good"], ["Biometric Lock", "LOCKED", "good"], ["If fraud found", "Call 1930", "bad"]], [["myaadhaar.uidai.gov.in ↗", "https://myaadhaar.uidai.gov.in/"]]) },
+          { id: "u9", title: "Check PAN transactions (Income Tax AIS)", hint: "Annual Information Statement on incometax.gov.in",
+            ap: { generic: ["incometax.gov.in", "Login", "AIS (Annual Information Statement)"] }, ip: ["incometax.gov.in", "Login", "AIS (Annual Information Statement)"],
+            l: ["Log in to the Income Tax e-filing portal and open your Annual Information Statement (AIS).", "Review interest, shares, mutual funds, property, and high-value transactions reported against your PAN.", "For any entry you didn't make, click Feedback → deny / flag as belonging to another PAN, and write to the reporting bank or institution."],
+            why: "Catches financial activity or accounts falsely reported against your PAN.",
+            m: () => act("Income Tax AIS Check", [["Interest / MF / Shares", "Review", "good"], ["Unknown entry", "Submit Feedback", "bad"], ["If fraud found", "Call 1930", "bad"]], [["incometax.gov.in ↗", "https://www.incometax.gov.in/"]]) },
+          { id: "u10", title: "Check Credit Report for unknown loans", hint: "Free annual check via bank or credit bureau",
+            ap: { generic: ["Your bank app", "Or official bureau (CIBIL / Experian / CRIF / Equifax)"] }, ip: ["Your bank app", "Or official bureau (CIBIL / Experian / CRIF / Equifax)"],
+            l: ["Download your credit report (through your bank app or an official credit bureau) to confirm no unknown loans, credit cards, or EMIs were opened against your PAN.", "Sanchar Saathi, myAadhaar, and Income Tax AIS do NOT catch fraudulent loans — only your credit report does.", "If you spot an unauthorized loan, dispute it immediately with both the lender and the bureau, and call 1930."],
+            why: "The only check that catches fake loans or credit cards opened in your name.",
+            m: () => act("Credit Report Audit", [["Unknown loans / cards", "Verify ZERO", "good"], ["Unauthorized loan?", "Dispute + 1930", "bad"]]) },
           { id: "u5", title: "Lock UPI & bank apps + lower daily limits", hint: "Never enter UPI PIN to receive money",
             ap: { generic: ["UPI / Bank app", "App lock + Daily limits"] }, ip: ["UPI / Bank app", "Face ID + Daily limits"],
             l: ["Enable biometric app lock on every banking & UPI app.", "Lower daily transfer limits to what you normally spend.", "Golden rule: Scanning a QR code + entering your UPI PIN ALWAYS sends money out — NEVER do it to receive money or refunds."],
@@ -1251,7 +1261,7 @@
       const wizBox = document.getElementById("wizardBox");
       if (isWiz) {
         if (done === total) {
-          const upgradeBtn = isQuick ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Do all 40 steps →</button>` : "";
+          const upgradeBtn = isQuick ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Do all 42 steps →</button>` : "";
           wizBox.innerHTML = `<div class="wiz-done"><h2>${isQuick ? "10 essentials done ✓" : `All ${total} protections complete ✓`}</h2><p>${isQuick ? "You've covered the most common scams. Ready for the remaining steps?" : `Your ${ios ? "iPhone" : "Android"} and WhatsApp are fully hardened.`}</p>${upgradeBtn}<button id="wizReview" class="primary-btn" type="button">${c.seeAll}</button></div>`;
           const up = document.getElementById("wizUpgrade");
           if (up) up.addEventListener("click", () => { state.track = "all"; state.wIdx = 0; save(); render(); });

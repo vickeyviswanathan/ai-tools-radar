@@ -62,6 +62,8 @@ export function safetyStepForScam(item) {
   if (/linked.?device|qr.*whatsapp|boss.?scam/.test(hay)) return "a4";
   if (/aadhaar|jeevan|pension|rekyc/.test(hay)) return "u4";
   if (/autopay|card|lounge|refund|tax|insurance/.test(hay)) return "u6";
+  if (/instant.?loan|loan.?app/.test(hay)) return "u10";
+  if (/pan.?update|income.?tax/.test(hay)) return "u9";
   if (/upi|qr|bank|loan|mule/.test(hay)) return "u5";
   if (/digital.?arrest|deepfake|voice|sextortion|fedex|customs|dot|trai/.test(hay)) return "u8";
   if (/whatsapp|telegram|ipo|job|review/.test(hay)) return "w6";

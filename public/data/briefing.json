@@ -1,199 +1,108 @@
 {
-  "date": "2026-12-03",
-  "dateFormatted": "Thu, Dec 3, 2026",
+  "date": "2026-12-29",
+  "dateFormatted": "Tue, Dec 29, 2026",
   "leadThreat": {
-    "id": "live-crypto-heists-7095156285",
-    "category": "crypto-heists",
-    "severity": "high",
+    "id": "live-global-ransomware-9567335255",
+    "category": "global-ransomware",
+    "severity": "medium",
     "impactBadge": "📰 Security Report",
-    "title": "Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss",
-    "sourceName": "Coin Gabbar",
-    "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdlU2TjhtaTR3YUNjMFlseFFKU2owRmdMUE5CUjdZQUxPb1FjdDE5ZHRVdVl4ekxnd3hLMWJEZHJ6d1p5YlRNR2NSTHhPV0hGV1JqX2tWXzJGZVRHV0F2NHRRMWtxNF9fbUtsTUQ4NWcyWkZ1NHpLTk5zVkdyc0FQZmNYaHJlMENoU3JqWnhhZDI?oc=5",
-    "provenanceBadge": "⛓️ Crypto & Web3",
-    "badgeType": "onchain",
-    "ref": "Coin Gabbar",
-    "date": "2026-11-24",
-    "pubDate": "Tue, 24 Nov 2026 05:50:00 GMT",
-    "timestamp": 1795499400000,
+    "title": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
+    "sourceName": "The Hacker News",
+    "sourceUrl": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+    "provenanceBadge": "🛡️ The Hacker News",
+    "badgeType": "statutory",
+    "ref": "The Hacker News",
+    "date": "2026-12-03",
+    "pubDate": "Thu, 03 Dec 2026 05:44:47 GMT",
+    "timestamp": 1796276687000,
     "timeAgo": "just now",
-    "entities": "Crypto & Digital Assets",
+    "entities": "Enterprise & Critical Infrastructure",
     "incident": "",
     "rootCause": "Primary source reporting.",
-    "consequence": "Read reporting on Coin Gabbar.",
-    "synthesizedContext": "Primary source reporting."
+    "consequence": "Read reporting on The Hacker News.",
+    "synthesizedContext": "Confirmed by The Hacker News; security teams across Enterprise & Critical Infrastructure should assess exposure, review access controls, and monitor vendor advisories."
   },
   "quickHits": [
     {
-      "id": "live-india-bfsi-270610537",
+      "id": "live-india-bfsi-4734716995",
       "category": "india-bfsi",
       "severity": "medium",
-      "impactBadge": "📰 Security Report",
-      "title": "AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush",
-      "sourceName": "Business Standard",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQXNub25wTmtvUEp6b0VOaDB5bEJ2LUY3ckhwVUxSRGc4R1YwX2twRk9jb3A5MUZDdFo0MmM3WTJQRFM1WmdVMl9jTEZqR3ByOVpXWmN2QTh2Qm5TSVVfenZrV1Jjb25RYUl4N0lDaUJaa19lX1F5bTVsWHZDcDdydVBxaVo4VmFobnZOSnpvNDVjZFgxSThPcm9mSFByOERsZTlud1ItVjV0bXpDQk1vc3NKdzF2MnAwSXowZHdySEF0b1dHU1RZUmFac0d0VUhiTFh2VXRFRdIB3AFBVV95cUxQVlZiQ2g3MkVKNkxkampZTEpHbkR2Vm11VFI0WWJ1cW9nbHpJMzJSdWRFVmtMZV84eWNfOXNXcWdyNVhPSDZRS29MQUV4OFdWQ2VKSlkwR0k1M2tHLVZTb2dWS2U3ZlFiTnZoUHROdVgzYThhUGRiSXZKdjgyZFpQVlpPbGpHbl8xS3h4NHRqdnlkdU8zYzRTWktSWU1zZ1BXbFlQN2RDMzVZd2dOZkswLXNXQVpJazJXd3NtbzZwaGkwd3B4eF93ZUtHNnFVX2p2VmFCNTdWNmJ1bV8z?oc=5",
+      "impactBadge": "🏦 Financial Incident",
+      "title": "​Google Launches AI Security Features in India to Curb Fake Calls and Cyber Fraud",
+      "sourceName": "The 420.in",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVmdybVU4dUlIT3pXR19neHRBOUpDQm1PZFd5LVV4dGFXU2c1Uk9vc0xkUDlVazhFRDk2cDhDRnZEWi1rU0JQRlJWdml0UVZxQy01OF9NTmNpZEVsdkZ4UWk2M1FkUVBXM0l5TUpncTE5ZmcycDI0RmJrX0MyVzhYSFlzYXMtTS0ybEs1REtob2R5Mk93NmVIdEpQTXJpWWF2?oc=5",
       "provenanceBadge": "🤖 AI & Cloud",
       "badgeType": "regulatory",
-      "ref": "Business Standard",
-      "date": "2026-11-24",
-      "pubDate": "Tue, 24 Nov 2026 05:20:40 GMT",
-      "timestamp": 1795497640000,
-      "timeAgo": "just now",
+      "ref": "The 420.in",
+      "date": "2026-12-03",
+      "pubDate": "Thu, 03 Dec 2026 01:43:04 GMT",
+      "timestamp": 1796262184000,
+      "timeAgo": "4 hours ago",
       "entities": "AI & Cloud Security",
-      "incident": "Key updates: RBI discusses with NBFCs, HFCs the need to strengthen cybersecurity, manage IT risks and fair practices better; RBI Guv meets UCB Leaders; Stresses Cybersecurity, Prudent Lending.",
+      "incident": "",
       "rootCause": "Primary source reporting.",
-      "consequence": "Read reporting on Business Standard."
+      "consequence": "Read reporting on The 420.in."
     },
     {
-      "id": "live-global-ransomware-10613144074",
-      "category": "global-ransomware",
+      "id": "live-india-bfsi-7994373864",
+      "category": "india-bfsi",
       "severity": "medium",
       "impactBadge": "⚠️ Active Incident",
-      "title": "Law firm K&L Gates notifies clients, state authorities about data security breach",
-      "sourceName": "Reuters",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ1J3cU9Tb2tIcUVKczU5TzBaek5FM1FHaWhjbmt2d1FaTzdsSVNzOGl4VEh5NFVFX2pFOXJNTVBHTkhUUEYxZTVNMGdWQmtLWG9GZkVaMVh5ZGxGM0dwbm5NN014aWV2TGJuOWp1YnpBNFBwNWRxemhndGFoYzFneVVzS0ZJTUxlRWZocjZaNGlYTXV0aTUtYVZMR3NLOHJNWllSZG1oV2ZvVm50Y0FOTklhSVZyb2VrYmhCT1VHdWRxeG9yWmlpeGZ6d3Q?oc=5",
-      "provenanceBadge": "📰 Reuters",
-      "badgeType": "statutory",
-      "ref": "Reuters",
-      "date": "2026-11-24",
-      "pubDate": "Tue, 24 Nov 2026 04:07:40 GMT",
-      "timestamp": 1795493260000,
-      "timeAgo": "2 hours ago",
-      "entities": "Enterprise & Critical Infrastructure",
-      "incident": "Key updates: SBI has told the stock exchanges about its data breach, but not the customers whose data was leaked; After cyberattack, SBI is hiring AI experts at salaries up to ₹1.6 crore - People Matters.",
+      "title": "SEBI warns investors on foreign securities after data breach By Investing.com",
+      "sourceName": "Investing.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTXB4ai03cmFSNEttY3lkTkRhaFpNNEpSUVpjUGtRQnZzc242QmFwaWxxZmFza25COHg5cVlHQnpBRXhKVGNneDZmczd0V3dhZEtzSmptRHp5cy1jYnVna3NKYXdnTlNHQTAxbVlvQkdKNHYtU2hOM0Q2bzU0cjBYYVRkNnQ3czRnYVhEQXU5VjRTeXFickxpcExMeDJsQUxIcE9qU1VDa2d2LV9xREp0NlNNUFUwdDNma2taeEtwNA?oc=5",
+      "provenanceBadge": "🏦 Banking & Finance",
+      "badgeType": "regulatory",
+      "ref": "Investing.com",
+      "date": "2026-12-02",
+      "pubDate": "Wed, 02 Dec 2026 16:23:57 GMT",
+      "timestamp": 1796228637000,
+      "timeAgo": "13 hours ago",
+      "entities": "Banking & Financial Services",
+      "incident": "",
       "rootCause": "Primary source reporting.",
-      "consequence": "Read reporting on Reuters."
+      "consequence": "Read reporting on Investing.com."
     },
     {
-      "id": "live-global-ransomware-4672510794",
-      "category": "global-ransomware",
-      "severity": "high",
-      "impactBadge": "⚠️ Active Incident",
-      "title": "US probes Iran, Russia link after 50 vessels face cyberattack: Report",
+      "id": "live-india-bfsi-2116490849",
+      "category": "india-bfsi",
+      "severity": "medium",
+      "impactBadge": "🏦 Financial Incident",
+      "title": "SBI told to refund Rs 69,000 after cyber fraud in 2020, Ghaziabad consumer commission says banks must pro",
       "sourceName": "The Times of India",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaGJ3a01sNnJ0SXVGZkFuM295aE5JcmRtYUZVRGJBWnpwcG5PUVdaTVRRYnpxLXhobThBNHhPaFVQZEFCRTk3WjRxdFlGd21Ta2hfU3hNRVpUY21PYU9OcklMRTlrU3JRMVFwQUlOc3lFeUZtUGg5bWk3R0hDNko3RlJDeFV5V2RkUy1PbmRWeDRNU0lTdEpEa1hTZ1d4b2RESUlQN0R4WFpENmJPWHZxRVN2Z1NDZkJSM0d1V0RoRjRES21CbFMzaWU2T1g4SXZxMEhTRlUwUDVSbEVrTU14YtIB5gFBVV95cUxORms1Ym1NQzZ6a0tJY3Y1T2tOQlR5Q0RYZ2RVVHhFM1AyczZ6VGhyU0c3SUFSRWYyQkZ1X1RrQUFQalM4QUo2ZkRiYi1CV1NIVXZyWDlvNWxzc2hGdFBGNFN3dWItb3ZQSlJXX3NJc3JwZVgxWGU3TXBpdHZCZzA5bWh1MWNyZmtzaXJrc19mb0taa3dWcVEtcEhRMGwya1BFdGdmVXZhOUtiYjRoTjVaVHdmX0xieUc1VEpsMUpzckM0N3RYQ1NIaVVBcGZVeEUxdlp2NG9rd2xhRlhMamhtaFpjN2tsZw?oc=5",
-      "provenanceBadge": "🌐 Cyber Desk",
-      "badgeType": "statutory",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxQZTgwLXFCVzJHQVlKZUMtNlJjQ2k1Q2p6SkwtVWxNOG9KRTJWdXNvaGtuMkFvakpPVHBNYi1hQV9YbmlhSG91OVdDNUQycGZ6SEdvam9UdFBnSGdmYWEwRUJXZzVrV2loNHhMQ2FScHBDRkdTajJFWkVSdWdWM3hrQzZGZDdVTmx0NUJVSnNOVmdBRlV5TEVWamltejFaSjM1Q0VQZnd2LUpubEJSY1NfYzJwYWhIQUxlamNZdUZyd2ZRVk1KbFI5NVRNYlpDeHpfcDdFX2FudElTUVo4N3hBYWhBc0YzYzhpekRKSTNWU1lRVUx3Qld6bTNGRDR1TXpvUVFRS0V5NWgtWk5fSzJmUGpPSGc0OGw0YkFMa0pYRWpwdkx3aEw3aGs1VTBkMmh0emNua2hTM2xmeGhsSHJHLWY0Z3puclFMV1hUVF9YVHE4azNZclE0VnFOUHdoUEkzV2Z2SWFTSVA0YUFxRUlFaG43UnFqRV9VLXVBamlUc9IBhANBVV95cUxOOVlfdTlHNWRtTUhtNnV1dElLSEJjcUtKZG1sV3hxVU5LWXlZLW9mOHY3QU9QazQtVkxaUkZTNFBqOE5Cci1mOWw2Z2tLdnhzc0pGTG1mdGhramRkYTQ0WUM4OVV1a3owQWVfLU1jMEZpLTFjdnJMT3JkcXlwOUhFRnFqd3pKdXRYQ09qMEphTEl1RDJPb01xWV9GdEdvUVlId1RNZXZEVGd1VHduNWlnakI4V3J0Wk1EZHVOaEY5Ylp6aGFhSXhFMmRtUUE4VWVYMnRvN2xRSHJ0OW13WlhXZFpUV1A5M1ZzeWpoZDh4QVhkcXpoNHMxdmJwUUJHOEVFSmpkdGRnTXctYWZvRjN0MXpyLV9BQ29aa2w0VzNINFY5RHJvdnNRS0pGUTBGX1hXR25MdzNEek00N2gtVjMyRTAwV2VpbXRxUkFhUVRZbTJqVDQzU2RCV2J5UGpmLUY5YkV6Y21ZSVQxdTlRNWhuQmJzRElKbXZzN0d0OXN4S21xdHFS?oc=5",
+      "provenanceBadge": "🏦 Banking & Finance",
+      "badgeType": "regulatory",
       "ref": "The Times of India",
-      "date": "2026-11-24",
-      "pubDate": "Tue, 24 Nov 2026 02:47:00 GMT",
-      "timestamp": 1795488420000,
-      "timeAgo": "3 hours ago",
-      "entities": "Enterprise & Critical Infrastructure",
-      "incident": "Key updates: World hockey governing body hit by cyberattack after Russia exclusion.",
+      "date": "2026-12-02",
+      "pubDate": "Wed, 02 Dec 2026 15:05:00 GMT",
+      "timestamp": 1796223900000,
+      "timeAgo": "14 hours ago",
+      "entities": "Banking & Financial Services",
+      "incident": "Key updates: State Bank of India reports cyberattack involving nearly 3,900 customer records; After cyberattack, SBI is hiring AI experts at salaries up to ₹1.6 crore - People Matters.",
       "rootCause": "Primary source reporting.",
       "consequence": "Read reporting on The Times of India."
     }
   ],
-  "topScam": {
-    "id": "fake-google-maps-hotel-booking-scam",
-    "category": "transport",
-    "platform": "Google Maps / WhatsApp / UPI",
-    "tag": "Booking Advance Fraud",
-    "severity": "high",
-    "title": "The Fake Google Maps / Hotel & Resort Booking Advance Scam",
-    "scam": "Fraudsters exploit 'Suggest an edit' on Google Maps or create lookalike listings for popular hotels, resorts, homestays, and clinics—replacing the real phone number with their own. When travellers call to book a room or pay a refundable security deposit, scammers collect UPI advances into mule accounts or send fake 'refund' QR codes.",
-    "protection": "Never trust a phone number on Google Maps alone for advance UPI payments to personal accounts. Cross-check the hotel's official website or book through verified OTAs, and never pay a UPI 'booking advance' to an individual's personal UPI handle.",
-    "sourceName": "I4C & State Cyber Police Advisory",
-    "sourceUrl": "https://cybercrime.gov.in/",
-    "verifiedDate": "2026-12-03",
-    "actionLinkText": "Report Booking Fraud: 1930 ↗",
-    "actionUrl": "https://cybercrime.gov.in/",
-    "playbook": {
-      "overview": "Tourist-season and weekend travel bookings have become a prime target for phone-number hijacking on Google Maps and local directories. Scammers monitor popular hill-station resorts, spiritual dharamshalas, and homestays, swap the listed phone number, answer calls pretending to be the front desk, and collect 50–100% advance payments via WhatsApp QR codes.",
-      "initialContact": {
-        "channel": "Phone Call from Google Maps Listing + WhatsApp",
-        "message": "[Illustrative Educational Example]\n\"Welcome to [Resort Name] Reception! Yes, 2 deluxe rooms are available for this weekend at ₹4,500/night. Send 50% advance (₹4,500) on this WhatsApp UPI QR right now to lock your booking—only 1 room left!\""
-      },
-      "howItWorks": [
-        "Listing hijack: Fraudsters either edit an unverified Google Maps business phone number or create a duplicate listing with 'Booking Desk' in the name.",
-        "Urgency pitch: When you call, they quote a slightly discounted rate and warn that rooms are selling out within 15 minutes.",
-        "Personal UPI collection: They send a polished PDF tariff card on WhatsApp and a QR code linked to a personal savings account or unrelated merchant.",
-        "Double-dip refund trap: After you pay ₹4,500, they either block you—or claim 'your booking failed, scan this refund QR and enter your UPI PIN to get ₹4,500 back', stealing even more."
-      ],
-      "whatVictimSees": {
-        "screenTitle": "WhatsApp Booking Confirmation & UPI Prompt (Simulated Educational Example)",
-        "screenBody": "WhatsApp Business Profile: \"[Resort Name] Official Booking\"\nUPI Payee Name shown in GPay/PhonePe: \"SURESH KUMAR\" (Personal Account, NOT the Hotel's Business Name!)\n\nMessage: \"Send ₹4,500 advance + ₹2,000 refundable gate-pass deposit.\"",
-        "caption": "A major red flag is when the UPI payee name shows an unrelated individual rather than the hotel or resort's registered business name."
-      },
-      "psychology": "Vacation excitement and scarcity ('last room available at weekend discount') override normal payment verification.",
-      "redFlags": [
-        "A hotel or resort asking for UPI transfers to an individual's personal name instead of the property's registered business account.",
-        "Pressure to pay immediately within 10–15 minutes to avoid losing a discounted room.",
-        "Sending a QR code to 'refund' a failed booking deposit."
-      ],
-      "consequences": [
-        "Loss of booking advance and arriving at the property to find no reservation exists.",
-        "Secondary loss if tricked into scanning a fake 'refund' QR/collect request."
-      ],
-      "prevention": [
-        "Cross-verify the property's phone number on its official website or established booking platforms before calling.",
-        "Always check the verified recipient name in your UPI app—never transfer hotel advances to random personal names.",
-        "Prefer credit cards or verified booking platforms with escrow/dispute protection for advance stays."
-      ],
-      "immediateAction": [
-        "Stop all further transfers—never scan a 'refund' QR code or approve a collect request.",
-        "Take screenshots of the Google Maps listing, WhatsApp chats, fake booking receipt, and UPI UTR number.",
-        "Dial 1930 within the Golden Hour and file a complaint at cybercrime.gov.in.",
-        "Report the hijacked phone number on Google Maps via 'Suggest an edit' so other travellers are protected."
-      ],
-      "reportingChannels": [
-        {
-          "name": "National Cyber Crime Helpline 1930 & Portal",
-          "detail": "Dial 1930 immediately with the UPI UTR number to freeze the scammer's account.",
-          "url": "https://cybercrime.gov.in/"
-        },
-        {
-          "name": "DoT Sanchar Saathi (Chakshu)",
-          "detail": "Report the scammer's phone number used on the fake listing.",
-          "url": "https://sancharsaathi.gov.in/"
-        }
-      ]
-    }
-  },
+  "topScam": null,
   "featuredTool": {
-    "id": 373,
-    "name": "firecrawl",
-    "tagline": "Supercharge your AI agents with data from the web and beyond. Building the library for superintelligence. 🔥",
-    "url": "https://firecrawl.dev/",
+    "id": 789,
+    "name": "CosyVoice",
+    "tagline": "Multi-lingual large voice generation model, providing inference, training and deployment full-stack ability.",
+    "url": "https://github.com/FunAudioLLM/CosyVoice",
     "emoji": null,
-    "category": "Research & Data",
+    "category": "Audio & Voice",
     "why_it_matters": null,
-    "launched_at": 1713214949,
-    "score": 11.943988567626446,
+    "launched_at": 1719975562,
+    "score": 0,
     "signals": [
-      "github:196933.0"
+      "github:24193.0"
     ],
-    "rank": 196933,
+    "rank": 24193,
     "velocity": 0,
     "isRising": false,
     "isNew2026": false,
-    "slug": "firecrawl"
+    "slug": "cosyvoice"
   },
-  "realityPick": {
-    "id": 22,
-    "title": "The \"Multi-Agent ROI Hallucination\"",
-    "category": "Cost & Tokens",
-    "symptoms": [
-      "uncontrolled token burn",
-      "15 dollar ticket cost",
-      "infinite agent reasoning loops",
-      "negative operational roi",
-      "executive",
-      "c-suite"
-    ],
-    "myth": "Deploying autonomous multi-agent swarms will run complex customer operations 24/7 at near-zero marginal cost.",
-    "reality": "Unconstrained recursive reasoning loops burn tokens non-linearly. A single complex ticket can consume $8–$25 in chained API calls with a 15–20% failure/loop rate—costing more than human operational staff with zero predictability.",
-    "fix": "Implement hard token spend budgets, semantic response caching, loop-depth limits, and deterministic rule engines for standard workflows. Never invoke autonomous LLM reasoning where deterministic code can solve the problem.",
-    "impact": "Operating expenses spiral out of control while autonomous agents deliver hallucinated and inconsistent resolutions.",
-    "tools": [
-      {
-        "name": "LiteLLM",
-        "url": "https://github.com/BerriAI/litellm"
-      },
-      {
-        "name": "Qdrant",
-        "url": "https://github.com/qdrant/qdrant"
-      }
-    ]
-  }
+  "realityPick": null
 }

@@ -1,4 +1,4 @@
-THE CIPHERATI BRIEFING — Thu, Dec 3, 2026
+THE CIPHERATI BRIEFING — Tue, Dec 29, 2026
 The 60-second morning intelligence scan: Cybersecurity News, Scam Alerts, AI Tools & AI Realities.
 Read online: https://cipherati.com/
 
@@ -6,48 +6,28 @@ Read online: https://cipherati.com/
 1. CYBERSECURITY NEWS
 ------------------------------------------------------------
 
-LEAD: Trezor Wallet Drained? What Onchain Lens Found in $600K iPhone Loss (Coin Gabbar)
-• Why it matters: Primary source reporting.
-• Sector: Crypto & Digital Assets
-• Read article: https://news.google.com/rss/articles/CBMikAFBVV95cUxNdlU2TjhtaTR3YUNjMFlseFFKU2owRmdMUE5CUjdZQUxPb1FjdDE5ZHRVdVl4ekxnd3hLMWJEZHJ6d1p5YlRNR2NSTHhPV0hGV1JqX2tWXzJGZVRHV0F2NHRRMWtxNF9fbUtsTUQ4NWcyWkZ1NHpLTk5zVkdyc0FQZmNYaHJlMENoU3JqWnhhZDI?oc=5
-• View on Cipherati: https://cipherati.com/cybersecurity-news.html#threat-live-crypto-heists-7095156285
+LEAD: Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems (The Hacker News)
+• Why it matters: Confirmed by The Hacker News; security teams across Enterprise & Critical Infrastructure should assess exposure, review access controls, and monitor vendor advisories.
+• Sector: Enterprise & Critical Infrastructure
+• Read article: https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html
+• View on Cipherati: https://cipherati.com/cybersecurity-news.html#threat-live-global-ransomware-9567335255
 
 More on the Radar:
-• AI risks, Reserve Bank of India nudge spur a cybersecurity talent rush (Business Standard) — https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQXNub25wTmtvUEp6b0VOaDB5bEJ2LUY3ckhwVUxSRGc4R1YwX2twRk9jb3A5MUZDdFo0MmM3WTJQRFM1WmdVMl9jTEZqR3ByOVpXWmN2QTh2Qm5TSVVfenZrV1Jjb25RYUl4N0lDaUJaa19lX1F5bTVsWHZDcDdydVBxaVo4VmFobnZOSnpvNDVjZFgxSThPcm9mSFByOERsZTlud1ItVjV0bXpDQk1vc3NKdzF2MnAwSXowZHdySEF0b1dHU1RZUmFac0d0VUhiTFh2VXRFRdIB3AFBVV95cUxQVlZiQ2g3MkVKNkxkampZTEpHbkR2Vm11VFI0WWJ1cW9nbHpJMzJSdWRFVmtMZV84eWNfOXNXcWdyNVhPSDZRS29MQUV4OFdWQ2VKSlkwR0k1M2tHLVZTb2dWS2U3ZlFiTnZoUHROdVgzYThhUGRiSXZKdjgyZFpQVlpPbGpHbl8xS3h4NHRqdnlkdU8zYzRTWktSWU1zZ1BXbFlQN2RDMzVZd2dOZkswLXNXQVpJazJXd3NtbzZwaGkwd3B4eF93ZUtHNnFVX2p2VmFCNTdWNmJ1bV8z?oc=5
-• Law firm K&L Gates notifies clients, state authorities about data security breach (Reuters) — https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ1J3cU9Tb2tIcUVKczU5TzBaek5FM1FHaWhjbmt2d1FaTzdsSVNzOGl4VEh5NFVFX2pFOXJNTVBHTkhUUEYxZTVNMGdWQmtLWG9GZkVaMVh5ZGxGM0dwbm5NN014aWV2TGJuOWp1YnpBNFBwNWRxemhndGFoYzFneVVzS0ZJTUxlRWZocjZaNGlYTXV0aTUtYVZMR3NLOHJNWllSZG1oV2ZvVm50Y0FOTklhSVZyb2VrYmhCT1VHdWRxeG9yWmlpeGZ6d3Q?oc=5
-• US probes Iran, Russia link after 50 vessels face cyberattack: Report (The Times of India) — https://news.google.com/rss/articles/CBMi4AFBVV95cUxQaGJ3a01sNnJ0SXVGZkFuM295aE5JcmRtYUZVRGJBWnpwcG5PUVdaTVRRYnpxLXhobThBNHhPaFVQZEFCRTk3WjRxdFlGd21Ta2hfU3hNRVpUY21PYU9OcklMRTlrU3JRMVFwQUlOc3lFeUZtUGg5bWk3R0hDNko3RlJDeFV5V2RkUy1PbmRWeDRNU0lTdEpEa1hTZ1d4b2RESUlQN0R4WFpENmJPWHZxRVN2Z1NDZkJSM0d1V0RoRjRES21CbFMzaWU2T1g4SXZxMEhTRlUwUDVSbEVrTU14YtIB5gFBVV95cUxORms1Ym1NQzZ6a0tJY3Y1T2tOQlR5Q0RYZ2RVVHhFM1AyczZ6VGhyU0c3SUFSRWYyQkZ1X1RrQUFQalM4QUo2ZkRiYi1CV1NIVXZyWDlvNWxzc2hGdFBGNFN3dWItb3ZQSlJXX3NJc3JwZVgxWGU3TXBpdHZCZzA5bWh1MWNyZmtzaXJrc19mb0taa3dWcVEtcEhRMGwya1BFdGdmVXZhOUtiYjRoTjVaVHdmX0xieUc1VEpsMUpzckM0N3RYQ1NIaVVBcGZVeEUxdlp2NG9rd2xhRlhMamhtaFpjN2tsZw?oc=5
+• ​Google Launches AI Security Features in India to Curb Fake Calls and Cyber Fraud (The 420.in) — https://news.google.com/rss/articles/CBMioAFBVV95cUxOVmdybVU4dUlIT3pXR19neHRBOUpDQm1PZFd5LVV4dGFXU2c1Uk9vc0xkUDlVazhFRDk2cDhDRnZEWi1rU0JQRlJWdml0UVZxQy01OF9NTmNpZEVsdkZ4UWk2M1FkUVBXM0l5TUpncTE5ZmcycDI0RmJrX0MyVzhYSFlzYXMtTS0ybEs1REtob2R5Mk93NmVIdEpQTXJpWWF2?oc=5
+• SEBI warns investors on foreign securities after data breach By Investing.com (Investing.com) — https://news.google.com/rss/articles/CBMivwFBVV95cUxPTXB4ai03cmFSNEttY3lkTkRhaFpNNEpSUVpjUGtRQnZzc242QmFwaWxxZmFza25COHg5cVlHQnpBRXhKVGNneDZmczd0V3dhZEtzSmptRHp5cy1jYnVna3NKYXdnTlNHQTAxbVlvQkdKNHYtU2hOM0Q2bzU0cjBYYVRkNnQ3czRnYVhEQXU5VjRTeXFickxpcExMeDJsQUxIcE9qU1VDa2d2LV9xREp0NlNNUFUwdDNma2taeEtwNA?oc=5
+• SBI told to refund Rs 69,000 after cyber fraud in 2020, Ghaziabad consumer commission says banks must pro (The Times of India) — https://news.google.com/rss/articles/CBMi_wJBVV95cUxQZTgwLXFCVzJHQVlKZUMtNlJjQ2k1Q2p6SkwtVWxNOG9KRTJWdXNvaGtuMkFvakpPVHBNYi1hQV9YbmlhSG91OVdDNUQycGZ6SEdvam9UdFBnSGdmYWEwRUJXZzVrV2loNHhMQ2FScHBDRkdTajJFWkVSdWdWM3hrQzZGZDdVTmx0NUJVSnNOVmdBRlV5TEVWamltejFaSjM1Q0VQZnd2LUpubEJSY1NfYzJwYWhIQUxlamNZdUZyd2ZRVk1KbFI5NVRNYlpDeHpfcDdFX2FudElTUVo4N3hBYWhBc0YzYzhpekRKSTNWU1lRVUx3Qld6bTNGRDR1TXpvUVFRS0V5NWgtWk5fSzJmUGpPSGc0OGw0YkFMa0pYRWpwdkx3aEw3aGs1VTBkMmh0emNua2hTM2xmeGhsSHJHLWY0Z3puclFMV1hUVF9YVHE4azNZclE0VnFOUHdoUEkzV2Z2SWFTSVA0YUFxRUlFaG43UnFqRV9VLXVBamlUc9IBhANBVV95cUxOOVlfdTlHNWRtTUhtNnV1dElLSEJjcUtKZG1sV3hxVU5LWXlZLW9mOHY3QU9QazQtVkxaUkZTNFBqOE5Cci1mOWw2Z2tLdnhzc0pGTG1mdGhramRkYTQ0WUM4OVV1a3owQWVfLU1jMEZpLTFjdnJMT3JkcXlwOUhFRnFqd3pKdXRYQ09qMEphTEl1RDJPb01xWV9GdEdvUVlId1RNZXZEVGd1VHduNWlnakI4V3J0Wk1EZHVOaEY5Ylp6aGFhSXhFMmRtUUE4VWVYMnRvN2xRSHJ0OW13WlhXZFpUV1A5M1ZzeWpoZDh4QVhkcXpoNHMxdmJwUUJHOEVFSmpkdGRnTXctYWZvRjN0MXpyLV9BQ29aa2w0VzNINFY5RHJvdnNRS0pGUTBGX1hXR25MdzNEek00N2gtVjMyRTAwV2VpbXRxUkFhUVRZbTJqVDQzU2RCV2J5UGpmLUY5YkV6Y21ZSVQxdTlRNWhuQmJzRElKbXZzN0d0OXN4S21xdHFS?oc=5
 
 Explore all live incidents: https://cipherati.com/cybersecurity-news.html
 
 ------------------------------------------------------------
-2. SCAM ALERTS
+2. AI TOOLS
 ------------------------------------------------------------
 
-The Fake Google Maps / Hotel & Resort Booking Advance Scam [Vector: Google Maps / WhatsApp / UPI]
-• How it works: Fraudsters exploit 'Suggest an edit' on Google Maps or create lookalike listings for popular hotels, resorts, homestays, and clinics—replacing the real phone number with their own. When travellers call to book a room or pay a refundable security deposit, scammers collect UPI advances into mule accounts or send fake 'refund' QR codes.
-• Defense rule: Never trust a phone number on Google Maps alone for advance UPI payments to personal accounts. Cross-check the hotel's official website or book through verified OTAs, and never pay a UPI 'booking advance' to an individual's personal UPI handle.
-• Full playbook: https://cipherati.com/scams/fake-google-maps-hotel-booking-scam.html
-• Helpline: Dial 1930 (National Cyber Helpline) or view all 38 alerts at https://cipherati.com/scam-alerts.html
-
-------------------------------------------------------------
-3. AI TOOLS
-------------------------------------------------------------
-
-Featured Tool: firecrawl
-• What it does: Supercharge your AI agents with data from the web and beyond. Building the library for superintelligence. 🔥
-• Open tool: https://firecrawl.dev/
-• Engineering review: https://cipherati.com/tools/firecrawl.html
+Featured Tool: CosyVoice
+• What it does: Multi-lingual large voice generation model, providing inference, training and deployment full-stack ability.
+• Open tool: https://github.com/FunAudioLLM/CosyVoice
+• Engineering review: https://cipherati.com/tools/cosyvoice.html
 • Browse 218 indexed tools: https://cipherati.com/ai-tools.html
-
-------------------------------------------------------------
-4. AI REALITIES
-------------------------------------------------------------
-
-Reality #22: The "Multi-Agent ROI Hallucination"
-• The Hype Myth: "Deploying autonomous multi-agent swarms will run complex customer operations 24/7 at near-zero marginal cost."
-• What Actually Works: Implement hard token spend budgets, semantic response caching, loop-depth limits, and deterministic rule engines for standard workflows. Never invoke autonomous LLM reasoning where deterministic code can solve the problem.
-• Full breakdown: https://cipherati.com/realities/the-multi-agent-roi-hallucination.html
-• Read all 22 production realities: https://cipherati.com/ai-realities.html
 
 ------------------------------------------------------------
 Cipherati.com — Independent AI & Cyber Intelligence
