@@ -1,14 +1,218 @@
 {
   "https://cipherati.com/": {
-    "hash": "07190d94d93513f1",
+    "hash": "840065048f91e4d0",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
-    "hash": "8efa76f9028125f7",
+    "hash": "2a248f7a1a2119f2",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/ai-agent-skills.html": {
-    "hash": "27fcc10f5e61447a",
+    "hash": "67be405ddf96aacd",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures.html": {
+    "hash": "bc7f0a16ae635a2e",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/ai-eval-partner-anomalies-2026.html": {
+    "hash": "e702f46e7ab9dfc3",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/ai-worm-morris-ii-demo-2024.html": {
+    "hash": "59bd12a61795dca5",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/air-canada-chatbot-liability-2024.html": {
+    "hash": "2b48c4e41bb74b9c",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/anthropic-141k-cyber-eval-audit-2026.html": {
+    "hash": "82dbdedbe5d29568",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/anthropic-alignment-faking-2024.html": {
+    "hash": "346a4f5a51c5eb72",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/anthropic-threat-intel-disruptions-2025.html": {
+    "hash": "55c941bd9a93af7e",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/apollo-frontier-scheming-2024.html": {
+    "hash": "7bacd6c62f870b90",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/arup-25m-deepfake-video-heist-2024.html": {
+    "hash": "7333921423c038ff",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/bing-sydney-marriage-incident-2023.html": {
+    "hash": "2370547113324914",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/character-ai-wrongful-death-lawsuits-2024.html": {
+    "hash": "ce4decbd11111ea8",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/chevrolet-one-dollar-tahoe-2023.html": {
+    "hash": "3f239a3602cb5b8f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/claude-opus4-blackmail-eval-2025.html": {
+    "hash": "156b7c42558fd9bf",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/cursor-copilot-rules-file-backdoor-2025.html": {
+    "hash": "a0871017a72d33e9",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/cve-2025-mcp-tool-poisoning.html": {
+    "hash": "2497bc0d1cede294",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/darpa-aixcc-autonomous-patching-2025.html": {
+    "hash": "7b39482b8ea2a983",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/deepseek-clickhouse-db-leak-2025.html": {
+    "hash": "1b9aa6330eed37be",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/google-ai-overviews-glue-pizza-2024.html": {
+    "hash": "a4649f66aa23380a",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/google-big-sleep-sqlite-0day-2024.html": {
+    "hash": "7462632ec8e85f56",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/google-gemini-image-pause-2024.html": {
+    "hash": "0ec4f85d1f0658d0",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/google-gtig-gemini-threat-report-2025.html": {
+    "hash": "8466115611e4d38f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/gpt4o-sycophancy-rollback-2025.html": {
+    "hash": "7077289552ee4c89",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/grok-system-prompt-leak-2025.html": {
+    "hash": "1fd4943c7bd7f00a",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/hf-poisoned-pickle-models-2024.html": {
+    "hash": "da39b7d32313e96a",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/india-celebrity-deepfake-stock-scams-2024.html": {
+    "hash": "e6adc81897d17ab7",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/indirect-prompt-injection-unsolved-2025.html": {
+    "hash": "89a585c21660dea8",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/langflow-rce-cve-2025-3248.html": {
+    "hash": "06237f946d7b9ff9",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/mata-v-avianca-fake-cases-2023.html": {
+    "hash": "5b1cafc5d3027d0f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/meta-cyberseceval-refusal-gap-2024.html": {
+    "hash": "d4e26be5b608249e",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/metr-reward-hacking-coding-2025.html": {
+    "hash": "4e28189373a7e5c6",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/microsoft-copilot-echoleak-2025.html": {
+    "hash": "96d1d5f4ff92258e",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/microsoft-crescendo-multiturn-2024.html": {
+    "hash": "221a0f8e6734db72",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/mistral-open-weights-guardrail-strip-2024.html": {
+    "hash": "73b5aba596479d4e",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/multilingual-safety-collapse-2023.html": {
+    "hash": "bb7ccac010821b47",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/nyc-mycity-chatbot-illegal-advice-2024.html": {
+    "hash": "28cc6abb1db2f4b4",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/openai-eval-sandbox-escape-hf-2026.html": {
+    "hash": "0aa5a56a59a79f3f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/openai-microsoft-state-actors-2024.html": {
+    "hash": "ac4a58560914acc0",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/openai-redis-chat-leak-2023.html": {
+    "hash": "fd52c97d8d931e5c",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/perplexity-crawler-robots-controversy-2024.html": {
+    "hash": "fd779e85004c6794",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/poisonedrag-knowledge-base-2024.html": {
+    "hash": "fb6eef6cdabdeda1",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/princeton-finetuning-erases-safety-2023.html": {
+    "hash": "03d4556f3c605426",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/qwen-api-key-shadow-exposure-2025.html": {
+    "hash": "948b8a428fe47f6f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/replit-agent-deleted-prod-db-2025.html": {
+    "hash": "bfc15562df0ee1ee",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/samsung-source-code-leak-2023.html": {
+    "hash": "eddc42dd0081d2e9",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/shadowray-cve-2023-48022.html": {
+    "hash": "cfe7819c39eafa94",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/slack-ai-prompt-injection-leak-2024.html": {
+    "hash": "34cd615bf794b66f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/uiuc-llm-1day-cve-87pct-2024.html": {
+    "hash": "8cf8b022ff870d4f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/uiuc-llm-zero-hint-web-hacking-2024.html": {
+    "hash": "ef8a99427d1d7e3f",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/uk-aisi-agent-oversight-gaps-2026.html": {
+    "hash": "6323ac942d8a171b",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/unitedhealth-ai-claim-denial-lawsuit-2023.html": {
+    "hash": "12c62744d84097cf",
+    "lastmod": "2026-12-29"
+  },
+  "https://cipherati.com/ai-failures/xbow-hackerone-us-number-1-2025.html": {
+    "hash": "6f71215f672f2989",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/ai-realities.html": {
@@ -16,7 +220,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "82110df0ed87f596",
+    "hash": "f08f063e09260278",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
@@ -279,16 +483,20 @@
     "hash": "6dd606e8dedc21cf",
     "lastmod": "2026-12-29"
   },
+  "https://cipherati.com/cyber-self-defense.html": {
+    "hash": "9bdb1c021e89fb04",
+    "lastmod": "2026-12-29"
+  },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "082b37011a7e0b3d",
+    "hash": "62db40147260cf63",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "92c7b675fc413cb0",
+    "hash": "20eada1495f8d4cc",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/phone-safety.html": {
-    "hash": "ca101f58f2c3234a",
+    "hash": "bf295d93ec885c7a",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/poster.html": {
@@ -552,15 +760,15 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/skills/cipherati-diagram.html": {
-    "hash": "30607da1edd431ba",
+    "hash": "a9c4a3c09fad9b37",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/skills/feynman.html": {
-    "hash": "726fa0aa3a0380bb",
+    "hash": "cc74d851a1b977ce",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/skills/less-is-more-ux.html": {
-    "hash": "7a7a46e698442659",
+    "hash": "951b7ee5e478f731",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/ace-music-v1-flash.html": {
@@ -656,7 +864,7 @@
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "ecc31585e1ddb94d",
+    "hash": "a13021eee42d3eed",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
@@ -960,7 +1168,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/kirara-ai.html": {
-    "hash": "1ef6c55420ed1a6f",
+    "hash": "3cef46c8ea07ccd5",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/kokoro.html": {
@@ -1168,7 +1376,7 @@
     "lastmod": "2026-12-03"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "e8d2ae7eb818d6ee",
+    "hash": "f53afdd57521321e",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
@@ -1193,10 +1401,6 @@
   },
   "https://cipherati.com/tools/omniroute.html": {
     "hash": "a63f486c54bc12e4",
-    "lastmod": "2026-12-29"
-  },
-  "https://cipherati.com/tools/omnivoice.html": {
-    "hash": "fab318095351d8bf",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/onediff.html": {
@@ -1356,7 +1560,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "c4e1652b2381240e",
+    "hash": "2ea3290843dbf6cf",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/rea.html": {
@@ -1484,7 +1688,7 @@
     "lastmod": "2026-12-11"
   },
   "https://cipherati.com/tools/trendradar.html": {
-    "hash": "145b82227ef3fa98",
+    "hash": "d739906893433c89",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/trivy.html": {
@@ -1516,7 +1720,7 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/universalthroat.html": {
-    "hash": "1e6e198833887577",
+    "hash": "0da92743b29f985f",
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/tools/unsloth.html": {

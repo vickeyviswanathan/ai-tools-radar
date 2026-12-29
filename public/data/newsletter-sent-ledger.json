@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-29",
+  "lastUpdatedDate": "2026-12-30",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -212,7 +212,8 @@
     "Aider",
     "Browser-Use",
     "Google Antigravity",
-    "CosyVoice"
+    "CosyVoice",
+    "deepseek harness"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -362,12 +363,10 @@
     "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
     "Cybersecurity incidents hit Bandhan Bank, Info Edge platforms: What we know",
     "Don't click, that Rs 2,500 New Year gift message on WhatsApp is a cyber fraud trap: Govt",
-    "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems"
+    "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
+    "Another Cryptocurrency Exchange Hacked, Platform Access Suspended"
   ],
   "sentQuickHitTitles": [
-    "Australian retailers Kmart, Aldi disclose cyberattacks",
-    "Binance identifies fake North Korean startup behind $6.34 billion hack",
-    "Bank of Maha, Bank of India disclose cybersecurity incidents; BoI suspends Kenya app operations",
     "RBI governor asks banks to strengthen cybersecurity, ensure time-bound resolution of fraud complaints",
     "Mumbai Cyber Fraud: 65-Year-Old Chembur Woman Duped Of ₹61.30 Lakh In 'Digital Arrest' Scam; FIR",
     "Everything is getting hacked except Bitcoin, and every country is getting more dangerous except El Salvador, Max Keiser says",
@@ -514,7 +513,10 @@
     "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
     "​Google Launches AI Security Features in India to Curb Fake Calls and Cyber Fraud",
     "SEBI warns investors on foreign securities after data breach By Investing.com",
-    "SBI told to refund Rs 69,000 after cyber fraud in 2020, Ghaziabad consumer commission says banks must pro"
+    "SBI told to refund Rs 69,000 after cyber fraud in 2020, Ghaziabad consumer commission says banks must pro",
+    "Experts Suspect $4 Million Hack of Brasil Bitcoin Exchange",
+    "Cybersecurity Incidents At RBI-Regulated Entities Double In 2026, Losses Jump Fivefold To Rs 419 Crore",
+    "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough"
   ],
   "sentAiFailureIds": []
 }
