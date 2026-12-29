@@ -259,6 +259,14 @@ ${rssItems.map(item => `    <item>
   } catch (e) {
     console.warn("[PhoneSafety] Could not copy phone-safety.html:", e.message);
   }
+  let cyberSelfDefenseHtml = "";
+  try {
+    cyberSelfDefenseHtml = readFileSync("./src/templates/cyber-self-defense.html", "utf8");
+    writeFileSync("./public/cyber-self-defense.html", cyberSelfDefenseHtml, "utf8");
+  } catch (e) {
+    console.warn("[SelfDefense] Could not copy cyber-self-defense.html:", e.message);
+  }
+  const aiFailureUrls = Array.isArray(extra.aiFailureUrls) ? extra.aiFailureUrls : [];
   try {
     const legacyRedirect = readFileSync("./src/templates/senior-whatsapp-safety.html", "utf8");
     writeFileSync("./public/senior-whatsapp-safety.html", legacyRedirect, "utf8");
@@ -288,6 +296,8 @@ ${rssItems.map(item => `    <item>
     { loc: `${SITE_URL}newsletter/today.html`, lastmod: hubStamp("newsletter/today.html", briefingHtml) },
     ...(agentPlaybookHtml ? [{ loc: `${SITE_URL}ai-agent-playbook.html`, lastmod: hubStamp("ai-agent-playbook.html", agentPlaybookHtml) }] : []),
     ...(phoneSafetyHtml ? [{ loc: `${SITE_URL}phone-safety.html`, lastmod: hubStamp("phone-safety.html", phoneSafetyHtml) }] : []),
+    ...(cyberSelfDefenseHtml ? [{ loc: `${SITE_URL}cyber-self-defense.html`, lastmod: hubStamp("cyber-self-defense.html", cyberSelfDefenseHtml) }] : []),
+    ...aiFailureUrls.map((u) => ({ loc: `${SITE_URL}${u.rel}`, lastmod: hubStamp(u.rel, u.hash) })),
     ...skillPages.map((p) => ({ loc: `${SITE_URL}${p.rel}`, lastmod: hubStamp(p.rel, p.html) })),
     ...progSeo.generatedUrls,
     ...guideUrls

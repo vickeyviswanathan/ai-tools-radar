@@ -7,10 +7,10 @@ on:
     # Daily Morning Intelligence Briefing:
     # - 01:17 UTC (06:47 AM IST): off-peak compile & schedule exact 08:00:00 AM IST delivery in Resend
     # - 02:37 UTC (08:07 AM IST): off-peak immediate backup dispatch
-    # - 13 */3 * * *: off-peak 3-hour radar & live cybersecurity news syncs
+    # - 13 */6 * * *: off-peak 4x/day (every 6 hours) radar, live cyber news & AI failures syncs
     - cron: "17 1 * * *"
     - cron: "37 2 * * *"
-    - cron: "13 */3 * * *"
+    - cron: "13 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "Cipherati Bot"
           git config user.email "briefing@cipherati.com"
-          git add public/data/newsletter-sent-ledger.json data/lastmod-ledger.json
+          git add public/data/newsletter-sent-ledger.json data/lastmod-ledger.json data/ai-failures-ledger.json public/data/ai-failures-live.json
           git diff --staged --quiet || git commit -m "chore(newsletter): update sent-items and lastmod ledgers [skip ci]"
           git push origin HEAD:main || true
 

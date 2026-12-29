@@ -10,6 +10,9 @@ import { buildToolSlugMap } from "./src/programmatic-seo.mjs";
 import { getLiveCyberNews } from "./src/news-sync.mjs";
 import { validateAndSanitizeScams, generateScamsHtml } from "./src/scam-guard.mjs";
 import { REALITIES_DATA } from "./src/realities-data.mjs";
+import { AI_FAILURES_DATA } from "./src/ai-failures-data.mjs";
+import { syncLiveAiFailures } from "./src/live-ai-failures-rss.mjs";
+import { buildAiFailuresPages } from "./src/ai-failures-pages.mjs";
 import { generateDailyBriefing } from "./src/newsletter-generator.mjs";
 import { dispatchDailyNewsletter } from "./src/newsletter-dispatcher.mjs";
 import { dispatchCriticalThreatPush } from "./src/push-dispatcher.mjs";
@@ -336,10 +339,15 @@ async function build() {
   const briefing = generateDailyBriefing();
   updateBriefingInHtml(briefing);
 
+  const liveAiFailures = await syncLiveAiFailures({ local: LOCAL_BUILD });
+  const aiFailuresResult = buildAiFailuresPages(liveAiFailures);
+  console.log(`Generated public/ai-failures.html + ${aiFailuresResult.curatedCount} detail pages (${aiFailuresResult.count} total incl. live feed).`);
+
   const seoResult = publishSeoArtifacts(output.tools, output.updatedAt, WORK_HTML, {
     threats: liveThreats,
     scams: sanitizedScams,
-    realities: REALITIES_DATA
+    realities: REALITIES_DATA,
+    aiFailureUrls: aiFailuresResult.urls
   });
   generateLlmsTxt(output.tools, sanitizedScams, liveThreats, REALITIES_DATA);
   if (!LOCAL_BUILD) await pingIndexNow(seoResult?.sitemapUrls || [
@@ -619,6 +627,9 @@ function generateLlmsTxt(tools, scams, threats = [], realities = []) {
 > Independent cybersecurity news desk, citizen scam defense playbooks (1930 helpline, digital arrest, APK malware, UPI fraud), 22 production AI engineering realities, and ${tools.length} open-source AI developer tools.
 
 - Website: https://cipherati.com/
+- AI Mistakes, Breaches & Lab Blind Spots: https://cipherati.com/ai-failures.html
+- Cyber Self-Defense Course (18 min, 6 belts): https://cipherati.com/cyber-self-defense.html
+- WhatsApp & Phone Safety Checklist (42 checks, 12 languages): https://cipherati.com/phone-safety.html
 - Cybersecurity News Desk: https://cipherati.com/cybersecurity-news.html
 - Scam Alerts & 1930 Citizen Defense: https://cipherati.com/scam-alerts.html
 - UPI Fraud: What to Do Immediately in India: https://cipherati.com/scam-defense/upi-fraud-what-to-do/
@@ -632,6 +643,8 @@ function generateLlmsTxt(tools, scams, threats = [], realities = []) {
 - Spam Reporting (Chakshu): https://sancharsaathi.gov.in/
 
 ## Core Sections & Canonical Pages
+- [AI Mistakes, Breaches & Blind Spots](https://cipherati.com/ai-failures.html): ${AI_FAILURES_DATA.length}+ verified AI breaches, Bing Sydney marriage incident, GPT-4o sycophancy, DeepSeek leak, lab testing blind spots, and autonomous system breaks (auto-updated 4x daily).
+- [Cyber Self-Defense Course](https://cipherati.com/cyber-self-defense.html): Free 18-minute, 6-belt beginner course with 12 interactive Safe-or-Trap drills (English & Hindi).
 - [Cybersecurity News](https://cipherati.com/cybersecurity-news.html): ${threats.length || 16} verified reporting stories across Indian banking/BFSI (RBI, CERT-In), enterprise defense, and global crypto heists.
 - [Scam Alerts & Citizen Defense](https://cipherati.com/scam-alerts.html): ${scams.length} verified playbooks against digital arrest, e-Challan/wedding card APK malware, and UPI financial fraud.
 - [AI Realities in Production](https://cipherati.com/ai-realities.html): ${realities.length || 22} hard engineering truths and architecture fixes when deploying AI agents, RAG, and LLMs.
@@ -725,6 +738,24 @@ ${tools.map((t, idx) => `### ${idx + 1}. ${t.name}
 2. Screenshot all chats, transaction reference numbers (UTR), and caller IDs.
 3. Submit e-FIR on https://cybercrime.gov.in.
 4. Deliver dispute letter with complaint acknowledgement to your bank branch within 24 hours.
+
+---
+
+## 6. AI Mistakes, Breaches, Lab Blind Spots & System Breaks (${AI_FAILURES_DATA.length} Verified Cases)
+
+${AI_FAILURES_DATA.map((x, idx) => `### Case #${idx + 1}: ${x.title} (${x.vendor}, ${x.date})
+- Category: ${x.tab} | Badge: ${x.badge}
+- What Happened: ${x.whatHappened}
+- Why It Broke: ${x.whyItBroke}
+- Takeaway: ${x.takeaway}
+- Primary Source: ${x.sourceName} (${x.sourceUrl})
+`).join("\n")}
+
+---
+
+## 7. Cyber Self-Defense Course for Everyday People
+URL: https://cipherati.com/cyber-self-defense.html
+6 short belts (18 min total, English & Hindi, zero login, 12 Safe-or-Trap drills): Phone & WhatsApp Shield, 2-Account UPI Rule, Master Email & Password Armor, Laptop/Browser/Wi-Fi Safety, AI Voice Clones/Romance/Teen Safety, and 5-Step Identity Audit & 1930 Drill.
 `;
   writeFileSync("./public/llms-full.txt", llmsFull, "utf-8");
   console.log(`Generated public/llms.txt and public/llms-full.txt (${threats.length} news stories, ${scams.length} scams, ${realities.length} AI realities, ${tools.length} tools).`);

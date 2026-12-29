@@ -8,6 +8,58 @@
   <url><loc>https://cipherati.com/newsletter/today.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://cipherati.com/ai-agent-playbook.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://cipherati.com/phone-safety.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/cyber-self-defense.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/openai-redis-chat-leak-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/samsung-source-code-leak-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/shadowray-cve-2023-48022.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/slack-ai-prompt-injection-leak-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/deepseek-clickhouse-db-leak-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/microsoft-copilot-echoleak-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/cursor-copilot-rules-file-backdoor-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/replit-agent-deleted-prod-db-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/langflow-rce-cve-2025-3248.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/hf-poisoned-pickle-models-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/perplexity-crawler-robots-controversy-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/grok-system-prompt-leak-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/mistral-open-weights-guardrail-strip-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/qwen-api-key-shadow-exposure-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/bing-sydney-marriage-incident-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/gpt4o-sycophancy-rollback-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/character-ai-wrongful-death-lawsuits-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/arup-25m-deepfake-video-heist-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/india-celebrity-deepfake-stock-scams-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/air-canada-chatbot-liability-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/mata-v-avianca-fake-cases-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/chevrolet-one-dollar-tahoe-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/nyc-mycity-chatbot-illegal-advice-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/google-ai-overviews-glue-pizza-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/google-gemini-image-pause-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/unitedhealth-ai-claim-denial-lawsuit-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/claude-opus4-blackmail-eval-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/anthropic-alignment-faking-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/apollo-frontier-scheming-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/metr-reward-hacking-coding-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/microsoft-crescendo-multiturn-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/indirect-prompt-injection-unsolved-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/multilingual-safety-collapse-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/princeton-finetuning-erases-safety-2023.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/poisonedrag-knowledge-base-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/meta-cyberseceval-refusal-gap-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/uk-aisi-agent-oversight-gaps-2026.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/ai-eval-partner-anomalies-2026.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/openai-eval-sandbox-escape-hf-2026.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/anthropic-141k-cyber-eval-audit-2026.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/google-big-sleep-sqlite-0day-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/uiuc-llm-1day-cve-87pct-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/uiuc-llm-zero-hint-web-hacking-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/xbow-hackerone-us-number-1-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/darpa-aixcc-autonomous-patching-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/openai-microsoft-state-actors-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/anthropic-threat-intel-disruptions-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/google-gtig-gemini-threat-report-2025.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/ai-worm-morris-ii-demo-2024.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://cipherati.com/ai-failures/cve-2025-mcp-tool-poisoning.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://cipherati.com/ai-agent-skills.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://cipherati.com/skills/cipherati-diagram.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://cipherati.com/skills/less-is-more-ux.html</loc><lastmod>2026-12-29</lastmod></url>

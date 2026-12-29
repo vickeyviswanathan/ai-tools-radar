@@ -2,6 +2,9 @@
 > Independent cybersecurity news desk, citizen scam defense playbooks (1930 helpline, digital arrest, APK malware, UPI fraud), 22 production AI engineering realities, and 218 open-source AI developer tools.
 
 - Website: https://cipherati.com/
+- AI Mistakes, Breaches & Lab Blind Spots: https://cipherati.com/ai-failures.html
+- Cyber Self-Defense Course (18 min, 6 belts): https://cipherati.com/cyber-self-defense.html
+- WhatsApp & Phone Safety Checklist (42 checks, 12 languages): https://cipherati.com/phone-safety.html
 - Cybersecurity News Desk: https://cipherati.com/cybersecurity-news.html
 - Scam Alerts & 1930 Citizen Defense: https://cipherati.com/scam-alerts.html
 - UPI Fraud: What to Do Immediately in India: https://cipherati.com/scam-defense/upi-fraud-what-to-do/
@@ -15,6 +18,8 @@
 - Spam Reporting (Chakshu): https://sancharsaathi.gov.in/
 
 ## Core Sections & Canonical Pages
+- [AI Mistakes, Breaches & Blind Spots](https://cipherati.com/ai-failures.html): 50+ verified AI breaches, Bing Sydney marriage incident, GPT-4o sycophancy, DeepSeek leak, lab testing blind spots, and autonomous system breaks (auto-updated 4x daily).
+- [Cyber Self-Defense Course](https://cipherati.com/cyber-self-defense.html): Free 18-minute, 6-belt beginner course with 12 interactive Safe-or-Trap drills (English & Hindi).
 - [Cybersecurity News](https://cipherati.com/cybersecurity-news.html): 24 verified reporting stories across Indian banking/BFSI (RBI, CERT-In), enterprise defense, and global crypto heists.
 - [Scam Alerts & Citizen Defense](https://cipherati.com/scam-alerts.html): 38 verified playbooks against digital arrest, e-Challan/wedding card APK malware, and UPI financial fraud.
 - [AI Realities in Production](https://cipherati.com/ai-realities.html): 22 hard engineering truths and architecture fixes when deploying AI agents, RAG, and LLMs.
