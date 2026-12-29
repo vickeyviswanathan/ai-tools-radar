@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WhatsApp &amp; Phone Safety Checklist (Android &amp; iPhone) | Cipherati</title>
-  <meta name="description" content="Complete 6-phase, 40-check guide to protect any Android or iPhone: WhatsApp Privacy checkup, auto-download off, Strict account settings, remote-access app sweep, Chrome notification block, Theft Protection, SIM PIN, eSIM/PORT 1900, Aadhaar lock, and UPI defense." />
+  <meta name="description" content="Complete 6-phase, 40-check guide to protect any Android or iPhone: WhatsApp Privacy checkup, auto-download off, Strict account settings, remote-access app sweep, Chrome notification block, Theft Protection, eSIM/PORT 1900, Aadhaar lock, and UPI defense." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://cipherati.com/phone-safety.html" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -794,13 +794,13 @@
         ]
       },
       {
-        id: "p6", sub: "SIM PIN, eSIM, call forwarding, Aadhaar, UPI & cards · ~3 min",
+        id: "p6", sub: "eSIM, PORT 1900, call forwarding, Aadhaar, UPI & cards · ~3 min",
         items: [
-          { id: "u1", title: "Set SIM PIN, consider eSIM & block PORT 1900 scams", hint: "Stops SIM swap into another phone",
-            ap: { generic: ["Settings", "Security & privacy", "SIM card lock"] }, ip: ["Settings", "Cellular / Mobile Service", "SIM PIN → ON"],
-            l: ["Turn SIM PIN ON (check default carrier PIN before guessing — 3 wrong tries trigger PUK!).", "Consider eSIM where supported (thieves cannot eject the tray to steal OTPs or kill Find My).", "Never send 'PORT <number>' to 1900 on anyone's request."],
-            why: "Protects SMS OTPs if your phone or SIM is stolen.",
-            m: () => mk("SIM Lock", [["SIM PIN", "ON", "hi"], ["eSIM upgrade", "Recommended"], ["PORT to 1900", "NEVER", "wn"]], "Protect SMS OTPs physically") },
+          { id: "u1", title: "Protect your SIM without SIM PIN lockout", hint: "Consider eSIM · Never send PORT to 1900",
+            ap: { generic: ["Carrier app (Jio / Airtel / Vi)", "Ask about eSIM + SIM-swap alerts"] }, ip: ["Carrier app (Jio / Airtel / Vi)", "Settings → Cellular → Add eSIM"],
+            l: ["Avoid enabling SIM PIN unless you know your carrier's exact PUK code — 3 wrong PIN tries lock the SIM and 10 wrong PUK tries brick it.", "Consider switching to eSIM where supported (thieves cannot eject a physical SIM tray to stop Find My or steal OTPs).", "Never send 'PORT <number>' to 1900 on anyone's request."],
+            why: "Protects against SIM-swap and physical tray theft without risking accidental lockout.",
+            m: () => mk("SIM Safety", [["SIM PIN", "Skip / Careful", "wn"], ["eSIM upgrade", "Recommended", "hi"], ["PORT to 1900", "NEVER", "wn"]], "Avoid lockouts — keep PUK safe") },
           { id: "u2", title: "Check & cancel sneaky call forwarding", hint: "Dial *#21# to check · ##002# to clear all",
             ap: { generic: ["Phone dialer", "*#21# (check)", "##002# (cancel all)"] }, ip: ["Phone dialer", "*#21# (check)", "##002# (cancel all)"],
             p: "Dial *#21# to inspect call forwarding. If anything looks unfamiliar, dial ##002# to cancel all forwarding immediately.",
@@ -988,7 +988,7 @@
                   <button id="wizAll" class="wiz-link" type="button">${c.seeAll}</button>
                 </div>
               </div>
-              <div class="wiz-phone-col"><div class="phone${ios ? "" : " android"}" aria-hidden="true"><div class="screen"><div class="st"><span>9:41</span><span class="${ios ? "island" : "punch"}"></span><span>5G</span></div><div class="ab"><span class="back">${ios ? "‹" : "←"}</span><span>${mock.t}</span>${mock.wa ? `<span class="wa">WA</span>` : ""}</div><div class="sb">${mock.b}</div></div></div></div>
+              <div class="wiz-phone-col"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div class="phone${ios ? "" : " android"}" aria-hidden="true"><div class="screen"><div class="st"><span>9:41</span><span class="${ios ? "island" : "punch"}"></span><span>5G</span></div><div class="ab"><span class="back">${ios ? "‹" : "←"}</span><span>${mock.t}</span>${mock.wa ? `<span class="wa">WA</span>` : ""}</div><div class="sb">${mock.b}</div></div></div><span style="font-size:0.7rem;color:var(--ink-3);text-align:center;">Illustrative guide · exact wording varies by OS</span></div></div>
             </div>`;
           document.getElementById("wizNext").addEventListener("click", () => {
             stopSpeech();
