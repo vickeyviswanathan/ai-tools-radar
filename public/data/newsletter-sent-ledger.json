@@ -210,7 +210,8 @@
     "cc switch",
     "OmniRoute",
     "Aider",
-    "Browser-Use"
+    "Browser-Use",
+    "Google Antigravity"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -358,12 +359,10 @@
     "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say",
     "China banks lift cybersecurity as firm says 'we did come under attack'",
     "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
-    "Cybersecurity incidents hit Bandhan Bank, Info Edge platforms: What we know"
+    "Cybersecurity incidents hit Bandhan Bank, Info Edge platforms: What we know",
+    "Don't click, that Rs 2,500 New Year gift message on WhatsApp is a cyber fraud trap: Govt"
   ],
   "sentQuickHitTitles": [
-    "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-    "Binance $6.3 Billion Crypto Heist: North Korean Hackers Allegedly Used Fake Startup CITA Lab To Target",
-    "Stolen stablecoins now move in just 29 minutes: How North Korea-linked hackers are racing to beat crypto f",
     "Crypto Security Losses Near $10B as Major Hacks Hit Exchanges and Wallets",
     "North Korean hackers stole record $7.4 billion in crypto in 2026, TRM Labs reports",
     "Bank of Maharashtra reports cyber incident as RBI Governor flags need for stronger banking security",
@@ -510,6 +509,9 @@
     "Cybersecurity top priority, Centre ready to deploy all resources: IT Secy amid rise in attacks on banks",
     "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
     "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-    "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation"
+    "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+    "Coinbase hacker spent 19 months preparing for $87.56M exploit, BitOK says",
+    "SBI restores digital banking services including YONO, UPI after hours-long outage amid cybersecurity incidents | Details",
+    "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution"
   ]
 }
