@@ -111,7 +111,12 @@
   }
 
   function renderInlineCards() {
+    const hasHomeCard = Boolean(document.getElementById("newsletter-signup-card"));
     const slots = document.querySelectorAll("[data-csub-slot]");
+    if (hasHomeCard) {
+      slots.forEach((slot) => { slot.remove(); });
+      return;
+    }
     const subbed = isSubscribed();
     const pitch = pitchForPath();
     slots.forEach((slot) => {

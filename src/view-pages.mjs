@@ -195,6 +195,8 @@ export function buildHomeViewPage(shell, head, ctx) {
 
   const b = sectionBounds(page, "radar");
   if (!b) throw new Error("Section #radar missing from shell");
+  // Homepage already renders #newsletter-signup-card mid-page; drop the duplicate footer slot.
+  page = page.replace(/\s*<div data-csub-slot[^>]*><\/div>/, "");
   return page.slice(0, b.start) + `<section class="section-wrap" id="radar">${homeHtml}</section>` + page.slice(b.end);
 }
 

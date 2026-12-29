@@ -546,7 +546,7 @@
       </div>
     </div>
 
-    <div id="langHint" class="lang-hint" hidden>Step details keep exact English phone menu names so you can match them on screen.</div>
+    <div id="langHint" class="lang-hint" hidden>10 Essentials are translated in your language; exact English phone menu names stay so you can match them on screen.</div>
     <section id="wizardBox" aria-live="polite"></section>
     <section class="phases" id="phases" aria-label="6-phase safety checklist" style="display:none;"></section>
 
@@ -991,23 +991,145 @@
         return { plat: old.plat || "android", brand: old.brand || "generic", lang: old.lang || "en", large: Boolean(old.large), mode: old.mode || "wizard", done: nd };
       } catch { return {}; }
     };
-
-    
-    const HI_STEPS = {
-      w2: { title: "मीडिया ऑटो-डाउनलोड बंद करें", hint: "मोबाइल डेटा, Wi-Fi व रोमिंग → सब OFF / Never", why: "नकली PDF, वीडियो और APK अपने-आप डाउनलोड होने से रोकता है।" },
-      w3: { title: "निजी जानकारी छिपाएँ और अनजान कॉल साइलेंट करें", hint: "प्राइवेसी → My contacts · अनजान कॉल → Silence", why: "स्पैम ग्रुप और अनजान स्कैम कॉल रोकता है।" },
-      a1: { title: "पहले ईमेल जोड़ें, फिर Two-step PIN लगाएँ", hint: "पहले ईमेल जोड़ने से 7-दिन लॉकआउट नहीं होता", why: "SMS OTP चोरी होने पर भी WhatsApp सुरक्षित रहता है।" },
-      a4: { title: "Linked devices और Blocked contacts जाँचें", hint: "कोई अनजान ब्राउज़र या लैपटॉप हो तो Log out करें", why: "चुपचाप चल रही WhatsApp Web जासूसी पकड़ता है।" },
-      a5: { title: "Advanced सेटिंग्स: ऊपर के 3 विकल्प ON करें", hint: "स्पैम रोकें, IP सुरक्षित रखें, लिंक प्रीव्यू बंद", why: "WhatsApp के सबसे मजबूत सुरक्षा विकल्प।" },
-      d1: { title: "अनजान APK इंस्टॉल करना बंद करें", hint: "Android का सबसे ज़रूरी मालवेयर लॉक", why: "WhatsApp पर आई नकली .apk फ़ाइल को इंस्टॉल होने से रोकता है।" },
-      d2: { title: "रिमोट-एक्सेस ऐप्स हटाएँ", hint: "AnyDesk, TeamViewer, RustDesk, AirDroid", why: "स्कैमर इन्हीं ऐप्स से आपका फ़ोन स्क्रीन देखकर पैसे निकालते हैं।" },
-      t1: { title: "लॉक स्क्रीन पर OTP और संदेश छिपाएँ", hint: "Hide content / Title only / When Unlocked", why: "लॉक फ़ोन से कोई OTP नहीं पढ़ पाता।" },
-      u2: { title: "छिपी कॉल फॉरवर्डिंग जाँचें व रद्द करें", hint: "जाँचने को *#21# · रद्द करने को ##002#", why: "OTP कॉल फॉरवर्ड करके होने वाली चोरी रोकता है।" },
-      u5: { title: "UPI व बैंक ऐप्स लॉक करें + दैनिक लिमिट घटाएँ", hint: "पैसे पाने के लिए कभी UPI PIN न डालें", why: "गलती होने पर भी बड़ा नुकसान रोकता है।" }
+    const STEP_I18N = {
+      hi: {
+        w2: ["मीडिया ऑटो-डाउनलोड बंद करें", "मोबाइल डेटा, Wi-Fi व रोमिंग → सब OFF / Never", "नकली PDF, वीडियो और APK अपने-आप डाउनलोड होने से रोकता है।"],
+        w3: ["निजी जानकारी छिपाएँ और अनजान कॉल साइलेंट करें", "प्राइवेसी → My contacts · अनजान कॉल → Silence", "स्पैम ग्रुप और अनजान स्कैम कॉल रोकता है।"],
+        a1: ["पहले ईमेल जोड़ें, फिर Two-step PIN लगाएँ", "पहले ईमेल जोड़ने से 7-दिन लॉकआउट नहीं होता", "SMS OTP चोरी होने पर भी WhatsApp सुरक्षित रहता है।"],
+        a4: ["Linked devices और Blocked contacts जाँचें", "कोई अनजान ब्राउज़र या लैपटॉप हो तो Log out करें", "चुपचाप चल रही WhatsApp Web जासूसी पकड़ता है।"],
+        a5: ["Advanced सेटिंग्स: ऊपर के 3 विकल्प ON करें", "स्पैम रोकें, IP सुरक्षित रखें, लिंक प्रीव्यू बंद", "WhatsApp के सबसे मजबूत सुरक्षा विकल्प।"],
+        d1: ["अनजान APK इंस्टॉल करना बंद करें", "Android का सबसे ज़रूरी मालवेयर लॉक", "WhatsApp पर आई नकली .apk फ़ाइल को इंस्टॉल होने से रोकता है।"],
+        d2: ["रिमोट-एक्सेस ऐप्स हटाएँ", "AnyDesk, TeamViewer, RustDesk, AirDroid", "स्कैमर इन्हीं ऐप्स से आपका फ़ोन स्क्रीन देखकर पैसे निकालते हैं।"],
+        t1: ["लॉक स्क्रीन पर OTP और संदेश छिपाएँ", "Hide content / Title only / When Unlocked", "लॉक फ़ोन से कोई OTP नहीं पढ़ पाता।"],
+        u2: ["छिपी कॉल फॉरवर्डिंग जाँचें व रद्द करें", "जाँचने को *#21# · रद्द करने को ##002#", "OTP कॉल फॉरवर्ड करके होने वाली चोरी रोकता है।"],
+        u5: ["UPI व बैंक ऐप्स लॉक करें + दैनिक लिमिट घटाएँ", "पैसे पाने के लिए कभी UPI PIN न डालें", "गलती होने पर भी बड़ा नुकसान रोकता है।"]
+      },
+      ta: {
+        w2: ["மீடியா ஆட்டோ-டவுன்லோடு நிறுத்து", "Mobile data, Wi-Fi, Roaming → OFF / Never", "போலி PDF, வீடியோ, APK தானாக பதிவிறங்காமல் தடுக்கும்."],
+        w3: ["தனிப்பட்ட தகவல் மறை & தெரியாத அழைப்புகளை அமைதியாக்கு", "My contacts · Silence unknown callers", "ஸ்பேம் குரூப் மற்றும் மோசடி அழைப்புகளை குறைக்கும்."],
+        a1: ["முதலில் Email, பிறகு Two-step PIN அமை", "7-நாள் லாக்-அவுட் தவிர்க்க முதலில் Email சேர்க்கவும்", "SMS OTP திருடினாலும் WhatsApp பாதுகாப்பாக இருக்கும்."],
+        a4: ["Linked devices & Blocked contacts சரிபார்", "தெரியாத பிரவுசர்/லேப்டாப்பை Log out செய்", "ரகசிய WhatsApp Web கண்காணிப்பை தடுக்கும்."],
+        a5: ["Advanced: முதல் 3 அமைப்புகளை ON செய்", "ஸ்பேம் தடுப்பு, IP பாதுகாப்பு, Link preview OFF", "WhatsApp-இன் சிறந்த பாதுகாப்பு அம்சங்கள்."],
+        d1: ["தெரியாத APK நிறுவலைத் தடு", "Android-இன் முக்கிய மால்வேர் தடுப்பு", "போலி .apk கோப்புகள் நிறுவப்படுவதைத் தடுக்கும்."],
+        d2: ["ரிமோட்-கண்ட்ரோல் ஆப்ஸை நீக்கு", "AnyDesk, TeamViewer, RustDesk, AirDroid", "ஸ்கேமர்கள் திரையை பார்த்து பணம் எடுப்பதைத் தடுக்கும்."],
+        t1: ["லாக் ஸ்கிரீனில் OTP மறை", "Hide content / When Unlocked", "பூட்டிய போனில் OTP தெரியாது."],
+        u2: ["கால் ஃபார்வர்டிங் சரிபார் & ரத்து செய்", "சரிபார்க்க *#21# · ரத்து செய்ய ##002#", "OTP கால் திருட்டைத் தடுக்கும்."],
+        u5: ["UPI & வங்கி ஆப்ஸ் லாக் + வரம்பு குறை", "பணம் பெற ஒருபோதும் UPI PIN இட வேண்டாம்", "பெரிய பண இழப்பைத் தடுக்கும்."]
+      },
+      te: {
+        w2: ["మీడియా ఆటో-డౌన్‌లోడ్ ఆపేయండి", "Mobile data, Wi-Fi, Roaming → OFF / Never", "నకిలీ PDF, వీడియో, APK ఆటోమేటిక్ డౌన్‌లోడ్ ఆపుతుంది."],
+        w3: ["వ్యక్తిగత వివరాలు దాచి, తెలియని కాల్స్ సైలెంట్ చేయండి", "My contacts · Silence unknown callers", "స్పామ్ గ్రూప్స్ మరియు మోసపూరిత కాల్స్ ఆపుతుంది."],
+        a1: ["ముందుగా Email, ఆపై Two-step PIN పెట్టండి", "7-రోజుల లాకౌట్ కాకుండా ముందు Email జోడించండి", "SMS OTP పోయినా WhatsApp సురక్షితంగా ఉంటుంది."],
+        a4: ["Linked devices & Blocked contacts చూడండి", "తెలియని బ్రౌజర్/ల్యాప్‌టాప్‌ను Log out చేయండి", "గుప్త WhatsApp Web నిఘా ఆపుతుంది."],
+        a5: ["Advanced: పై 3 ఆప్షన్లను ON చేయండి", "స్పామ్ బ్లాక్, IP రక్షణ, Link preview OFF", "WhatsApp బలమైన భద్రతా సెట్టింగ్స్."],
+        d1: ["తెలియని APK ఇన్‌స్టాల్ ఆపండి", "Android ముఖ్య మాల్వేర్ లాక్", "నకిలీ .apk ఫైళ్లు ఇన్‌స్టాల్ కాకుండా ఆపుతుంది."],
+        d2: ["రిమోట్-యాక్సెస్ యాప్స్ తొలగించండి", "AnyDesk, TeamViewer, RustDesk, AirDroid", "స్కామర్లు స్క్రీన్ చూసి డబ్బు దోచే అవకాశం ఆపుతుంది."],
+        t1: ["లాక్ స్క్రీన్‌పై OTP దాచండి", "Hide content / When Unlocked", "లాక్ ఫోన్‌లో OTP కనిపించదు."],
+        u2: ["కాల్ ఫార్వర్డింగ్ చెక్ & రద్దు చేయండి", "చెక్: *#21# · రద్దు: ##002#", "OTP కాల్ ఫార్వర్డ్ దొంగతనం ఆపుతుంది."],
+        u5: ["UPI & బ్యాంక్ యాప్స్ లాక్ + లిమిట్ తగ్గించండి", "డబ్బు పొందడానికి ఎప్పుడూ UPI PIN వేయకండి", "పెద్ద నష్టం రాకుండా కాపాడుతుంది."]
+      },
+      mr: {
+        w2: ["मीडिया ऑटो-डाउनलोड बंद करा", "Mobile data, Wi-Fi, Roaming → OFF / Never", "बनावट PDF, व्हिडिओ व APK आपोआप डाउनलोड होणे थांबवते."],
+        w3: ["वैयक्तिक माहिती लपवा व अनोळखी कॉल सायलेंट करा", "My contacts · Silence unknown callers", "स्पॅम ग्रुप आणि फसव्या कॉलला आळा बसतो."],
+        a1: ["आधी Email जोडा, मग Two-step PIN लावा", "7-दिवस लॉकआउट टाळण्यासाठी आधी Email आवश्यक", "SMS OTP चोरीला गेला तरी WhatsApp सुरक्षित राहते."],
+        a4: ["Linked devices व Blocked contacts तपासा", "अनोळखी ब्राउझर/लॅपटॉप Log out करा", "छुपी WhatsApp Web पाहणी पकडते."],
+        a5: ["Advanced: वरील 3 पर्याय ON करा", "स्पॅम ब्लॉक, IP सुरक्षा, Link preview OFF", "WhatsApp मधील सर्वात मजबूत सुरक्षा पर्याय."],
+        d1: ["अनोळखी APK इन्स्टॉल करणे बंद करा", "Android चे मुख्य मालवेअर संरक्षण", "बनावट .apk फाइल इन्स्टॉल होण्यापासून रोखते."],
+        d2: ["रिमोट-अ‍ॅक्सेस अ‍ॅप्स काढा", "AnyDesk, TeamViewer, RustDesk, AirDroid", "स्कॅमर्स स्क्रीन पाहून पैसे काढणे थांबवते."],
+        t1: ["लॉक स्क्रीनवर OTP लपवा", "Hide content / When Unlocked", "लॉक फोनवर OTP दिसणार नाही."],
+        u2: ["कॉल फॉरवर्डिंग तपासा व रद्द करा", "तपासणी *#21# · रद्द ##002#", "OTP कॉल फॉरवर्ड चोरी थांबवते."],
+        u5: ["UPI व बँक अ‍ॅप्स लॉक + मर्यादा कमी करा", "पैसे मिळवण्यासाठी कधीही UPI PIN टाकू नका", "मोठे आर्थिक नुकसान टाळते."]
+      },
+      bn: {
+        w2: ["মিডিয়া অটো-ডাউনলোড বন্ধ করুন", "Mobile data, Wi-Fi, Roaming → OFF / Never", "ভুয়ো PDF, ভিডিও ও APK নিজে থেকে ডাউনলোড আটকায়।"],
+        w3: ["ব্যক্তিগত তথ্য লুকান ও অচেনা কল সাইলেন্ট করুন", "My contacts · Silence unknown callers", "স্প্যাম গ্রুপ ও প্রতারক কল কমায়।"],
+        a1: ["আগে Email, পরে Two-step PIN সেট করুন", "৭-দিন লকআউট এড়াতে আগে Email দিন", "SMS OTP চুরি হলেও WhatsApp সুরক্ষিত থাকে।"],
+        a4: ["Linked devices ও Blocked contacts দেখুন", "অচেনা ব্রাউজার/ল্যাপটপ Log out করুন", "গোপন WhatsApp Web নজরদারি আটকায়।"],
+        a5: ["Advanced: ওপরের ৩টি অপশন ON করুন", "স্প্যাম ব্লক, IP সুরক্ষা, Link preview OFF", "WhatsApp-এর সবচেয়ে শক্তিশালী সুরক্ষা।"],
+        d1: ["অচেনা APK ইনস্টল বন্ধ করুন", "Android-এর মূল ম্যালওয়্যার লক", "ভুয়ো .apk ফাইল ইনস্টল হতে দেয় না।"],
+        d2: ["রিমোট-অ্যাক্সেস অ্যাপ মুছে ফেলুন", "AnyDesk, TeamViewer, RustDesk, AirDroid", "প্রতারকদের স্ক্রিন দেখে টাকা তোলা আটকায়।"],
+        t1: ["লক স্ক্রিনে OTP লুকান", "Hide content / When Unlocked", "লক ফোনে OTP দেখা যাবে না।"],
+        u2: ["কল ফরওয়ার্ডিং চেক ও বাতিল করুন", "চেক *#21# · বাতিল ##002#", "OTP কল ফরওয়ার্ড চুরি আটকায়।"],
+        u5: ["UPI ও ব্যাংক অ্যাপ লক + লিমিট কমান", "টাকা পেতে কখনো UPI PIN দেবেন না", "বড় ক্ষতি থেকে বাঁচায়।"]
+      },
+      gu: {
+        w2: ["મીડિયા ઓટો-ડાઉનલોડ બંધ કરો", "Mobile data, Wi-Fi, Roaming → OFF / Never", "નકલી PDF, વિડિઓ અને APK આપમેળે ડાઉનલોડ થતા રોકે છે."],
+        w3: ["અંગત માહિતી છુપાવો અને અજાણ્યા કૉલ સાયલન્ટ કરો", "My contacts · Silence unknown callers", "સ્પામ ગ્રુપ અને ફ્રોડ કૉલ ઘટાડે છે."],
+        a1: ["પહેલા Email, પછી Two-step PIN સેટ કરો", "7-દિવસ લોકઆઉટ ટાળવા પહેલા Email ઉમેરો", "SMS OTP ચોરાય તો પણ WhatsApp સુરક્ષિત રહે છે."],
+        a4: ["Linked devices અને Blocked contacts તપાસો", "અજાણ્યા બ્રાઉઝર/લેપટોપ Log out કરો", "ગુપ્ત WhatsApp Web જાસૂસી પકડે છે."],
+        a5: ["Advanced: ઉપરના 3 વિકલ્પ ON કરો", "સ્પામ બ્લોક, IP સુરક્ષા, Link preview OFF", "WhatsApp ની સૌથી મજબૂત સુરક્ષા."],
+        d1: ["અજાણી APK ઇન્સ્ટોલ બંધ કરો", "Android નું મુખ્ય માલવેર લોક", "નકલી .apk ફાઇલ ઇન્સ્ટોલ થતા રોકે છે."],
+        d2: ["રિમોટ-એક્સેસ એપ્સ દૂર કરો", "AnyDesk, TeamViewer, RustDesk, AirDroid", "સ્કેમર્સ સ્ક્રીન જોઈને પૈસા કાઢે તે રોકે છે."],
+        t1: ["લૉક સ્ક્રીન પર OTP છુપાવો", "Hide content / When Unlocked", "લૉક ફોન પર OTP દેખાશે નહીં."],
+        u2: ["કૉલ ફોરવર્ડિંગ તપાસો અને રદ કરો", "તપાસો *#21# · રદ ##002#", "OTP કૉલ ચોરી અટકાવે છે."],
+        u5: ["UPI અને બેંક એપ લૉક + લિમિટ ઘટાડો", "પૈસા મેળવવા ક્યારેય UPI PIN ન નાખો", "મોટું નુકસાન અટકાવે છે."]
+      },
+      kn: {
+        w2: ["ಮೀಡಿಯಾ ಆಟೋ-ಡೌನ್‌ಲೋಡ್ ಆಫ್ ಮಾಡಿ", "Mobile data, Wi-Fi, Roaming → OFF / Never", "ನಕಲಿ PDF, ವಿಡಿಯೋ, APK ಸ್ವಯಂ ಡೌನ್‌ಲೋಡ್ ತಡೆಯುತ್ತದೆ."],
+        w3: ["ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಮರೆಸಿ, ಅಪರಿಚಿತ ಕರೆ ಸೈಲೆಂಟ್ ಮಾಡಿ", "My contacts · Silence unknown callers", "ಸ್ಪ್ಯಾಮ್ ಗುಂಪುಗಳು ಮತ್ತು ವಂಚನೆ ಕರೆ ತಡೆಯುತ್ತದೆ."],
+        a1: ["ಮೊದಲು Email, ನಂತರ Two-step PIN ಹಾಕಿ", "7-ದಿನ ಲಾಕ್‌ಔಟ್ ತಪ್ಪಿಸಲು ಮೊದಲು Email ಸೇರಿಸಿ", "SMS OTP ಕಳೆದರೂ WhatsApp ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ."],
+        a4: ["Linked devices & Blocked contacts ಪರಿಶೀಲಿಸಿ", "ಅಪರಿಚಿತ ಬ್ರೌಸರ್/ಲ್ಯಾಪ್‌ಟಾಪ್ Log out ಮಾಡಿ", "ರಹಸ್ಯ WhatsApp Web ಕಣ್ಗಾವಲು ತಡೆಯುತ್ತದೆ."],
+        a5: ["Advanced: ಮೇಲಿನ 3 ಆಯ್ಕೆಗಳನ್ನು ON ಮಾಡಿ", "ಸ್ಪ್ಯಾಮ್ ಬ್ಲಾಕ್, IP ರಕ್ಷಣೆ, Link preview OFF", "WhatsApp ನ ಅತ್ಯುತ್ತಮ ಭದ್ರತೆ."],
+        d1: ["ಅಪರಿಚಿತ APK ಇನ್‌ಸ್ಟಾಲ್ ತಡೆಯಿರಿ", "Android ಪ್ರಮುಖ ಮಾಲ್ವೇರ್ ಲಾಕ್", "ನಕಲಿ .apk ಫೈಲ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗದಂತೆ ತಡೆಯುತ್ತದೆ."],
+        d2: ["ರಿಮೋಟ್-ಆಕ್ಸೆಸ್ ಆಪ್ಸ್ ತೆಗೆಯಿರಿ", "AnyDesk, TeamViewer, RustDesk, AirDroid", "ಸ್ಕ್ಯಾಮರ್ಸ್ ಸ್ಕ್ರೀನ್ ನೋಡಿ ಹಣ ತೆಗೆಯುವುದನ್ನು ತಡೆಯುತ್ತದೆ."],
+        t1: ["ಲಾಕ್ ಸ್ಕ್ರೀನ್ ಮೇಲೆ OTP ಮರೆಸಿ", "Hide content / When Unlocked", "ಲಾಕ್ ಫೋನ್‌ನಲ್ಲಿ OTP ಕಾಣಿಸುವುದಿಲ್ಲ."],
+        u2: ["ಕಾಲ್ ಫಾರ್ವರ್ಡಿಂಗ್ ಪರಿಶೀಲಿಸಿ & ರದ್ದು ಮಾಡಿ", "ಪರಿಶೀಲಿಸಿ *#21# · ರದ್ದು ##002#", "OTP ಕಾಲ್ ಕಳ್ಳತನ ತಡೆಯುತ್ತದೆ."],
+        u5: ["UPI & ಬ್ಯಾಂಕ್ ಆಪ್ ಲಾಕ್ + ಮಿತಿ ಕಡಿಮೆ ಮಾಡಿ", "ಹಣ ಪಡೆಯಲು ಎಂದಿಗೂ UPI PIN ಹಾಕಬೇಡಿ", "ದೊಡ್ಡ ನಷ್ಟವನ್ನು ತಡೆಯುತ್ತದೆ."]
+      },
+      ml: {
+        w2: ["മീഡിയ ഓട്ടോ-ഡൗൺലോഡ് ഓഫ് ചെയ്യുക", "Mobile data, Wi-Fi, Roaming → OFF / Never", "വ്യാജ PDF, വീഡിയോ, APK സ്വയം ഡൗൺലോഡ് തടയുന്നു."],
+        w3: ["സ്വകാര്യ വിവരങ്ങൾ മറയ്ക്കുക & അജ്ഞാത കോളുകൾ സൈലന്റ് ആക്കുക", "My contacts · Silence unknown callers", "സ്പാം ഗ്രൂപ്പുകളും തട്ടിപ്പ് കോളുകളും കുറയ്ക്കുന്നു."],
+        a1: ["ആദ്യം Email, പിന്നെ Two-step PIN നൽകുക", "7-ദിവസ ലോക്കൗട്ട് ഒഴിവാക്കാൻ ആദ്യം Email ചേർക്കുക", "SMS OTP നഷ്ടപ്പെട്ടാലും WhatsApp സുരക്ഷിതം."],
+        a4: ["Linked devices & Blocked contacts പരിശോധിക്കുക", "അപരിചിത ബ്രൗസർ/ലാപ്‌ടോപ്പ് Log out ചെയ്യുക", "രഹസ്യ WhatsApp Web നിരീക്ഷണം തടയുന്നു."],
+        a5: ["Advanced: മുകളിലെ 3 ഓപ്ഷൻ ON ചെയ്യുക", "സ്പാം തടയൽ, IP സുരക്ഷ, Link preview OFF", "WhatsApp-ലെ ശക്തമായ സുരക്ഷാ സംവിധാനം."],
+        d1: ["അജ്ഞാത APK ഇൻസ്റ്റാൾ തടയുക", "Android പ്രധാന മാൽവെയർ ലോക്ക്", "വ്യാജ .apk ഫയലുകൾ ഇൻസ്റ്റാൾ ആകുന്നത് തടയുന്നു."],
+        d2: ["റിമോട്ട്-ആക്സസ് ആപ്പുകൾ നീക്കുക", "AnyDesk, TeamViewer, RustDesk, AirDroid", "തട്ടിപ്പുകാർ സ്ക്രീൻ കണ്ട് പണം തട്ടുന്നത് തടയുന്നു."],
+        t1: ["ലോക്ക് സ്ക്രീനിൽ OTP മറയ്ക്കുക", "Hide content / When Unlocked", "ലോക്ക് ചെയ്ത ഫോണിൽ OTP കാണില്ല."],
+        u2: ["കോൾ ഫോർവേഡിംഗ് പരിശോധിക്കുക & റദ്ദാക്കുക", "പരിശോധിക്കാൻ *#21# · റദ്ദാക്കാൻ ##002#", "OTP കോൾ തട്ടിപ്പ് തടയുന്നു."],
+        u5: ["UPI & ബാങ്ക് ആപ്പുകൾ ലോക്ക് + പരിധി കുറയ്ക്കുക", "പണം ലഭിക്കാൻ ഒരിക്കലും UPI PIN നൽകരുത്", "വലിയ നഷ്ടം ഒഴിവാക്കുന്നു."]
+      },
+      pa: {
+        w2: ["ਮੀਡੀਆ ਆਟੋ-ਡਾਊਨਲੋਡ ਬੰਦ ਕਰੋ", "Mobile data, Wi-Fi, Roaming → OFF / Never", "ਨਕਲੀ PDF, ਵੀਡੀਓ ਤੇ APK ਆਪਣੇ-ਆਪ ਡਾਊਨਲੋਡ ਰੋਕਦਾ ਹੈ।"],
+        w3: ["ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਲੁਕਾਓ ਤੇ ਅਣਜਾਣ ਕਾਲਾਂ ਸਾਈਲੈਂਟ ਕਰੋ", "My contacts · Silence unknown callers", "ਸਪੈਮ ਗਰੁੱਪ ਅਤੇ ਠੱਗੀ ਕਾਲਾਂ ਘਟਾਉਂਦਾ ਹੈ।"],
+        a1: ["ਪਹਿਲਾਂ Email, ਫਿਰ Two-step PIN ਲਗਾਓ", "7-ਦਿਨ ਲੌਕਆਊਟ ਤੋਂ ਬਚਣ ਲਈ ਪਹਿਲਾਂ Email ਪਾਓ", "SMS OTP ਚੋਰੀ ਹੋਣ 'ਤੇ ਵੀ WhatsApp ਸੁਰੱਖਿਅਤ।"],
+        a4: ["Linked devices ਤੇ Blocked contacts ਵੇਖੋ", "ਅਣਜਾਣ ਬ੍ਰਾਊਜ਼ਰ/ਲੈਪਟਾਪ Log out ਕਰੋ", "ਲੁਕਵੀਂ WhatsApp Web ਜਾਸੂਸੀ ਫੜਦਾ ਹੈ।"],
+        a5: ["Advanced: ਉੱਪਰਲੇ 3 ਵਿਕਲਪ ON ਕਰੋ", "ਸਪੈਮ ਰੋਕੋ, IP ਸੁਰੱਖਿਆ, Link preview OFF", "WhatsApp ਦੇ ਸਭ ਤੋਂ ਮਜ਼ਬੂਤ ਸੁਰੱਖਿਆ ਫੀਚਰ।"],
+        d1: ["ਅਣਜਾਣ APK ਇੰਸਟਾਲ ਕਰਨਾ ਬੰਦ ਕਰੋ", "Android ਦਾ ਮੁੱਖ ਮਾਲਵੇਅਰ ਲੌਕ", "ਨਕਲੀ .apk ਫਾਈਲਾਂ ਇੰਸਟਾਲ ਹੋਣ ਤੋਂ ਰੋਕਦਾ ਹੈ।"],
+        d2: ["ਰਿਮੋਟ-ਐਕਸੈਸ ਐਪਸ ਹਟਾਓ", "AnyDesk, TeamViewer, RustDesk, AirDroid", "ਸਕੈਮਰਾਂ ਨੂੰ ਸਕ੍ਰੀਨ ਵੇਖ ਕੇ ਪੈਸੇ ਕੱਢਣ ਤੋਂ ਰੋਕਦਾ ਹੈ।"],
+        t1: ["ਲੌਕ ਸਕ੍ਰੀਨ 'ਤੇ OTP ਲੁਕਾਓ", "Hide content / When Unlocked", "ਲੌਕ ਫੋਨ 'ਤੇ OTP ਨਹੀਂ ਦਿੱਸਦਾ।"],
+        u2: ["ਕਾਲ ਫਾਰਵਰਡਿੰਗ ਚੈੱਕ ਤੇ ਰੱਦ ਕਰੋ", "ਚੈੱਕ *#21# · ਰੱਦ ##002#", "OTP ਕਾਲ ਫਾਰਵਰਡ ਚੋਰੀ ਰੋਕਦਾ ਹੈ।"],
+        u5: ["UPI ਤੇ ਬੈਂਕ ਐਪ ਲੌਕ + ਲਿਮਟ ਘਟਾਓ", "ਪੈਸੇ ਲੈਣ ਲਈ ਕਦੇ UPI PIN ਨਾ ਪਾਓ", "ਵੱਡੇ ਨੁਕਸਾਨ ਤੋਂ ਬਚਾਉਂਦਾ ਹੈ।"]
+      },
+      or: {
+        w2: ["ମିଡିଆ ଅଟୋ-ଡାଉନଲୋଡ୍ ବନ୍ଦ କରନ୍ତୁ", "Mobile data, Wi-Fi, Roaming → OFF / Never", "ନକଲି PDF, ଭିଡିଓ ଓ APK ଆପେ ଡାଉନଲୋଡ୍ ଅଟକାଏ।"],
+        w3: ["ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଲୁଚାନ୍ତୁ ଓ ଅଜଣା କଲ୍ ସାଇଲେଣ୍ଟ କରନ୍ତୁ", "My contacts · Silence unknown callers", "ସ୍ପାମ୍ ଗ୍ରୁପ୍ ଓ ଠକେଇ କଲ୍ କମାଏ।"],
+        a1: ["ପ୍ରଥମେ Email, ପରେ Two-step PIN ଦିଅନ୍ତୁ", "7-ଦିନ ଲକଆଉଟ୍ ରୋକିବାକୁ ପ୍ରଥମେ Email ଯୋଡ଼ନ୍ତୁ", "SMS OTP ଚୋରି ହେଲେ ବି WhatsApp ସୁରକ୍ଷିତ।"],
+        a4: ["Linked devices ଓ Blocked contacts ଯାଞ୍ଚ କରନ୍ତୁ", "ଅଜଣା ବ୍ରାଉଜର୍/ଲାପଟପ୍ Log out କରନ୍ତୁ", "ଲୁକ୍କାୟିତ WhatsApp Web ନଜର ଅଟକାଏ।"],
+        a5: ["Advanced: ଉପର 3ଟି ବିକଳ୍ପ ON କରନ୍ତୁ", "ସ୍ପାମ୍ ବ୍ଲକ୍, IP ସୁରକ୍ଷା, Link preview OFF", "WhatsApp ର ସବୁଠୁ ମଜବୁତ ସୁରକ୍ଷା।"],
+        d1: ["ଅଜଣା APK ଇନଷ୍ଟଲ୍ ବନ୍ଦ କରନ୍ତୁ", "Android ର ମୁଖ୍ୟ ମାଲୱେର ଲକ୍", "ନକଲି .apk ଫାଇଲ୍ ଇନଷ୍ଟଲ୍ ଅଟକାଏ।"],
+        d2: ["ରିମୋଟ୍-ଆକ୍ସେସ୍ ଆପ୍ ହଟାନ୍ତୁ", "AnyDesk, TeamViewer, RustDesk, AirDroid", "ସ୍କାମର୍ ସ୍କ୍ରିନ୍ ଦେଖି ଟଙ୍କା ଉଠାଇବା ଅଟକାଏ।"],
+        t1: ["ଲକ୍ ସ୍କ୍ରିନ୍‌ରେ OTP ଲୁଚାନ୍ତୁ", "Hide content / When Unlocked", "ଲକ୍ ଫୋନ୍‌ରେ OTP ଦେଖାଯିବ ନାହିଁ।"],
+        u2: ["କଲ୍ ଫରୱାର୍ଡିଂ ଯାଞ୍ଚ ଓ ବାତିଲ୍ କରନ୍ତୁ", "ଯାଞ୍ଚ *#21# · ବାତିଲ୍ ##002#", "OTP କଲ୍ ଚୋରି ଅଟକାଏ।"],
+        u5: ["UPI ଓ ବ୍ୟାଙ୍କ ଆପ୍ ଲକ୍ + ସୀମା କମାନ୍ତୁ", "ଟଙ୍କା ପାଇବାକୁ କେବେ UPI PIN ଦିଅନ୍ତୁ ନାହିଁ", "ବଡ଼ କ୍ଷତିରୁ ରକ୍ଷା କରେ।"]
+      },
+      ur: {
+        w2: ["میڈیا آٹو ڈاؤن لوڈ بند کریں", "Mobile data, Wi-Fi, Roaming → OFF / Never", "جعلی PDF، ویڈیو اور APK خود بخود ڈاؤن لوڈ ہونے سے روکتا ہے۔"],
+        w3: ["ذاتی معلومات چھپائیں اور انجان کالیں سائلنٹ کریں", "My contacts · Silence unknown callers", "اسپیم گروپس اور فراڈ کالیں کم کرتا ہے۔"],
+        a1: ["پہلے Email، پھر Two-step PIN لگائیں", "7 دن کے لاک آؤٹ سے بچنے کے لیے پہلے Email جوڑیں", "SMS OTP چوری ہونے پر بھی WhatsApp محفوظ رہتا ہے۔"],
+        a4: ["Linked devices اور Blocked contacts چیک کریں", "کسی انجان براؤزر/لیپ ٹاپ کو Log out کریں", "خفیہ WhatsApp Web نگرانی پکڑتا ہے۔"],
+        a5: ["Advanced: اوپر کے 3 آپشن ON کریں", "اسپیم بلاک، IP حفاظت، Link preview OFF", "WhatsApp کے مضبوط ترین حفاظتی فیچر۔"],
+        d1: ["انجان APK انسٹال کرنا بند کریں", "Android کا سب سے اہم میلویئر لاک", "جعلی .apk فائل انسٹال ہونے سے روکتا ہے۔"],
+        d2: ["ریموٹ ایکسیس ایپس ہٹا دیں", "AnyDesk, TeamViewer, RustDesk, AirDroid", "اسکیمرز کو اسکرین دیکھ کر پیسے نکالنے سے روکتا ہے۔"],
+        t1: ["لاک اسکرین پر OTP چھپائیں", "Hide content / When Unlocked", "لاک فون پر OTP نظر نہیں آتا۔"],
+        u2: ["کال فارورڈنگ چیک اور ختم کریں", "چیک *#21# · ختم ##002#", "OTP کال چوری روکتا ہے۔"],
+        u5: ["UPI اور بینک ایپس لاک + حد کم کریں", "پیسے لینے کے لیے کبھی UPI PIN نہ ڈالیں", "بڑے نقصان سے بچاتا ہے۔"]
+      }
     };
-    const itemTitle = (it) => (state.lang === "hi" && HI_STEPS[it.id]?.title) || it.title;
-    const itemHint = (it) => (state.lang === "hi" && HI_STEPS[it.id]?.hint) || it.hint;
-    const itemWhy = (it) => (state.lang === "hi" && HI_STEPS[it.id]?.why) || it.why;
+    const TTS_LOCALE = { en: "en-IN", hi: "hi-IN", ta: "ta-IN", te: "te-IN", mr: "mr-IN", bn: "bn-IN", gu: "gu-IN", kn: "kn-IN", ml: "ml-IN", pa: "pa-IN", or: "or-IN", ur: "ur-PK" };
+    const WHY_LBL = { en: "Why:", hi: "क्यों:", ta: "ஏன்:", te: "ఎందుకు:", mr: "का:", bn: "কেন:", gu: "કેમ:", kn: "ಏಕೆ:", ml: "എന്തുകൊണ്ട്:", pa: "ਕਿਉਂ:", or: "କାହିଁକି:", ur: "کیوں:" };
+    const itemTitle = (it) => (STEP_I18N[state.lang]?.[it.id]?.[0]) || it.title;
+    const itemHint = (it) => (STEP_I18N[state.lang]?.[it.id]?.[1]) || it.hint;
+    const itemWhy = (it) => (STEP_I18N[state.lang]?.[it.id]?.[2]) || it.why;
     const QUICK_IDS = new Set(["w2","w3","a1","a4","a5","d1","d2","t1","u2","u5"]);
     const def = { plat: "android", brand: "generic", lang: "en", large: false, done: {}, openPhase: "p1", expanded: "w1", mode: "wizard", track: "quick", wIdx: 0, famName: "", famPhone: "" };
     let state = (() => {
@@ -1026,10 +1148,10 @@
       if (!("speechSynthesis" in window)) { toast("Voice unavailable on this browser"); return; }
       if (speakingId === it.id) { stopSpeech(); btn.textContent = `🔊 ${c.listen}`; return; }
       stopSpeech();
-      const ios = state.plat === "ios"; const hasHi = state.lang === "hi" && Boolean(HI_STEPS[it.id]);
-      const txt = hasHi ? [itemTitle(it), itemHint(it), itemWhy(it)].join(". ") : [it.title, getP(it, ios), ...(getL(it, ios) || []), it.why].filter(Boolean).join(". ");
+      const ios = state.plat === "ios"; const hasTr = Boolean(STEP_I18N[state.lang]?.[it.id]);
+      const txt = hasTr ? [itemTitle(it), itemHint(it), itemWhy(it)].join(". ") : [it.title, getP(it, ios), ...(getL(it, ios) || []), it.why].filter(Boolean).join(". ");
       const u = new SpeechSynthesisUtterance(txt);
-      u.lang = hasHi ? "hi-IN" : "en-IN";
+      u.lang = hasTr ? (TTS_LOCALE[state.lang] || "en-IN") : "en-IN";
       speakingId = it.id;
       btn.textContent = `⏹ ${c.stop}`;
       u.onend = () => { speakingId = null; btn.textContent = `🔊 ${c.listen}`; };
@@ -1152,7 +1274,7 @@
                 ${getP(it, ios) ? `<p class="detail-p">${getP(it, ios)}</p>` : ""}
                 ${getL(it, ios) ? `<ul class="detail-ul">${getL(it, ios).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
                 ${it.table ? `<table class="detail-table"><tbody>${it.table.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table>` : ""}
-                <p class="why"><strong>${state.lang === "hi" ? "क्यों:" : "Why:"}</strong> ${itemWhy(it)}</p>
+                <p class="why"><strong>${WHY_LBL[state.lang] || "Why:"}</strong> ${itemWhy(it)}</p>
                 <div class="wiz-actions">
                   <button id="wizNext" class="primary-btn green" type="button">${isDone ? c.next : c.doneNext}</button>
                   ${isDone ? `<button id="wizUndo" class="small-btn" type="button">${c.uncheck}</button>` : ""}
@@ -1235,7 +1357,7 @@
                 ${getP(it, ios) ? `<p class="detail-p">${getP(it, ios)}</p>` : ""}
                 ${getL(it, ios) ? `<ul class="detail-ul">${getL(it, ios).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
                 ${it.table ? `<table class="detail-table"><tbody>${it.table.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table>` : ""}
-                <p class="why"><strong>${state.lang === "hi" ? "क्यों:" : "Why:"}</strong> ${itemWhy(it)}</p>
+                <p class="why"><strong>${WHY_LBL[state.lang] || "Why:"}</strong> ${itemWhy(it)}</p>
                 <div class="detail-actions">
                   <button type="button" class="small-btn toggle-done${isDone ? " done-btn" : ""}">${isDone ? c.doneTag : c.markDone}</button>
                   <button type="button" class="small-btn speak-btn">🔊 ${c.listen}</button>
