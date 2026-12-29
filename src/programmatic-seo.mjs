@@ -1121,8 +1121,20 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
         <div class="cta-row">
           <a href="${esc(scam.actionUrl || scam.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${esc(scam.actionLinkText || "Verify Official Government Portal ↗")}</a>
           <a href="/phone-safety.html#${(/apk|overlay|zip|malware/i.test(scam.id + scam.tag) ? "d1" : /screen|anydesk|remote/i.test(scam.id + scam.tag) ? "d2" : /forward|401|ussd/i.test(scam.id + scam.tag) ? "u2" : /esim|sim/i.test(scam.id + scam.tag) ? "u1" : /aadhaar|pension|kyc/i.test(scam.id + scam.tag) ? "u4" : /upi|qr|bank|loan/i.test(scam.id + scam.tag) ? "u5" : "u8")}" class="btn-secondary">🔒 Block this on your phone →</a>
-          <a href="https://wa.me/?text=${encodeURIComponent(`🚨 *Cyber Scam Alert: ${scam.title}*\n\n*⚠️ The Trap:*\n${scam.scam}\n\n*✅ How to Stay Safe:*\n${scam.protection}\n\n*📞 Helpline:* Dial *1930* | Report: cybercrime.gov.in\n*🔗 Full Playbook:*\nhttps://cipherati.com/${canonicalPath}`)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📲 Share on WhatsApp</a>
-          <button type="button" class="btn-secondary" data-copy-alert="${esc(`🚨 *Cyber Scam Alert: ${scam.title}*\n\n*⚠️ The Trap:*\n${scam.scam}\n\n*✅ How to Stay Safe:*\n${scam.protection}\n\n*📞 Helpline:* Dial *1930* | Report: cybercrime.gov.in\n*🔗 Full Playbook:*\nhttps://cipherati.com/${canonicalPath}`)}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.copyAlert).then(()=>{const t=this.textContent;this.textContent='✓ Alert Copied!';setTimeout(()=>this.textContent=t,2000)})">📋 Copy Alert</button>
+          ${(() => {
+            const firstSent = (str, n) => {
+              const c = String(str || "").replace(/\s+/g, " ").trim();
+              const m = c.match(/^(.+?[.!?])(?:\s|$)/);
+              let o = m ? m[1].trim() : c;
+              if (o.length > n) o = o.slice(0, n - 1).replace(/\s+\S*$/, "") + "…";
+              return o;
+            };
+            const what = firstSent(scam.scam, 155);
+            const rule = firstSent(scam.protection, 145);
+            const shareMsg = `🚨 *Scam Alert: ${scam.title}*\n\n⚠️ *What happens:* ${what}\n\n🛡️ *How to stay safe:* ${rule}\n📞 *Helpline:* Dial *1930* | cybercrime.gov.in\n\n👉 Full protection guide:\nhttps://cipherati.com/${canonicalPath}\n\n*Share this with your parents and family so nobody falls for it.*`;
+            return `<a href="https://wa.me/?text=${encodeURIComponent(shareMsg)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📲 Share on WhatsApp</a>
+          <button type="button" class="btn-secondary" data-copy-alert="${esc(shareMsg)}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.copyAlert).then(()=>{const t=this.textContent;this.textContent='✓ Alert Copied!';setTimeout(()=>this.textContent=t,2000)})">📋 Copy Alert</button>`;
+          })()}
           <a href="/poster.html" class="btn-secondary">🖨️ 1-Page Office Poster</a>
           <a href="/scam-alerts.html" class="btn-secondary">← All ${scams.length} Alerts</a>
         </div>
@@ -1496,7 +1508,7 @@ export function generateProgrammaticSeoPages({ tools = [], scams = [], realities
         <div class="cta-row">
           <button type="button" class="btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
           <a href="/phone-safety.html" class="btn-secondary">🔒 3-Min Phone Safety Setup</a>
-          <a href="https://wa.me/?text=${encodeURIComponent("📌 Free 1-Page India Cyber Scam & 1930 Golden Hour Poster for your office & family: https://cipherati.com/poster.html")}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📲 Share Poster on WhatsApp</a>
+          <a href="https://wa.me/?text=${encodeURIComponent("🛡️ *1-Page India Cyber Scam & 1930 Helpline Sheet*\n\nPrint or share with your parents, home, or office:\n👉 https://cipherati.com/poster.html")}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📲 Share Poster on WhatsApp</a>
           <a href="/scam-alerts.html" class="btn-secondary">← All ${scams.length} Scam Playbooks</a>
         </div>
       </article>

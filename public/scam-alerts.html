@@ -5757,22 +5757,35 @@ function handleUnifiedShare(text, toastMsg) {
   }
 }
 
+function firstShareSentence(str, maxLen = 165) {
+  const clean = String(str || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const m = clean.match(/^(.+?[.!?])(?:\s|$)/);
+  let out = m ? m[1].trim() : clean;
+  if (out.length > maxLen) out = out.slice(0, maxLen - 1).replace(/\s+\S*$/, "") + "…";
+  return out;
+}
+
 function shareEmergencyGuide() {
-  const text = `🚨 Cyber Crime Emergency & Reporting Guide\n\n• National Helpline: Dial 1930\n• File e-FIR: https://cybercrime.gov.in\n• Report Spam Calls & Numbers: https://sancharsaathi.gov.in\n\nIf you lose money to online fraud:\n1. Call 1930 within 2 hours to freeze the transaction.\n2. Screenshot transaction UTR numbers, chats & call logs.\n3. Register your complaint on cybercrime.gov.in.\n4. Hand over the complaint acknowledgement to your bank branch.\n\nScam warnings & guides on Cipherati:\n${SITE_URL}scam-alerts.html`;
+  const text = `🚨 *Lost money to UPI or bank fraud in India? Act within 2 hours:*\n\n1. Call *1930* immediately to freeze the transfer.\n2. Save screenshots of the UTR number, chats, and call logs.\n3. File a complaint at https://cybercrime.gov.in\n4. Submit the complaint number to your bank branch.\n\n👉 Full scam defense guide:\n${SITE_URL}scam-alerts.html\n\n*Save and share this with your parents and family.*`;
   handleUnifiedShare(text, "Copied emergency reporting guide — ready to paste into WhatsApp!");
 }
 
 function shareScam(id) {
   const item = SCAMS_DATA.find(s => s.id === id);
   if (!item) return;
-  const text = "🚨 " + item.title + "\n\n" + item.scam + "\n\nHow to protect yourself: " + item.protection + "\n\n📌 Verified by: " + item.sourceName + "\n🛡️ More Scam Defense & Cybersecurity News: " + SITE_URL + "scams/" + item.id + ".html";
+  const what = firstShareSentence(item.scam, 165);
+  const rule = firstShareSentence(item.protection, 155);
+  const text = `🚨 *Scam Alert: ${item.title}*\n\n⚠️ *What happens:* ${what}\n\n🛡️ *How to stay safe:* ${rule}\n📞 *Helpline:* Dial *1930* | cybercrime.gov.in\n\n👉 Full protection guide:\n${SITE_URL}scams/${item.id}.html\n\n*Share this with your parents and family so nobody falls for it.*`;
   handleUnifiedShare(text, "Copied scam warning — ready to paste into WhatsApp!");
 }
 
 function shareThreat(id) {
   const item = THREATS_DATA.find(t => t.id === id);
   if (!item) return;
-  const text = "🛡️ " + item.title + "\n\n" + (item.incident || "") + "\n\n📌 Source: " + item.sourceName + (item.ref ? " (" + item.ref + ")" : "") + "\n🔗 Read: " + item.sourceUrl + "\n\nCybersecurity News: " + SITE_URL + "cybersecurity-news.html#threat-" + item.id;
+  const sum = firstShareSentence(item.incident, 165);
+  const credit = item.sourceName ? ` (Source: ${item.sourceName})` : "";
+  const text = `🛡️ *${item.title}*${credit}${sum ? "\n\n" + sum : ""}\n\n👉 Read on Cipherati:\n${SITE_URL}cybersecurity-news.html#threat-${item.id}`;
   handleUnifiedShare(text, "Copied cybersecurity news — ready to paste into WhatsApp!");
 }
 
@@ -5781,7 +5794,9 @@ function shareRealityCard(idx) {
   if (!d) return;
   const rSlug = String(d.title || "").toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
   const deepLink = rSlug ? (SITE_URL + "realities/" + rSlug + ".html") : (SITE_URL + "ai-realities.html");
-  const text = "⚡ " + d.title + "\n\nThe Trap: " + d.trap + "\nThe Reality: " + d.reality + "\n\nRead more on Cipherati: " + deepLink;
+  const myth = firstShareSentence(d.myth, 135);
+  const fix = firstShareSentence(d.fix, 150);
+  const text = `⚡ *${d.title}*\n\n• *Myth:* "${myth}"\n• *What works:* ${fix}\n\n👉 Full breakdown:\n${deepLink}`;
   handleUnifiedShare(text, "Copied AI reality takeaway — ready to paste into WhatsApp!");
 }
 

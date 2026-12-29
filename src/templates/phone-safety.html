@@ -1450,10 +1450,47 @@
       }
     });
     document.getElementById("topShareBtn").addEventListener("click", () => {
-      const url = "https://cipherati.com/phone-safety.html";
-      const text = "Lock down your WhatsApp & phone in 3 minutes (Android & iPhone, free & offline):";
+      const isId = state.track === "identity";
+      const fullMsg = isId
+        ? [
+            "🛡️ *Protect your identity. Protect your money. Protect your family.*",
+            "",
+            "5-minute check to make sure nobody has misused your Aadhaar or PAN:",
+            "",
+            "• Check if someone has fraudulently taken a SIM in your name (Sanchar Saathi).",
+            "• Review your last 6 months of Aadhaar usage and lock your biometrics.",
+            "• Check your Income Tax PAN records (AIS) for unknown transactions.",
+            "• Check your credit report for loans or cards opened in your name.",
+            "",
+            "👉 Run the 5-step check:",
+            "https://cipherati.com/phone-safety.html#identity",
+            "",
+            "*Don't just read it. Share it with your parents, friends and everyone who needs to stay safe online.*"
+          ].join("\n")
+        : [
+            "🛡️ *Protect your phone. Protect your money. Protect your family.*",
+            "",
+            "Simple settings that can protect you and your parents from online scams.",
+            "",
+            "📱 *Android & iPhone:*",
+            "• Stop WhatsApp from automatically downloading suspicious files and videos.",
+            "• Hide bank OTPs and sensitive messages from your locked screen.",
+            "• Check if someone has fraudulently taken a SIM in your name.",
+            "• Check Aadhaar usage, PAN records and loans registered in your name.",
+            "",
+            "*Available in English + 11 Indian languages.*",
+            "",
+            "👉 Learn how to protect yourself and your family:",
+            "https://cipherati.com/phone-safety.html",
+            "",
+            "*Don't just read it. Share it with your parents, friends and everyone who needs to stay safe online.*"
+          ].join("\n");
       if (navigator.share) {
-        navigator.share({ title: "WhatsApp & Phone Safety Checklist", text, url }).catch(() => {});
+        navigator.share({ text: fullMsg }).catch(() => {});
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(fullMsg)}`, "_blank", "noopener,noreferrer");
+      }
+    });
       } else {
         window.open(`https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`, "_blank", "noopener,noreferrer");
       }
@@ -1470,13 +1507,32 @@
       state.famName = ""; state.famPhone = ""; save(); render();
     });
     document.getElementById("shareBtn").addEventListener("click", () => {
-      const c = UI[state.lang] || UI.en;
-      const done = allItems().filter((i) => state.done[i.id]).length;
+      const isWiz = state.mode !== "list";
+      const isQuick = state.track === "quick";
+      const isId = state.track === "identity";
+      const pool = isWiz && isQuick
+        ? allItems().filter((i) => QUICK_IDS.has(i.id))
+        : (isWiz && isId ? allItems().filter((i) => IDENTITY_IDS.has(i.id)) : allItems());
+      const done = pool.filter((i) => state.done[i.id]).length;
+      const url = isWiz && isId ? "https://cipherati.com/phone-safety.html#identity" : "https://cipherati.com/phone-safety.html";
       const lines = [
-        `WhatsApp & Phone Safety Checklist (${state.plat === "ios" ? "iPhone" : "Android"})`,
-        `Overall: ${done}/${allItems().length} done`,
-        ...PHASES.map((p, idx) => `• P${idx + 1}: ${p.items.filter((i) => state.done[i.id]).length}/${p.items.length} (${c.pt[idx].replace(/^(WhatsApp|Phone):\s*/i, "")})`),
-        `Guide: https://cipherati.com/phone-safety.html`
+        "🛡️ *Protect your phone. Protect your money. Protect your family.*",
+        done > 0
+          ? `I just completed *${done}/${pool.length}* safety checks on my ${state.plat === "ios" ? "iPhone" : "Android"}.`
+          : "Simple settings that can protect you and your parents from online scams.",
+        "",
+        "📱 *Android & iPhone:*",
+        "• Stop WhatsApp from automatically downloading suspicious files and videos.",
+        "• Hide bank OTPs and sensitive messages from your locked screen.",
+        "• Check if someone has fraudulently taken a SIM in your name.",
+        "• Check Aadhaar usage, PAN records and loans registered in your name.",
+        "",
+        "*Available in English + 11 Indian languages.*",
+        "",
+        "👉 Learn how to protect yourself and your family:",
+        url,
+        "",
+        "*Don't just read it. Share it with your parents, friends and everyone who needs to stay safe online.*"
       ];
       window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
     });
