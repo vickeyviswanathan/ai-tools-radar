@@ -19,7 +19,7 @@
       items: [
         ["/cybersecurity-news.html", "🛡️ Cyber News", "Live verified threat feed"],
         ["/scam-alerts.html", "🚨 Scam Alerts (1930)", "38 India scams & helpline"],
-        ["/phone-safety.html", "🔒 Phone & WhatsApp Setup", "Step-by-step settings checklist"],
+        ["/phone-safety.html", "🔒 Phone Scam Protection", "42 settings for Android & iPhone"],
         ["/cyber-self-defense.html", "🎓 Beginner Safety Course", "6 lessons + 12 quizzes"],
         ["/poster.html", "🖨️ Printable 1930 Poster", "1-page home & office sheet"]
       ]
