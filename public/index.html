@@ -2041,12 +2041,12 @@
         <button type="button" class="sidebar-close-btn" onclick="toggleMobileSidebar(false)" aria-label="Close menu">✕</button>
       </div>
 
-      <div class="sidebar-group-label">DISCOVER</div>
       <nav class="sidebar-nav" aria-label="Primary Intelligence Pillars">
         <a href="./" class="side-nav-btn active" id="side-tab-home" onclick="goHome(event)">
-          <span>🏠 Home Portal</span>
+          <span>🏠 Home</span>
           <span class="side-nav-pill">Live</span>
         </a>
+        <div class="sidebar-group-label" style="margin-top:12px;">AI</div>
         <a href="./ai-tools.html" class="side-nav-btn" id="side-tab-tools" onclick="goToToolsDirectory(event)">
           <span>🧭 AI Tools</span>
           <span class="side-nav-pill" id="side-tools-count">218</span>
@@ -2055,24 +2055,28 @@
           <span>⚡ AI Realities</span>
           <span class="side-nav-pill" id="side-realities-count">22</span>
         </a>
-        <a href="./cybersecurity-news.html" class="side-nav-btn" id="side-tab-threats" onclick="if(event)event.preventDefault(); switchView('news'); toggleMobileSidebar(false);">
-          <span>🛡️ Cyber News</span>
-          <span class="side-nav-pill" id="side-threats-count">24</span>
-        </a>
-        <a href="./scam-alerts.html" class="side-nav-btn" id="side-tab-scams" onclick="if(event)event.preventDefault(); switchView('scams'); toggleMobileSidebar(false);">
-          <span>🚨 Scam Alerts</span>
-          <span class="side-nav-pill" id="side-scams-count">38</span>
+        <a href="./ai-failures.html" class="side-nav-btn" id="side-tab-failures">
+          <span>⚠️ AI Breaches &amp; Failures</span>
+          <span class="side-nav-pill">50</span>
         </a>
         <a href="./ai-agent-skills.html" class="side-nav-btn" id="side-tab-skills">
           <span>🧩 AI Agent Skills</span>
           <span class="side-nav-pill">4</span>
         </a>
-        <a href="./ai-failures.html" class="side-nav-btn" id="side-tab-failures">
-          <span>⚠️ AI Mistakes &amp; Hacks</span>
-          <span class="side-nav-pill">50</span>
+        <div class="sidebar-group-label" style="margin-top:12px;">Cyber Security</div>
+        <a href="./cybersecurity-news.html" class="side-nav-btn" id="side-tab-threats" onclick="if(event)event.preventDefault(); switchView('news'); toggleMobileSidebar(false);">
+          <span>🛡️ Cyber News</span>
+          <span class="side-nav-pill" id="side-threats-count">24</span>
+        </a>
+        <a href="./scam-alerts.html" class="side-nav-btn" id="side-tab-scams" onclick="if(event)event.preventDefault(); switchView('scams'); toggleMobileSidebar(false);">
+          <span>🚨 Scam Alerts (1930)</span>
+          <span class="side-nav-pill" id="side-scams-count">38</span>
+        </a>
+        <a href="./phone-safety.html" class="side-nav-btn" id="side-tab-phone">
+          <span>🔒 Phone &amp; WhatsApp Setup</span>
         </a>
         <a href="./cyber-self-defense.html" class="side-nav-btn" id="side-tab-course">
-          <span>🥋 Self-Defense (18m)</span>
+          <span>🎓 Beginner Safety Course</span>
           <span class="side-nav-pill">6</span>
         </a>
       </nav>
