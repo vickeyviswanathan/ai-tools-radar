@@ -217,7 +217,8 @@
     "GPT SoVITS",
     "gemini cli",
     "nanobot",
-    "ImHex"
+    "ImHex",
+    "MetaGPT"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -372,12 +373,10 @@
     "AI Hacking Agent Refused Stolen Password Test, Then Approved Microsoft Exchange Hack",
     "Banks face cyberattack storm in December, yet 123456 remains India's favourite password - how to make yours foolproof",
     "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
-    "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos"
+    "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+    "Around 70% of surveyed banks, NBFCs detect AI-enabled cyberattack attempts: RBI report"
   ],
   "sentQuickHitTitles": [
-    "Cyberattack on Bank of Maharashtra results in 92.5 crore rupees fraud from corporate accounts - India Today",
-    "SBI Chief Setty tells public to be vigilant on increasing cyber fraud",
-    "One Chinese AI Tool, Multiple Cyberattacks: US Servers, Korean Banks Among Targets",
     "Bank of Maharashtra returns Rs 90 crore stolen in cyber fraud from govt, BCCI accounts",
     "From bank cyberattacks to crypto hacks: A look at 10 of the biggest cyber heists ever",
     "India Fintech Cybersecurity Push Puts Tech Teams on Standby",
@@ -524,12 +523,16 @@
     "WhatsApp SIM binding, UPI alerts, cyber fraud compensation, online shopping: 8 new money rules from 1 January 2027",
     "2026 IN REVIEW | Cyberattacks on India's Financial Firms Doubled. Why Did Losses Increase More Than Fivefold?",
     "Hackers steal Rs 3.63 crore from Jio Payments Bank: What happened and is your money safe?",
-    "Initia sunsets Layer 1 after December exploit"
+    "Initia sunsets Layer 1 after December exploit",
+    "Bittensor stops producing blocks amid suspected crypto exploit",
+    "Bittensor founder pledges to repay users after reported $36 million TAO hack",
+    "Cyber fraud alert: 67 Bank of India customers lose Rs 5.22 cr in 175 transactions"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
     "live-hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
     "live-google-confirms-hackers-stole-gemini-4-ai-model-code-in-",
-    "live-react2shell-attacker-steals-litellm-master-key-creates-v"
+    "live-react2shell-attacker-steals-litellm-master-key-creates-v",
+    "live-hackers-backdoor-9-adalflow-releases-on-pypi-with-steale"
   ]
 }

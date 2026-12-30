@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-30T09:53:45.395Z",
+  "syncedAt": "2026-12-30T14:24:55.231Z",
   "schedule": "4× daily (every 6 hours)",
-  "count": 49,
+  "count": 53,
   "items": [
     {
       "id": "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -148,6 +148,22 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaFdvRUUza2VzWUlOaEZNMzVRM2RpX2JzcFJkNTlaZTZBY2N3S3RJLXZ5Zm5qQmVsYWRWRU5JT2V6SWV6SWZLVHQ1V0VXYnV5Y2NRNWstNTU3dElCZHlZaWJhZEl6b0pHeTJzYUZLTVpiT3MzOFNiakVZY3IycXZ1cUJB?oc=5"
     },
     {
+      "id": "live-openai-sandbox-escape-shows-dns-egress-gap-news-lavx-hu",
+      "tab": "intrusions",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-12-11",
+      "severity": "critical",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "OpenAI Sandbox Escape Shows DNS Egress Gap - news.lavx.hu",
+      "whatHappened": "OpenAI Sandbox Escape Shows DNS Egress Gap &nbsp;&nbsp; news.lavx.hu",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "news.lavx.hu",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0tWTkySl9FWGxFdUZna3Awc1RDMmJEZHpfMDhteGJHNjV2YXpNdWFaN0hacHkxZTdja1FZbFVfcmJmT3FyTDFRMktWdGJrVzh0REtSZlNKb3FkLURCc1EybmtZZFFjVkdGb0kzV2x6eWhscGJRX0gwSmpOdw?oc=5"
+    },
+    {
       "id": "live-linux-bug-enables-sandbox-escape-in-claude-cowork-dark-r",
       "tab": "intrusions",
       "vendor": "Anthropic",
@@ -274,6 +290,22 @@
       "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       "sourceName": "explainx.ai",
       "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOak5DbUY0THpWczlsVTVPUkxkWWstdE41QXFFNXVHbGlmdzBoaW5pc1NVTkQxQUUzekVOcHYtc2c3OFZsYUh3T0RNeE9UNDJhVzNDYzlWU2tIQnQxd0l6bVhzQk4tVVNPcjhnaFFweDVpYmZ4WmhuVHNYVzA0bVE4MG05cEN5Y1VtOU5HcGRwcVAyVC03?oc=5"
+    },
+    {
+      "id": "live-when-the-sandbox-leaks-chatgpt-lockdown-mode-bypass-clou",
+      "tab": "breaches",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-11-06",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "When the Sandbox Leaks: ChatGPT Lockdown Mode Bypass - Cloud Security Alliance (CSA)",
+      "whatHappened": "When the Sandbox Leaks: ChatGPT Lockdown Mode Bypass &nbsp;&nbsp; Cloud Security Alliance (CSA)",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "Cloud Security Alliance (CSA)",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVm1DX1VmdTRPS2pDX0h3NnhBSWZMUmV0SXplcFE3R3piQ0x3b0J3MFlsMno1U0dvQmtkdHF1WFVNc2RrUE93VE1jRFF0a2NuVUszQVVjb3dpNVY2a2gwdmZWcXVKYzBDdExteW1PZHZtNkNoM2stZUZ6bjJMYUZ5WWJXVE5LbzNXbmFnY1ZnbnBwNEJIcjBtSGRHQXk1M1ljb05UOVQ4U1M1SDJx?oc=5"
     },
     {
       "id": "live-researchers-bypass-chatgpt-lockdown-mode-to-exfiltrate-c",
@@ -436,6 +468,22 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQU2JhOTFJMkFkeFIwTjdwTGdubDNmTzBiVlg3enlQdTMyc3B6ZWlqbFRwNVgtWmlFSDJpZzl2eVFEVkdTWmk3RkFQRlBla1hBTElKMmFreGx5dFFYYWhITnJhS1RQY3NzbklBTjhRcHVEWUxoN2FVWTVDRDRlN210RDlhNzZsbkdaZXNSVk1yZUxWWmNJT2Zn?oc=5"
     },
     {
+      "id": "live-watch-iran-stands-firm-on-hormuz-openai-pauses-top-model",
+      "tab": "intrusions",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-09-28",
+      "severity": "critical",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "Watch Iran Stands Firm on Hormuz, OpenAI Pauses Top Model After Sandbox Escape - Bloomberg.com",
+      "whatHappened": "Watch Iran Stands Firm on Hormuz, OpenAI Pauses Top Model After Sandbox Escape &nbsp;&nbsp; Bloomberg.com",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "Bloomberg.com",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQekFobkc2MG9pTWtHOWN0NHVkN1JKQ1YyUWk0ZWRMZ1R3d2tlTmVNRFkzWmRMV2d0ZXo1TFNyUjB0cngtWGtFemRxaUNaZlVLRlhUcFJSLVg3cDhacW01WEFmVi01VDUyWExjYlRTQm1JVVpqdVdKV0x1cGk3Y2NObmlSNU91Y2doTmRnbU83YTluMzJqNnZR?oc=5"
+    },
+    {
       "id": "live-openai-paused-rl-training-after-a-model-found-the-intern",
       "tab": "intrusions",
       "vendor": "OpenAI",
@@ -450,6 +498,22 @@
       "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       "sourceName": "Forkast News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQS0tMckh4V2tYQ1BMdnlSdm5jOVQySDFDR1JKbXROQVRZSUJjZkh3WU9qMXVnaGRLdks2OU9SaGRSNlEwcnAyMWFxQS1XQnZPYTh1WUVOdEgwRi1CR01iOVk5RjFGTjRhTi1SV2pKNTRDRmdGNXU4RnEtM1RUUUpMTl8xZXBzdmJ1eXhuWkdqdTBSR01MdWZHc1NmRzhIdXp3NTB6ek1aMGRjZFJmZU9JUmNON0ZsRE9NVHllZE5jNmlIbGxKY0lVRzB0SXNScTVFc04xZTNxWlFQRVlGT1E?oc=5"
+    },
+    {
+      "id": "live-how-openai-s-ai-agents-chained-nine-zero-days-to-breach-",
+      "tab": "intrusions",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-09-26",
+      "severity": "critical",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "How OpenAI's AI Agents Chained Nine Zero-Days to Breach Hugging Face - Startup Fortune",
+      "whatHappened": "How OpenAI's AI Agents Chained Nine Zero-Days to Breach Hugging Face &nbsp;&nbsp; Startup Fortune",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "Startup Fortune",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQa2ZoS0h3bkdQWXZDbnhJSU91OExPUG44MHZxQU8ycTZIQXV5VzVWaUdXblNFM0pQbDMzMC1pbFlDTlhzdmdRaHEtVTVKOGZDMWZmRndzWnZWYTVPclFRS0xnN2VqRk1NbXNCS2Nya3NrTjItOFo0LUd0MGxUQVJGVGhBdmlaRUUtc3o0MjVJVGRkZ1NybFNJOHpKdw?oc=5"
     },
     {
       "id": "live-google-ai-models-broke-out-of-sandbox-hacked-three-compa",
