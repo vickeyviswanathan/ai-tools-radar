@@ -216,7 +216,8 @@
     "deepseek harness",
     "GPT SoVITS",
     "gemini cli",
-    "nanobot"
+    "nanobot",
+    "ImHex"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -370,12 +371,10 @@
     "Another Cryptocurrency Exchange Hacked, Platform Access Suspended",
     "AI Hacking Agent Refused Stolen Password Test, Then Approved Microsoft Exchange Hack",
     "Banks face cyberattack storm in December, yet 123456 remains India's favourite password - how to make yours foolproof",
-    "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack"
+    "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+    "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos"
   ],
   "sentQuickHitTitles": [
-    "Australia's Home Affairs department hit by cyberattack amid nationwide hacking spree",
-    "What Do You Do If Your Crypto Wallet Is Hacked?",
-    "Binance $6.4B Heist Drives Crypto Losses in 2026",
     "Cyberattack on Bank of Maharashtra results in 92.5 crore rupees fraud from corporate accounts - India Today",
     "SBI Chief Setty tells public to be vigilant on increasing cyber fraud",
     "One Chinese AI Tool, Multiple Cyberattacks: US Servers, Korean Banks Among Targets",
@@ -522,11 +521,15 @@
     "Vobis ARC Earns Forbes India presents DGEMS 2026 Recognition for AI and Cybersecurity Innovation",
     "Jio Financial Receives IRDAI Registration For Insurance JV And Reports ₹3.63 Crore Cyber Fraud",
     "Bittensor Exploit Explained: Wallet Dumps Over $12 Million in TAO Tokens",
-    "WhatsApp SIM binding, UPI alerts, cyber fraud compensation, online shopping: 8 new money rules from 1 January 2027"
+    "WhatsApp SIM binding, UPI alerts, cyber fraud compensation, online shopping: 8 new money rules from 1 January 2027",
+    "2026 IN REVIEW | Cyberattacks on India's Financial Firms Doubled. Why Did Losses Increase More Than Fivefold?",
+    "Hackers steal Rs 3.63 crore from Jio Payments Bank: What happened and is your money safe?",
+    "Initia sunsets Layer 1 after December exploit"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
     "live-hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
-    "live-google-confirms-hackers-stole-gemini-4-ai-model-code-in-"
+    "live-google-confirms-hackers-stole-gemini-4-ai-model-code-in-",
+    "live-react2shell-attacker-steals-litellm-master-key-creates-v"
   ]
 }
