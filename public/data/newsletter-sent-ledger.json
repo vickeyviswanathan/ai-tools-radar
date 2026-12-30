@@ -214,7 +214,8 @@
     "Google Antigravity",
     "CosyVoice",
     "deepseek harness",
-    "GPT SoVITS"
+    "GPT SoVITS",
+    "gemini cli"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -366,12 +367,10 @@
     "Don't click, that Rs 2,500 New Year gift message on WhatsApp is a cyber fraud trap: Govt",
     "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
     "Another Cryptocurrency Exchange Hacked, Platform Access Suspended",
-    "AI Hacking Agent Refused Stolen Password Test, Then Approved Microsoft Exchange Hack"
+    "AI Hacking Agent Refused Stolen Password Test, Then Approved Microsoft Exchange Hack",
+    "Banks face cyberattack storm in December, yet 123456 remains India's favourite password - how to make yours foolproof"
   ],
   "sentQuickHitTitles": [
-    "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
-    "Crypto Hacks Hit All-Time High: Over $9 Billion Stolen in 2026",
-    "Drake Announces a 'Mission Crypto Heist' Christmas Livestream",
     "Bank of Maharashtra loses Rs 92.5 crore in cybersecurity attack",
     "Coinbase: Crypto Giant Confirms Data Breach at Its KYC Provider",
     "Crypto Theft Hits Record $10 Billion in 2026 as North Korea-Linked Hackers Take Nearly $8 Billion",
@@ -518,9 +517,13 @@
     "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
     "Role of cybersecurity in M&A",
     "From UPI Fraud To Phishing: 10 Cybersecurity Tips You Should Never Ignore",
-    "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules"
+    "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+    "Banks may move beyond OTPs as cybersecurity risks rise: Former SBI Chairman Rajnish Kumar",
+    "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+    "Vobis ARC Earns Forbes India presents DGEMS 2026 Recognition for AI and Cybersecurity Innovation"
   ],
   "sentAiFailureIds": [
-    "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u"
+    "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
+    "live-hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent"
   ]
 }
