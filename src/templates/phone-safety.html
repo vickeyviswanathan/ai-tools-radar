@@ -202,13 +202,15 @@
     }
 
     /* Wizard Card */
+    #wizardBox { scroll-margin-top: 72px; }
     .wiz-card {
       border: 1px solid var(--line); border-radius: 20px; background: #fff;
-      padding: 20px 18px; display: flex; flex-direction: column; gap: 18px;
+      padding: 18px 16px; display: flex; flex-direction: column; gap: 16px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
-    .wiz-phone-col { order: 1; display: flex; justify-content: center; }
-    .wiz-text-col { order: 2; }
+    /* Mobile-first: title, menu path, instructions & Done button ALWAYS appear first above the fold */
+    .wiz-text-col { order: 1; }
+    .wiz-phone-col { order: 2; display: flex; justify-content: center; }
     @media (min-width: 700px) {
       .wiz-card {
         display: grid; grid-template-columns: minmax(0, 1fr) 244px;
@@ -1177,7 +1179,8 @@
     const itemWhy = (it) => (STEP_I18N[state.lang]?.[it.id]?.[2]) || it.why;
     const QUICK_IDS = new Set(["w2","w3","a1","a4","a5","d1","d2","t1","u2","u5"]);
     const IDENTITY_IDS = new Set(["u3","u4","u9","u10","u8"]);
-    const def = { plat: "android", brand: "generic", lang: "en", large: false, done: {}, openPhase: "p1", expanded: "w1", mode: "wizard", track: "quick", wIdx: 0, famName: "", famPhone: "" };
+    const isIosUa = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    const def = { plat: isIosUa ? "ios" : "android", brand: "generic", lang: "en", large: false, done: {}, openPhase: "p1", expanded: "w1", mode: "wizard", track: "quick", wIdx: 0, famName: "", famPhone: "" };
     let state = (() => {
       try {
         const raw = localStorage.getItem(KEY);
@@ -1186,6 +1189,12 @@
       } catch { return { ...def, done: {} }; }
     })();
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+    const scrollToWiz = () => {
+      const box = document.getElementById("wizardBox");
+      if (!box) return;
+      const top = Math.max(0, box.getBoundingClientRect().top + window.scrollY - 72);
+      window.scrollTo({ top, behavior: "instant" });
+    };
 
     let speakingId = null;
     const stopSpeech = () => { if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch {} } speakingId = null; };
@@ -1307,7 +1316,7 @@
           const upgradeBtn = (isQuick || isId) ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Do all 43 steps →</button>` : "";
           wizBox.innerHTML = `<div class="wiz-done"><h2>${isQuick ? "10 essentials done ✓" : (isId ? "Identity audit done ✓" : `All ${total} protections complete ✓`)}</h2><p>${isQuick ? "You've covered the most common scams. Ready for the remaining steps?" : `Your ${ios ? "iPhone" : "Android"} and WhatsApp are fully hardened.`}</p>${upgradeBtn}<button id="wizReview" class="primary-btn" type="button">${c.seeAll}</button><br><a class="primary-btn green scams-next" href="./scam-alerts.html">See scams to watch for →</a></div>`;
           const up = document.getElementById("wizUpgrade");
-          if (up) up.addEventListener("click", () => { state.track = "all"; state.wIdx = 0; save(); render(); });
+          if (up) up.addEventListener("click", () => { state.track = "all"; state.wIdx = 0; save(); render(); scrollToWiz(); });
           document.getElementById("wizReview").addEventListener("click", () => { state.mode = "list"; save(); render(); });
         } else {
           const { pi, it } = flat[wi];
@@ -1321,8 +1330,8 @@
                 <p class="wiz-kicker">${pi + 1}. ${c.pt[pi]} · ${wi + 1}/${total}</p>
                 <h2 class="wiz-title">${itemTitle(it)}${it.opt ? `<span class="opt-tag">Optional</span>` : ""}</h2>
                 <div class="path-bar">${pathHtml}</div>
-                ${!ios && getQuery(it) ? `<div class="search-chip">🔍 Settings search: "${getQuery(it)}"</div>` : ""}
-                ${!ios && it.copy ? it.copy.map(([lbl, val]) => `<button type="button" class="copy-chip" data-copy="${val}">📋 ${lbl}</button>`).join("") : ""}
+                ${getQuery(it) ? `<div class="search-chip">🔍 Settings search: "${getQuery(it)}"</div>` : ""}
+                ${it.copy ? it.copy.map(([lbl, val]) => `<button type="button" class="copy-chip" data-copy="${val}">📋 ${lbl}</button>`).join("") : ""}
                 ${it.warn ? `<div class="guard-note"><strong>Heads up:</strong> ${it.warn}</div>` : ""}
                 ${getP(it, ios) ? `<p class="detail-p">${getP(it, ios)}</p>` : ""}
                 ${getL(it, ios) ? `<ul class="detail-ul">${getL(it, ios).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
@@ -1347,17 +1356,17 @@
             state.done[it.id] = true;
             if (wi < total - 1) state.wIdx = wi + 1;
             else if (nextUnchecked !== -1) { state.wIdx = nextUnchecked; toast("Jumping to remaining skipped step"); }
-            save(); render();
+            save(); render(); scrollToWiz();
           });
           const undoBtn = document.getElementById("wizUndo");
           if (undoBtn) undoBtn.addEventListener("click", () => { delete state.done[it.id]; save(); render(); });
           const pBtn = document.getElementById("wizPrev");
-          if (pBtn) pBtn.addEventListener("click", () => { stopSpeech(); state.wIdx = wi - 1; save(); render(); });
+          if (pBtn) pBtn.addEventListener("click", () => { stopSpeech(); state.wIdx = wi - 1; save(); render(); scrollToWiz(); });
           document.getElementById("wizSkip").addEventListener("click", () => {
             stopSpeech();
             if (wi < total - 1) state.wIdx = wi + 1;
             else if (nextUnchecked !== -1) state.wIdx = nextUnchecked;
-            save(); render();
+            save(); render(); scrollToWiz();
           });
           document.getElementById("wizSpeak").addEventListener("click", (e) => speakItem(it, e.target));
           document.getElementById("wizAll").addEventListener("click", () => { stopSpeech(); state.mode = "list"; save(); render(); });
@@ -1404,8 +1413,8 @@
             <div class="item-detail">
               <div>
                 <div class="path-bar">${pathHtml}</div>
-                ${!ios && getQuery(it) ? `<div class="search-chip">🔍 Settings search: "${getQuery(it)}"</div>` : ""}
-                ${!ios && it.copy ? it.copy.map(([lbl, val]) => `<button type="button" class="copy-chip" data-copy="${val}">📋 ${lbl}</button>`).join("") : ""}
+                ${getQuery(it) ? `<div class="search-chip">🔍 Settings search: "${getQuery(it)}"</div>` : ""}
+                ${it.copy ? it.copy.map(([lbl, val]) => `<button type="button" class="copy-chip" data-copy="${val}">📋 ${lbl}</button>`).join("") : ""}
                 ${it.warn ? `<div class="guard-note"><strong>Heads up:</strong> ${it.warn}</div>` : ""}
                 ${getP(it, ios) ? `<p class="detail-p">${getP(it, ios)}</p>` : ""}
                 ${getL(it, ios) ? `<ul class="detail-ul">${getL(it, ios).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
@@ -1457,16 +1466,16 @@
     document.getElementById("brandSelect").addEventListener("change", (e) => { state.brand = e.target.value; save(); render(); });
     document.getElementById("langSelect").addEventListener("change", (e) => { stopSpeech(); state.lang = e.target.value; save(); render(); });
     document.getElementById("fontBtn").addEventListener("click", () => { state.large = !state.large; save(); render(); });
-    document.getElementById("trackQuick").addEventListener("click", () => { stopSpeech(); state.track = "quick"; state.wIdx = 0; save(); render(); });
-    document.getElementById("trackIdentity").addEventListener("click", () => { stopSpeech(); state.track = "identity"; state.wIdx = 0; save(); render(); });
-    document.getElementById("trackAll").addEventListener("click", () => { stopSpeech(); state.track = "all"; state.wIdx = 0; save(); render(); });
+    document.getElementById("trackQuick").addEventListener("click", () => { stopSpeech(); state.track = "quick"; state.wIdx = 0; save(); render(); scrollToWiz(); });
+    document.getElementById("trackIdentity").addEventListener("click", () => { stopSpeech(); state.track = "identity"; state.wIdx = 0; save(); render(); scrollToWiz(); });
+    document.getElementById("trackAll").addEventListener("click", () => { stopSpeech(); state.track = "all"; state.wIdx = 0; save(); render(); scrollToWiz(); });
     document.getElementById("phaseSelect").addEventListener("change", (e) => {
       stopSpeech();
       const targetPi = Number(e.target.value);
       state.track = "all";
       const allFlat = PHASES.flatMap((ph, pi) => ph.items.map((it) => ({ ph, pi, it })));
       state.wIdx = Math.max(0, allFlat.findIndex((x) => x.pi === targetPi));
-      save(); render();
+      save(); render(); scrollToWiz();
     });
     const sosOverlay = document.getElementById("sosOverlay");
     document.getElementById("sosJump").addEventListener("click", () => sosOverlay.classList.add("open"));
