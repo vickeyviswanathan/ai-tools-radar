@@ -1031,7 +1031,7 @@ export const SCAMS_DATA = [
     severity: "critical",
     title: "The Bogus Stock Market \"VIP Institutional IPO\" Group",
     scam: "You are added to a WhatsApp group named after a famous global brokerage. \"Mentors\" promise guaranteed 100% allocation in blockbuster IPOs and instruct you to trade through a customized app. The app shows massive fake profits, but when you attempt to withdraw, they demand a 20% \"tax release fee\" and freeze your account.",
-    protection: "SEBI-registered brokerages never conduct institutional IPO bidding or accept investments via WhatsApp groups. Never deposit money into personal accounts for stock market trading.",
+    protection: "SEBI-registered brokerages never conduct institutional IPO bidding or accept investments via WhatsApp groups. Never deposit money into personal accounts for stock market trading. Turn on WhatsApp Scam Alert (Settings → Account → Scam Alert → ON) to get early on-device warnings against unknown investment scam messages.",
     sourceName: "Securities and Exchange Board of India (SEBI)",
     sourceUrl: "https://www.sebi.gov.in/",
     verifiedDate: "2026-10-30",

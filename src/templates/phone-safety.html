@@ -520,7 +520,7 @@
         <div class="track-seg" role="group" aria-label="Setup track">
           <button id="trackQuick" type="button" aria-pressed="true">10 essentials (3 min)</button>
           <button id="trackIdentity" type="button" aria-pressed="false">Identity audit (5)</button>
-          <button id="trackAll" type="button" aria-pressed="false">All 42 steps</button>
+          <button id="trackAll" type="button" aria-pressed="false">All 43 steps</button>
         </div>
         <span class="progress-text" id="progText">0 of 10 done (0%)</span>
       </div>
@@ -731,7 +731,12 @@
             ap: { generic: ["WhatsApp call habit", "Exit & Report spam groups"] }, ip: ["WhatsApp call habit", "Exit & Report spam groups"],
             l: ["Never tap Screen Share on an unsolicited bank, courier, or police video call (scammers read live OTP banners).", "Call-Merge OTP scam: NEVER 'merge calls' when a stranger claims someone else is calling — they trigger an automated OTP voice call on your second line and hear your OTP.", "Use Exit & Report without clicking links in unsolicited 'VIP stock' or 'task job' groups."],
             why: "Stops the #1 live OTP-theft trick on WhatsApp video calls.",
-            m: () => act("WhatsApp Call Rule", [["Screen Share (unknown call)", "NEVER", "bad"], ["VIP stock / task job groups", "Exit & Report", "good"], ["Meta AI chats", "No IDs / OTPs", "bad"]]) }
+            m: () => act("WhatsApp Call Rule", [["Screen Share (unknown call)", "NEVER", "bad"], ["VIP stock / task job groups", "Exit & Report", "good"], ["Meta AI chats", "No IDs / OTPs", "bad"]]) },
+          { id: "w7", title: "Turn on WhatsApp Scam Alert (New)", hint: "Opt-in on-device scam warning · OFF by default",
+            ap: { generic: ["WhatsApp", "⋮", "Settings", "Account", "Scam Alert → ON"] }, ip: ["WhatsApp", "Settings (or You tab)", "Account", "Scam Alert → ON"],
+            l: ["Runs a lightweight AI model entirely ON your phone — chats stay end-to-end encrypted and never leave your device.", "When an unsaved number sends a suspected financial/IPO/investment scam, WhatsApp pauses the chat and shows 'This may be a scam' with country & mutual-group context.", "Not visible yet? Update WhatsApp in Google Play Store or Apple App Store — India rollout (with SEBI) is happening in phases."],
+            why: "Catches fake stock tips and investment scams before you reply or pay.",
+            m: () => mk("Account", [["Scam Alert", "ON", "hi"], ["Passkeys", "ON"], ["Two-step verification", "ON"], ["Email address", "Verified"]], "Opt-in — OFF by default", 1) }
         ]
       },
       {
@@ -1032,6 +1037,7 @@
     };
     const STEP_I18N = {
       hi: {
+        w7: ["WhatsApp Scam Alert चालू करें (नया)", "Settings → Account → Scam Alert → ON (डिफ़ॉल्ट रूप से OFF)", "अनजान नंबर से नकली स्टॉक/IPO या निवेश ठगी का संदेश आने पर चैट रोककर चेतावनी देता है।"],
         w2: ["मीडिया ऑटो-डाउनलोड बंद करें", "मोबाइल डेटा, Wi-Fi व रोमिंग → सब OFF / Never", "नकली PDF, वीडियो और APK अपने-आप डाउनलोड होने से रोकता है।"],
         w3: ["निजी जानकारी छिपाएँ और अनजान कॉल साइलेंट करें", "प्राइवेसी → My contacts · अनजान कॉल → Silence", "स्पैम ग्रुप और अनजान स्कैम कॉल रोकता है।"],
         a1: ["पहले ईमेल जोड़ें, फिर Two-step PIN लगाएँ", "पहले ईमेल जोड़ने से 7-दिन लॉकआउट नहीं होता", "SMS OTP चोरी होने पर भी WhatsApp सुरक्षित रहता है।"],
@@ -1252,7 +1258,7 @@
       document.getElementById("langSelect").value = state.lang;
       document.getElementById("langHint").hidden = state.lang === "en";
 
-      const TR_LBL = { en: ["10 essentials (3 min)", "Identity audit (5)", "All 42 steps"], hi: ["10 ज़रूरी (3 मिनट)", "पहचान जाँच (5)", "सभी 42 चरण"], ta: ["10 முக்கியம் (3 நிமி)", "அடையாள சோதனை (5)", "அனைத்து 42"], te: ["10 ముఖ్యం (3 నిమి)", "గుర్తింపు తనిఖీ (5)", "అన్ని 42"], mr: ["10 महत्त्वाचे (3 मि)", "ओळख तपासणी (5)", "सर्व 42"], bn: ["১০টি জরুরি (৩ মি)", "পরিচয় যাচাই (৫)", "সব ৪২"], gu: ["10 જરૂરી (3 મિ)", "ઓળખ તપાસ (5)", "બધા 42"], kn: ["10 ಮುಖ್ಯ (3 ನಿ)", "ಗುರುತಿನ ತಪಾಸಣೆ (5)", "ಎಲ್ಲಾ 42"], ml: ["10 അത്യാവശ്യം (3 മി)", "ഐഡന്റിറ്റി പരിശോധന (5)", "എല്ലാ 42"], pa: ["10 ਜ਼ਰੂਰੀ (3 ਮਿੰਟ)", "ਪਛਾਣ ਜਾਂਚ (5)", "ਸਭ 42"], or: ["10 ଜରୁରୀ (3 ମି)", "ପରିଚୟ ଯାଞ୍ଚ (5)", "ସବୁ 42"], ur: ["10 ضروری (3 منٹ)", "شناخت کی جانچ (5)", "تمام 42"] };
+      const TR_LBL = { en: ["10 essentials (3 min)", "Identity audit (5)", "All 43 steps"], hi: ["10 ज़रूरी (3 मिनट)", "पहचान जाँच (5)", "सभी 43 चरण"], ta: ["10 முக்கியம் (3 நிமி)", "அடையாள சோதனை (5)", "அனைத்து 43"], te: ["10 ముఖ్యం (3 నిమి)", "గుర్తింపు తనిఖీ (5)", "అన్ని 43"], mr: ["10 महत्त्वाचे (3 मि)", "ओळख तपासणी (5)", "सर्व 43"], bn: ["১০টি জরুরি (৩ মি)", "পরিচয় যাচাই (৫)", "সব ৪৩"], gu: ["10 જરૂરી (3 મિ)", "ઓળખ તપાસ (5)", "બધા 43"], kn: ["10 ಮುಖ್ಯ (3 ನಿ)", "ಗುರುತಿನ ತಪಾಸಣೆ (5)", "ಎಲ್ಲಾ 43"], ml: ["10 അത്യാവശ്യം (3 മി)", "ഐഡന്റിറ്റി പരിശോധന (5)", "എല്ലാ 43"], pa: ["10 ਜ਼ਰੂਰੀ (3 ਮਿੰਟ)", "ਪਛਾਣ ਜਾਂਚ (5)", "ਸਭ 43"], or: ["10 ଜରୁରୀ (3 ମି)", "ପରିଚୟ ଯାଞ୍ଚ (5)", "ସବୁ 43"], ur: ["10 ضروری (3 منٹ)", "شناخت کی جانچ (5)", "تمام 43"] };
       const _tl = TR_LBL[state.lang] || TR_LBL.en;
       document.getElementById("trackQuick").textContent = _tl[0];
       document.getElementById("trackIdentity").textContent = _tl[1];
@@ -1298,7 +1304,7 @@
       const wizBox = document.getElementById("wizardBox");
       if (isWiz) {
         if (done === total) {
-          const upgradeBtn = (isQuick || isId) ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Do all 42 steps →</button>` : "";
+          const upgradeBtn = (isQuick || isId) ? `<button id="wizUpgrade" class="primary-btn green" type="button" style="margin-inline-end:8px;">Do all 43 steps →</button>` : "";
           wizBox.innerHTML = `<div class="wiz-done"><h2>${isQuick ? "10 essentials done ✓" : (isId ? "Identity audit done ✓" : `All ${total} protections complete ✓`)}</h2><p>${isQuick ? "You've covered the most common scams. Ready for the remaining steps?" : `Your ${ios ? "iPhone" : "Android"} and WhatsApp are fully hardened.`}</p>${upgradeBtn}<button id="wizReview" class="primary-btn" type="button">${c.seeAll}</button><br><a class="primary-btn green scams-next" href="./scam-alerts.html">See scams to watch for →</a></div>`;
           const up = document.getElementById("wizUpgrade");
           if (up) up.addEventListener("click", () => { state.track = "all"; state.wIdx = 0; save(); render(); });

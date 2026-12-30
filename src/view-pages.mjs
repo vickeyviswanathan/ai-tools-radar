@@ -178,7 +178,7 @@ export function buildHomeViewPage(shell, head, ctx) {
         <div class="pillar-links">
           <a href="/scam-alerts.html">Read scam-defense guides</a>
           <a href="/cybersecurity-news.html">View verified cybersecurity news</a>
-          <a href="/phone-safety.html">Phone Scam Protection (42 checks)</a>
+          <a href="/phone-safety.html">Phone Scam Protection (43 checks)</a>
           <a href="/cyber-self-defense.html">Beginner Safety Course (6 lessons)</a>
         </div>
         <h3 class="feature-heading">Scam-defense guides</h3>
