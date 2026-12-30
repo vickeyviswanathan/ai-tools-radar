@@ -205,19 +205,21 @@
     #wizardBox { scroll-margin-top: 72px; }
     .wiz-card {
       border: 1px solid var(--line); border-radius: 20px; background: #fff;
-      padding: 18px 16px; display: flex; flex-direction: column; gap: 16px;
+      padding: 18px 16px; display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "text" "phone" "actions";
+      gap: 16px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
-    /* Mobile-first: title, menu path, instructions & Done button ALWAYS appear first above the fold */
-    .wiz-text-col { order: 1; }
-    .wiz-phone-col { order: 2; display: flex; justify-content: center; }
+    .wiz-text-col { grid-area: text; }
+    .wiz-phone-col { grid-area: phone; display: flex; justify-content: center; }
+    .wiz-actions-col { grid-area: actions; }
     @media (min-width: 700px) {
       .wiz-card {
-        display: grid; grid-template-columns: minmax(0, 1fr) 244px;
-        padding: 28px 26px; gap: 30px; align-items: center;
+        grid-template-columns: minmax(0, 1fr) 244px;
+        grid-template-areas: "text phone" "actions phone";
+        padding: 28px 26px; gap: 10px 30px; align-items: center;
       }
-      .wiz-text-col { order: 1; }
-      .wiz-phone-col { order: 2; }
     }
     .wiz-kicker {
       font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
@@ -1337,7 +1339,10 @@
                 ${getL(it, ios) ? `<ul class="detail-ul">${getL(it, ios).map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
                 ${it.table ? `<table class="detail-table"><tbody>${it.table.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</tbody></table>` : ""}
                 <p class="why"><strong>${WHY_LBL[state.lang] || "Why:"}</strong> ${itemWhy(it)}</p>
-                <div class="wiz-actions">
+              </div>
+              <div class="wiz-phone-col">${visHtml}</div>
+              <div class="wiz-actions-col">
+                <div class="wiz-actions" style="margin-top:0;">
                   <button id="wizNext" class="primary-btn green" type="button">${isDone ? c.next : c.doneNext}</button>
                   ${isDone ? `<button id="wizUndo" class="small-btn" type="button">${c.uncheck}</button>` : ""}
                 </div>
@@ -1348,7 +1353,6 @@
                   <button id="wizAll" class="wiz-link" type="button">${c.seeAll}</button>
                 </div>
               </div>
-              <div class="wiz-phone-col">${visHtml}</div>
             </div>`;
           document.getElementById("wizNext").addEventListener("click", () => {
             stopSpeech();
