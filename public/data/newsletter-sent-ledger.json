@@ -223,7 +223,8 @@
     "langgraph",
     "unsloth",
     "memgraph",
-    "NVIDIA Garak"
+    "NVIDIA Garak",
+    "ai pose gallery zh"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -384,12 +385,10 @@
     "RBI directs banks to conduct cyberattack stress tests amid rising AI-driven threats",
     "Zoho hacked, company wants everyone to read its full security notice; says: Two employees...",
     "After Zoho data breach, Sridhar Vembu says AI will never replace resilient humans",
-    "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries"
+    "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+    "Crypto.com Third-Party Database Provider ScyllaDB Hacked, Some Transaction Data May Have Leaked"
   ],
   "sentQuickHitTitles": [
-    "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
-    "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
-    "US Postal Service tackles cyber incident in wake of hacking group claims",
     "Brookdale Senior Living Inc. Provides Notice Of Cybersecurity Incident",
     "Hackers Now Hit Smaller Crypto Targets Four Times as Often",
     "RBI seeks details from Bank of Maharashtra on OTP cyberattack",
@@ -536,7 +535,10 @@
     "India cybersecurity market faces AI threats as financial sector attacks rise",
     "Panoptic Uncovers Three Security Flaws Behind $438K Crypto Exploit",
     "Crypto Hack Losses Hit Record $9 Billion in 2026, With Binance Breach Accounting for Most of Total",
-    "ICICI Bank Outage: App Services Hit, Cyberattack Suspected. What We Know"
+    "ICICI Bank Outage: App Services Hit, Cyberattack Suspected. What We Know",
+    "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+    "From Voice Cloning to Digital Arrest: Tackling AI-Driven Cyber Fraud",
+    "AI-Driven Cyber Fraud Risks to Shape Banking Investments in India"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -548,6 +550,7 @@
     "live-attacker-uses-ai-to-hijack-five-gaming-and-software-down",
     "live-when-ai-agents-go-rogue-inside-openai-s-sandbox-escapes-",
     "live-five-security-lessons-from-openai-s-dns-sandbox-escape-h",
-    "live-anthropic-also-faced-cyberattack-similar-to-one-that-led"
+    "live-anthropic-also-faced-cyberattack-similar-to-one-that-led",
+    "live-openai-sandbox-escape-shows-dns-egress-gap-news-lavx-hu"
   ]
 }
