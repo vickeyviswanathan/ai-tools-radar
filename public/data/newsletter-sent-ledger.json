@@ -221,7 +221,8 @@
     "MetaGPT",
     "CrewAI",
     "langgraph",
-    "unsloth"
+    "unsloth",
+    "memgraph"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -380,12 +381,10 @@
     "Around 70% of surveyed banks, NBFCs detect AI-enabled cyberattack attempts: RBI report",
     "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
     "RBI directs banks to conduct cyberattack stress tests amid rising AI-driven threats",
-    "Zoho hacked, company wants everyone to read its full security notice; says: Two employees..."
+    "Zoho hacked, company wants everyone to read its full security notice; says: Two employees...",
+    "After Zoho data breach, Sridhar Vembu says AI will never replace resilient humans"
   ],
   "sentQuickHitTitles": [
-    "TAC Bridge hit by suspected exploit with estimated losses of $4.97 million",
-    "AI-Powered Cybercrime Raises Alarm in India: From Bank Fraud to Threats Against Power Grids",
-    "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
     "Cyber Fraud Money Recovery in India: 5 Steps to Claim Lost Money",
     "​Dogecoin bridge doge.gay breached, 44 crore rupees drained in crypto assets",
     "Hong Kong tells crypto brokers to fix withdrawals as hackers hit traditional brokerages",
@@ -532,7 +531,10 @@
     "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
     "From gold and LPG to cyber fraud and AI: What India searched for in 2026",
     "No OTP, 24 transactions and Rs 8.13 cr gone: Cyber fraud hits Dehradun's Graphic Era",
-    "The Year AI Broke Out of the Sandbox and Rewrote the Cybersecurity Playbook"
+    "The Year AI Broke Out of the Sandbox and Rewrote the Cybersecurity Playbook",
+    "WhaleBitCES Suffers $103K Loss Due to Smart Contract Exploit",
+    "Chainalysis links Bittensor's $37M TAO hack to at least six DeFi exploits",
+    "India cybersecurity market faces AI threats as financial sector attacks rise"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -542,6 +544,7 @@
     "live-hackers-backdoor-9-adalflow-releases-on-pypi-with-steale",
     "live-mistral-ai-discloses-breach-asks-users-to-rotate-credent",
     "live-attacker-uses-ai-to-hijack-five-gaming-and-software-down",
-    "live-when-ai-agents-go-rogue-inside-openai-s-sandbox-escapes-"
+    "live-when-ai-agents-go-rogue-inside-openai-s-sandbox-escapes-",
+    "live-five-security-lessons-from-openai-s-dns-sandbox-escape-h"
   ]
 }

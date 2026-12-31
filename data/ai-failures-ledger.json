@@ -1,8 +1,24 @@
 {
-  "syncedAt": "2026-12-31T07:59:05.258Z",
+  "syncedAt": "2026-12-31T09:40:09.554Z",
   "schedule": "4× daily (every 6 hours)",
-  "count": 53,
+  "count": 54,
   "items": [
+    {
+      "id": "live-anthropic-also-faced-cyberattack-similar-to-one-that-led",
+      "tab": "breaches",
+      "vendor": "Anthropic",
+      "year": 2026,
+      "date": "2026-12-31",
+      "severity": "critical",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "whatHappened": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breac…",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html"
+    },
     {
       "id": "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
       "tab": "intrusions",
