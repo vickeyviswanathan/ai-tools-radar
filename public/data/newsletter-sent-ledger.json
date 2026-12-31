@@ -220,7 +220,8 @@
     "ImHex",
     "MetaGPT",
     "CrewAI",
-    "langgraph"
+    "langgraph",
+    "unsloth"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -378,12 +379,10 @@
     "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
     "Around 70% of surveyed banks, NBFCs detect AI-enabled cyberattack attempts: RBI report",
     "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
-    "RBI directs banks to conduct cyberattack stress tests amid rising AI-driven threats"
+    "RBI directs banks to conduct cyberattack stress tests amid rising AI-driven threats",
+    "Zoho hacked, company wants everyone to read its full security notice; says: Two employees..."
   ],
   "sentQuickHitTitles": [
-    "U.S. Justice Department Breached via AI-Powered Cyberattack,",
-    "Kai Finance Halts Operations After $448,000 Exploit Hits Five Sui Vaults",
-    "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
     "TAC Bridge hit by suspected exploit with estimated losses of $4.97 million",
     "AI-Powered Cybercrime Raises Alarm in India: From Bank Fraud to Threats Against Power Grids",
     "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
@@ -530,7 +529,10 @@
     "TRT World - Banks worldwide tighten cybersecurity amid surge in AI-powered hacking",
     "Opentensor Foundation says nearly half of 229,000 TAO stolen in Bittensor exploit has been repaid",
     "Andhra Pradesh plans quantum cybersecurity task force as India prepares for encryption threats",
-    "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts"
+    "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+    "From gold and LPG to cyber fraud and AI: What India searched for in 2026",
+    "No OTP, 24 transactions and Rs 8.13 cr gone: Cyber fraud hits Dehradun's Graphic Era",
+    "The Year AI Broke Out of the Sandbox and Rewrote the Cybersecurity Playbook"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -539,6 +541,7 @@
     "live-react2shell-attacker-steals-litellm-master-key-creates-v",
     "live-hackers-backdoor-9-adalflow-releases-on-pypi-with-steale",
     "live-mistral-ai-discloses-breach-asks-users-to-rotate-credent",
-    "live-attacker-uses-ai-to-hijack-five-gaming-and-software-down"
+    "live-attacker-uses-ai-to-hijack-five-gaming-and-software-down",
+    "live-when-ai-agents-go-rogue-inside-openai-s-sandbox-escapes-"
   ]
 }
