@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-31T14:33:54.220Z",
+  "syncedAt": "2026-12-31T23:34:09.819Z",
   "schedule": "4× daily (every 6 hours)",
-  "count": 55,
+  "count": 57,
   "items": [
     {
       "id": "live-anthropic-also-faced-cyberattack-similar-to-one-that-led",
@@ -34,6 +34,38 @@
       "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       "sourceName": "Online Tech Tips",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTDQ5X0k4Z0VBRmVpZ2JlSGFOSy1xOWZSVUluMUNrQi10aTZjaWMzRXFlNS1ocTNTVWt3VUxqNU0zTFpHZjFYS0ZyNXdxc2JCa2NybHZMRzh0QkpHMldHNkROODRjZVJuaVdPdlBVTjA2RXVKMk5VOFpOUVBOQmtsVXNHYktmSmtJ?oc=5"
+    },
+    {
+      "id": "live-anthropic-confirms-failed-cyberattacks-amid-google-ai-br",
+      "tab": "breaches",
+      "vendor": "Anthropic",
+      "year": 2026,
+      "date": "2026-12-31",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "whatHappened": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+    },
+    {
+      "id": "live-trapped-in-a-cambodian-scam-compound-he-turned-to-chatgp",
+      "tab": "breaches",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-12-31",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "Trapped in a Cambodian Scam Compound, He Turned to ChatGPT to Escape - Gadget Review",
+      "whatHappened": "Trapped in a Cambodian Scam Compound, He Turned to ChatGPT to Escape &nbsp;&nbsp; Gadget Review",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "Gadget Review",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRnVlaUMyaEdralpwcXRUTmpjWkZwRDNrMlBzUnJKbGRvenVnMzVGQ1lHdE9lX3lSMXo2bzRDNXJkaHpsOW9idlJKWFB4MVRzMmszTGVCTTVWeVktanZBOTRWNnRFeUtSSFMtclNqTlZEcTE0ZkdLZlA3SWxOV1dNTlprWVZyOV9ENzdGMjR3ajZZTWM2SGdUUGU0SzM?oc=5"
     },
     {
       "id": "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",

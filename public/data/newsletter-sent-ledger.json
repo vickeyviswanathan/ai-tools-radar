@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2026-12-31",
+  "lastUpdatedDate": "2027-01-01",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -224,7 +224,8 @@
     "unsloth",
     "memgraph",
     "NVIDIA Garak",
-    "ai pose gallery zh"
+    "ai pose gallery zh",
+    "DeepCamera"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -386,12 +387,10 @@
     "Zoho hacked, company wants everyone to read its full security notice; says: Two employees...",
     "After Zoho data breach, Sridhar Vembu says AI will never replace resilient humans",
     "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
-    "Crypto.com Third-Party Database Provider ScyllaDB Hacked, Some Transaction Data May Have Leaked"
+    "Crypto.com Third-Party Database Provider ScyllaDB Hacked, Some Transaction Data May Have Leaked",
+    "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks"
   ],
   "sentQuickHitTitles": [
-    "Brookdale Senior Living Inc. Provides Notice Of Cybersecurity Incident",
-    "Hackers Now Hit Smaller Crypto Targets Four Times as Often",
-    "RBI seeks details from Bank of Maharashtra on OTP cyberattack",
     "FBI says North Korean front CITA Lab hacked crypto DevOps staff through fake job tests",
     "TAC Bridge Drained of $4.97M in Its Third Exploit of 2026",
     "Bancor LM Exploit: How a Tiny Deposit Unlocked a Huge Share",
@@ -538,7 +537,10 @@
     "ICICI Bank Outage: App Services Hit, Cyberattack Suspected. What We Know",
     "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
     "From Voice Cloning to Digital Arrest: Tackling AI-Driven Cyber Fraud",
-    "AI-Driven Cyber Fraud Risks to Shape Banking Investments in India"
+    "AI-Driven Cyber Fraud Risks to Shape Banking Investments in India",
+    "Italy's Brunello Cucinelli receives payment demand after cyberattack",
+    "ARESSHIELD exploit drains $7,447 as SlowMist warns ARES holders",
+    "iVerify says first-known iOS 27 exploit chain is being used in live attacks"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -551,6 +553,7 @@
     "live-when-ai-agents-go-rogue-inside-openai-s-sandbox-escapes-",
     "live-five-security-lessons-from-openai-s-dns-sandbox-escape-h",
     "live-anthropic-also-faced-cyberattack-similar-to-one-that-led",
-    "live-openai-sandbox-escape-shows-dns-egress-gap-news-lavx-hu"
+    "live-openai-sandbox-escape-shows-dns-egress-gap-news-lavx-hu",
+    "live-reports-detail-anthropic-security-incident-and-openai-sa"
   ]
 }
