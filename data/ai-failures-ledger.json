@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2027-01-01T04:53:21.937Z",
+  "syncedAt": "2027-01-01T06:48:28.055Z",
   "schedule": "4× daily (every 6 hours)",
-  "count": 57,
+  "count": 60,
   "items": [
     {
       "id": "live-anthropic-also-faced-cyberattack-similar-to-one-that-led",
@@ -372,6 +372,22 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVm1DX1VmdTRPS2pDX0h3NnhBSWZMUmV0SXplcFE3R3piQ0x3b0J3MFlsMno1U0dvQmtkdHF1WFVNc2RrUE93VE1jRFF0a2NuVUszQVVjb3dpNVY2a2gwdmZWcXVKYzBDdExteW1PZHZtNkNoM2stZUZ6bjJMYUZ5WWJXVE5LbzNXbmFnY1ZnbnBwNEJIcjBtSGRHQXk1M1ljb05UOVQ4U1M1SDJx?oc=5"
     },
     {
+      "id": "live-openai-s-gpt-6-cyber-found-81-firefox-flaws-earlier-ai-t",
+      "tab": "breaches",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-11-06",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "OpenAI’s GPT-6 Cyber found 81 Firefox flaws earlier AI testing missed - Help Net Security",
+      "whatHappened": "OpenAI’s GPT-6 Cyber found 81 Firefox flaws earlier AI testing missed &nbsp;&nbsp; Help Net Security",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "Help Net Security",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9pMi1wSUEwTl9JS3g0SHNPQlB4OEZvOUt6cHl0NkhKM1dXd0Y5Q0tmMWhNMnRsVjZNa1NBVnk5aHAwMWFncHRYclJaTVo4UnltcnBSdmV0bXBTbFJZR1FhdENVNTRLQ2MxQ2Y0eE1vcGNNNVZfMXNNQjJwNA?oc=5"
+    },
+    {
       "id": "live-researchers-bypass-chatgpt-lockdown-mode-to-exfiltrate-c",
       "tab": "breaches",
       "vendor": "OpenAI",
@@ -466,6 +482,22 @@
       "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       "sourceName": "forkast.news",
       "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUS1QaFZzbUFaVjZQQ0lqbXdtTHdSVmxMMDdwbXFrLUJQOGRTU0pjWm0tSmIxT29FcjM2ekI5NWZCUjNkWW4tbHk3bWVnMURrQnV2STcxbXU1bnA3Rk00cFF3SlFwTUc0TVFqODZYLUhqbkVWZnlOeGNQRDR0dE9XTG9IWW8wZ2tXOTlaUDdaNjExT1U?oc=5"
+    },
+    {
+      "id": "live-openai-used-ai-agents-to-hack-its-own-defenses-before-re",
+      "tab": "breaches",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-10-25",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "OpenAI used AI agents to hack its own defenses before resuming model training - CTech",
+      "whatHappened": "OpenAI used AI agents to hack its own defenses before resuming model training &nbsp;&nbsp; CTech",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "CTech",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBmeHNlQ2lqRGNTeDI2V3FjcTR2czdKOGdaajhGRzZ1MnhRRGhrMUVEYnRmTkdFZHJUS3lJUHl4NzlGcFN3LTFyZTh6TDVpcmZPWDlpbV9Sc284cW8zczVlSDhmTWpiX0E?oc=5"
     },
     {
       "id": "live-openai-agent-escape-causes-wikimedia-service-outage-dark",
@@ -738,6 +770,22 @@
       "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       "sourceName": "NBC News",
       "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSENjVlF6RWpVLTc1dDlRbEhsZExUVWVpOU5pVFBuZFVhSDVINGExNTBwUFJwSnFhenZRU3VfdkxLUUR4LXRXUFQ0ZDAxdS1GMGlBNERIWkx2VU1fQWY2Zml0RG9SemRieHpRbTN1Z1JFS1ppRWl5TUVSLXYzTEUyOG9vMVFtdjUyVE1hV2x2UVhrTTVucGgtWWRtWVloellEeEdnN2hn?oc=5"
+    },
+    {
+      "id": "live-openai-releases-its-official-report-on-the-hugging-face-",
+      "tab": "breaches",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-08-26",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "OpenAI releases its official report on the Hugging Face breach - TechCrunch",
+      "whatHappened": "OpenAI releases its official report on the Hugging Face breach &nbsp;&nbsp; TechCrunch",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUkFydW9NRDN6MGdpelgtTXlVMWVDRmR2cWh1YjZ1VTZHWi11bjR5X2hUSWhJbDdlQnhlclVYcHN0aTloTVE5QkNPM1FyRXpOXy03UG9STHB0M0ZqOFUxN2stcmZCbjlSd1liV3lTSzdjTW15NktSai1ibnpOU0taM1E4LTZ2dF9aUHhKV0JReE5JUlhuNlpseGdsdHBKdw?oc=5"
     },
     {
       "id": "live-irregular-says-human-oversight-responsible-for-ai-sandbo",
