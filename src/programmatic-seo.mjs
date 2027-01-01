@@ -308,6 +308,8 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
       margin: 0 auto;
       padding: 24px 20px 64px;
     }
+    .breadcrumbs a { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 0; }
+    .spec-table a, .alt-card a { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 0; }
     .breadcrumbs {
       font-size: 12.5px;
       color: var(--text-muted);
