@@ -59,7 +59,7 @@
     const nav = document.createElement("nav"); nav.className = "c-drawer";
     nav.setAttribute("aria-label", "Site menu");
     const cur = location.pathname || "/";
-    let html = `<div class="c-drawer-top"><strong>Cipherati</strong><button type="button" class="c-menu-btn" style="margin:0" aria-label="Close menu">✕</button></div>`;
+    let html = `<div class="c-drawer-top"><span style="display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:16.5px;letter-spacing:-.025em;"><span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 2px 6px rgba(37,99,235,0.28);flex-shrink:0;" aria-hidden="true">C</span><span>Cipherati</span></span><button type="button" class="c-menu-btn" style="margin:0" aria-label="Close menu">✕</button></div>`;
     for (const g of GROUPS) {
       if (g.heading) html += `<div class="c-nav-grp">${g.heading}</div>`;
       for (const [href, label, sub] of g.items) {
