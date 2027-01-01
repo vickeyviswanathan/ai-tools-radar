@@ -225,7 +225,8 @@
     "memgraph",
     "NVIDIA Garak",
     "ai pose gallery zh",
-    "DeepCamera"
+    "DeepCamera",
+    "Amazon Q Developer / Kiro IDE"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -388,12 +389,10 @@
     "After Zoho data breach, Sridhar Vembu says AI will never replace resilient humans",
     "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
     "Crypto.com Third-Party Database Provider ScyllaDB Hacked, Some Transaction Data May Have Leaked",
-    "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks"
+    "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+    "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories"
   ],
   "sentQuickHitTitles": [
-    "FBI says North Korean front CITA Lab hacked crypto DevOps staff through fake job tests",
-    "TAC Bridge Drained of $4.97M in Its Third Exploit of 2026",
-    "Bancor LM Exploit: How a Tiny Deposit Unlocked a Huge Share",
     "India's CERT-In flags critical security flaws in Apple devices",
     "Cryptocurrency Hack Weekend: $20M Lost Across Exploits",
     "EVAA Protocol Hack Recovery: Will the Hacker Return the Stolen $1.21M?",
@@ -540,7 +539,10 @@
     "AI-Driven Cyber Fraud Risks to Shape Banking Investments in India",
     "Italy's Brunello Cucinelli receives payment demand after cyberattack",
     "ARESSHIELD exploit drains $7,447 as SlowMist warns ARES holders",
-    "iVerify says first-known iOS 27 exploit chain is being used in live attacks"
+    "iVerify says first-known iOS 27 exploit chain is being used in live attacks",
+    "Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say",
+    "Bittensor's 229K TAO Exploit: A Quantum Lesson for Bitcoin",
+    "New Year 2027 scam alert: Digital arrest calls, malcious APK files, fake investment offers and UPI frauds"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -554,6 +556,7 @@
     "live-five-security-lessons-from-openai-s-dns-sandbox-escape-h",
     "live-anthropic-also-faced-cyberattack-similar-to-one-that-led",
     "live-openai-sandbox-escape-shows-dns-egress-gap-news-lavx-hu",
-    "live-reports-detail-anthropic-security-incident-and-openai-sa"
+    "live-reports-detail-anthropic-security-incident-and-openai-sa",
+    "live-anthropic-confirms-failed-cyberattacks-amid-google-ai-br"
   ]
 }
