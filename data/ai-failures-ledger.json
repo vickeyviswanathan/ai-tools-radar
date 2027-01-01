@@ -1,8 +1,40 @@
 {
-  "syncedAt": "2027-01-01T10:14:40.175Z",
+  "syncedAt": "2027-01-01T19:50:50.123Z",
   "schedule": "4× daily (every 6 hours)",
-  "count": 60,
+  "count": 64,
   "items": [
+    {
+      "id": "live-ai-powered-autonomous-pentesting-in-2027-why-proof-of-ex",
+      "tab": "intrusions",
+      "vendor": "Agents & Infra",
+      "year": 2027,
+      "date": "2027-01-01",
+      "severity": "critical",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "whatHappened": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise se…",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html"
+    },
+    {
+      "id": "live-anthropic-admits-sharing-claude-chat-titles-with-fraud-d",
+      "tab": "breaches",
+      "vendor": "Anthropic",
+      "year": 2027,
+      "date": "2027-01-01",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+      "whatHappened": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop…",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+    },
     {
       "id": "live-anthropic-also-faced-cyberattack-similar-to-one-that-led",
       "tab": "breaches",
@@ -420,6 +452,22 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOc1VNQm9mc0pLUXBMVVdoOExfQWlUYUtWaXpYaTduME5iQm9yRDBpUFVybW1rV2ZxVXN3WDdrZGFuTEV1NjUwTXpQOFpfR3Y5TEFiS3dTN1NHYWg3bEJJb3ZRcUZDVEtyS1l2X0hxOG5NZWx4anc5NXNOeC1QblZhUW1DdUhCY1Voc3k0Tmg4QS1rLU53SDNldlVWT2xheHJWUmZJU1RoRzlsSzRsYmd4N1NBMUpOTHowTE9LMFJB?oc=5"
     },
     {
+      "id": "live-anthropic-won-t-fix-a-claude-dispatch-flaw-that-could-le",
+      "tab": "breaches",
+      "vendor": "Anthropic",
+      "year": 2026,
+      "date": "2026-11-05",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "Anthropic won't fix a Claude Dispatch flaw that could let attackers execute remote commands across corporate boundaries - The Register",
+      "whatHappened": "Anthropic won't fix a Claude Dispatch flaw that could let attackers execute remote commands across corporate boundaries &nbsp;&nbsp; The Register",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "The Register",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOWmNYRUNBVGRtakc4aTBFX3c2VXpUQzVuUGJtdjNzNHp0a3VVNG0xMXpUUVBzb053T19yeThmeXl0U1lYeGd4LWY4aF9jMmdHR3lERmN6MVBWai1ZTks5SW5CTEE3NnRSYVljWmpSVGRUMzJ3TnpRS2FEYXQtUnpUeC01eVNBdUM5WmJZakxGUzZvVXJocVBwUWhLWHJudDRIa05rT25udmFMWnhVX201MUJ2NjdWSFJVeVJvSjVDR2k3VE5KNm9iVVJwZnhDMzV3QmVzLUZxZ3ZIQkF2YzdDOGIzNW9UVFU1WDFHcmIzbFFkYm5QMjVXZXFHVGx1cDlkX0JQQw?oc=5"
+    },
+    {
       "id": "live-your-ai-vendor-s-test-just-broke-containment-what-openai",
       "tab": "intrusions",
       "vendor": "OpenAI",
@@ -658,6 +706,22 @@
       "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       "sourceName": "shattered.io",
       "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTFBaRTgxQk1rdzJjSmI4ODhWYWVjQ09wVE1TRkc4RDhOTVdyOHVFUndtbW9sM3dfajhLczZpVTJGZktvNG9zMDVHeTZucDZ4Nlp4RE13enFRbHZXQVF3d2VzckxUbTBkanhqT09Od3dfa3BsZw?oc=5"
+    },
+    {
+      "id": "live-openai-agents-hacked-hugging-face-1-200-bots-2026-shatte",
+      "tab": "breaches",
+      "vendor": "OpenAI",
+      "year": 2026,
+      "date": "2026-09-12",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "OpenAI Agents Hacked Hugging Face: 1,200 Bots [2026] - shattered.io",
+      "whatHappened": "OpenAI Agents Hacked Hugging Face: 1,200 Bots [2026] &nbsp;&nbsp; shattered.io",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "shattered.io",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE50YXlScTdkbG5VYzhSVW4tSEp4cmlNaVhyS3BQcnJZbm5BbW94MkN0MzRlVlN6MWxYTDBDei0yY3Jhb3lfa2ZYZGgyWmQ0SGd4ZUFmN2FoTGFrNlo5QnNUa2RBbUktMndzRmIwdw?oc=5"
     },
     {
       "id": "live-deepseek-harness-sandbox-escape-and-agent-containment-cl",

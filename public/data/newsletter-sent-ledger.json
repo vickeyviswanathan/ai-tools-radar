@@ -1,5 +1,5 @@
 {
-  "lastUpdatedDate": "2027-01-01",
+  "lastUpdatedDate": "2027-01-02",
   "sentScamIds": [
     "ai-deepfake-voice-clone",
     "electricity-bill-disconnection-sms",
@@ -229,7 +229,8 @@
     "Amazon Q Developer / Kiro IDE",
     "graphify",
     "t3code",
-    "RTK (Rust Token Killer)"
+    "RTK (Rust Token Killer)",
+    "gstack"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -396,12 +397,10 @@
     "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
     "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
     "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
-    "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access"
+    "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+    "Daniel Batten: Bitcoin site appears on page one for \"banks hacked\" searches"
   ],
   "sentQuickHitTitles": [
-    "Report: Chiliz Paused LayerZero Services Following Suspected Exchange Hack",
-    "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
-    "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
     "India blocks 18.58 lakh SIMs, 6.15 lakh IMEIs in cyber fraud crackdown | Tap to know more | Inshorts",
     "Kamino co-founder says protocol blocked 49,605 exploit probes in seven days",
     "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
@@ -548,7 +547,10 @@
     "ICICI Bank outage sparks cyberattack concerns as customers report problems accessing accounts",
     "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
     "India's space sector gets cybersecurity boost as CERT-In, SIA-India release joint guidelines",
-    "SEBI Expands Cybersecurity Framework to MII Subsidiaries"
+    "SEBI Expands Cybersecurity Framework to MII Subsidiaries",
+    "SBI Data Breach: Maharashtra Cyber Police Arrests 20-Year-Old Student, Telegram Link Under Probe",
+    "Brutal Cyberattack Hits Coinbase, Stealing $86 Million",
+    "India boosts cybersecurity spending as AI threats and incidents rise"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -566,6 +568,7 @@
     "live-anthropic-confirms-failed-cyberattacks-amid-google-ai-br",
     "live-trapped-in-a-cambodian-scam-compound-he-turned-to-chatgp",
     "live-linux-bug-enables-sandbox-escape-in-claude-cowork-dark-r",
-    "live-anthropic-siren-test-sandbox-escape-results-and-fixes-ag"
+    "live-anthropic-siren-test-sandbox-escape-results-and-fixes-ag",
+    "live-chatmate-microsoft-365-copilot-prompt-injection-and-cve-"
   ]
 }
