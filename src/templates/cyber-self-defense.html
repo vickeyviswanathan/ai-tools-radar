@@ -49,61 +49,62 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
     header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
-    .hdr { max-width: 920px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16.5px; letter-spacing: -.025em; color: var(--text); text-decoration: none !important; white-space: nowrap; }
+    .hdr { max-width: 920px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; letter-spacing: -.025em; color: var(--text); text-decoration: none !important; white-space: nowrap; }
     .sos-ov { position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 16px; }
     .sos-ov.open { display: flex; }
-    .sos-box { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 18px; padding: 22px; max-width: 440px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
-    .sos-box h3 { margin: 0 0 8px; font-size: 20px; color: var(--red); }
-    .sos-box ol { margin: 10px 0 16px; padding-left: 20px; font-size: 14px; line-height: 1.55; }
-    .mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28); flex-shrink: 0; }
-    .nav { display: flex; align-items: center; gap: 6px; }
-    .pill { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .sos-box { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 24px; max-width: 440px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+    .sos-box h3 { margin: 0 0 8px; font-size: 24px; color: var(--red); }
+    .sos-box ol { margin: 12px 0 16px; padding-left: 24px; font-size: 16px; line-height: 1.55; }
+    .mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28); flex-shrink: 0; }
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .pill { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    @media (max-width: 480px) { .hdr { padding: 8px 12px; } .nav { gap: 4px; } .pill { padding: 8px 8px; } .brand > span:last-child { display: none; } }
     .sos { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
     .rail { height: 4px; background: var(--surface-2); }
-    .rail-fill { height: 100%; width: 0%; background: #10b981; transition: width .25s ease; }
-    main { max-width: 920px; margin: 0 auto; padding: 24px 16px 76px; }
-    .kicker { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green); background: var(--green-soft); border: 1px solid var(--green-border); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .rail-fill { height: 100%; width: 0%; background: #047857; transition: width .25s ease; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+    .kicker { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--green); background: var(--green-soft); border: 1px solid var(--green-border); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
     h1 { margin: 0 0 8px; font-size: clamp(32px, 4.4vw, 40px); font-weight: 900; letter-spacing: -.03em; line-height: 1.12; }
-    .lead { margin: 0 0 16px; color: var(--text-2); font-size: 15.5px; }
-    .prog-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 18px; }
-    .belt-dots { display: flex; gap: 6px; flex-wrap: wrap; }
-    .bdot { border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .lead { margin: 0 0 16px; color: var(--text-2); font-size: 16px; }
+    .prog-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 16px; }
+    .belt-dots { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bdot { border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .bdot.active { background: var(--text); color: var(--surface); border-color: var(--text); }
     .bdot.done { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
-    .belt-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 18px; }
-    .belt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .belt-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
-    .belt-card h2 { margin: 4px 0 6px; font-size: 23px; font-weight: 900; letter-spacing: -.02em; }
-    .belt-why { margin: 0 0 14px; color: var(--text-2); font-size: 14.5px; }
-    .steps { margin: 0 0 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+    .belt-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+    .belt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .belt-tag { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+    .belt-card h2 { margin: 4px 0 8px; font-size: 24px; font-weight: 900; letter-spacing: -.02em; }
+    .belt-why { margin: 0 0 16px; color: var(--text-2); font-size: 16px; }
+    .steps { margin: 0 0 16px; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
     .steps li strong { color: var(--text); }
-    .deep-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 7px 12px; border-radius: 10px; text-decoration: none; margin-bottom: 18px; }
-    .quiz-h { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 10px; }
-    .quiz { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .mock { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 11px 13px; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--text); }
-    .mock span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 3px; font-weight: 800; }
+    .deep-link { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 8px 12px; border-radius: 12px; text-decoration: none; margin-bottom: 16px; }
+    .quiz-h { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 12px; }
+    .quiz { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .mock { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; font-size: 16px; font-weight: 600; color: var(--text); }
+    .mock span { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 4px; font-weight: 800; }
     .q-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .qbtn { flex: 1 1 120px; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); font-weight: 800; font-size: 14px; cursor: pointer; }
+    .qbtn { flex: 1 1 120px; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); font-weight: 800; font-size: 16px; cursor: pointer; }
     .qbtn.safe:hover { border-color: var(--green); }
     .qbtn.trap:hover { border-color: var(--red); }
     .qbtn.picked-ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
     .qbtn.picked-no { background: var(--red-soft); border-color: var(--red); color: var(--red); }
-    .q-fb { margin-top: 9px; font-size: 13.5px; line-height: 1.45; padding: 9px 11px; border-radius: 9px; }
+    .q-fb { margin-top: 12px; font-size: 13px; line-height: 1.45; padding: 12px; border-radius: 8px; }
     .q-fb.ok { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
     .q-fb.no { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
-    .belt-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-    .btn-primary { background: #047857; color: #fff; border: 0; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 800; cursor: pointer; min-height: 46px; }
-    .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 44px; text-decoration: none; }
-    .finish { background: var(--green-soft); border: 1.5px solid var(--green-border); border-radius: 18px; padding: 24px; text-align: center; margin-bottom: 20px; }
-    .finish h2 { margin: 0 0 6px; font-size: 25px; }
-    .faq { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 24px; }
-    .faq details { border-top: 1px solid var(--line); padding: 11px 0; }
+    .belt-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-primary { background: #047857; color: #fff; border: 0; border-radius: 12px; padding: 12px 24px; font-size: 16px; font-weight: 800; cursor: pointer; min-height: 48px; }
+    .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 16px; font-weight: 700; cursor: pointer; min-height: 48px; text-decoration: none; }
+    .finish { background: var(--green-soft); border: 1.5px solid var(--green-border); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px; }
+    .finish h2 { margin: 0 0 8px; font-size: 24px; }
+    .faq { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 24px; }
+    .faq details { border-top: 1px solid var(--line); padding: 12px 0; }
     .faq details:first-of-type { border-top: 0; }
-    .faq summary { font-weight: 700; cursor: pointer; }
-    .faq p { margin: 6px 0 0; color: var(--text-2); font-size: 14px; }
-    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-    footer a { color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 2px; }
+    .faq summary { font-weight: 700; font-size: 16px; cursor: pointer; }
+    .faq p { margin: 8px 0 0; color: var(--text-2); font-size: 16px; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    footer a { color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 4px; }
   </style>
 </head>
 <body>
@@ -127,7 +128,7 @@
 
     <div class="prog-row">
       <div class="belt-dots" id="beltDots"></div>
-      <strong id="progText" style="font-size:13.5px;">0 of 6 belts · 0/12 traps</strong>
+      <strong id="progText" style="font-size:13px;">0 of 6 belts · 0/12 traps</strong>
     </div>
 
     <section id="beltView">
@@ -147,7 +148,7 @@
     </section>
 
     <section class="faq" id="faqBox">
-      <h2 id="faqTitle" style="margin:0 0 10px;font-size:19px;">Quick Answers</h2>
+      <h2 id="faqTitle" style="margin:0 0 12px;font-size:24px;">Quick Answers</h2>
       <details><summary id="fq1">What is the 2-account UPI rule?</summary><p id="fa1">Keep one small bank account with ₹2,000–₹5,000 for daily UPI QR payments so your main salary or life-savings account is never exposed.</p></details>
       <details><summary id="fq2">How do we stop AI voice-clone emergency scams?</summary><p id="fa2">Set a private family safe-word today. If someone calls sounding distressed asking for urgent money, hang up and call their saved number directly.</p></details>
       <details><summary id="fq3">What if a teen or adult faces deepfake blackmail or sextortion?</summary><p id="fa3">Never pay — paying only brings more demands. Lock the account to private, save screenshots, block the sender, and call 1930 or report on cybercrime.gov.in.</p></details>
@@ -443,10 +444,10 @@
   })();
   </script>
 
-  <div id="gaBar" role="dialog" aria-label="Analytics choice" hidden style="position:fixed;left:10px;right:10px;bottom:10px;z-index:90;background:#0f172a;color:#fff;border-radius:14px;padding:12px 14px;display:none;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.3)">
+  <div id="gaBar" role="dialog" aria-label="Analytics choice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:90;background:#0f172a;color:#fff;border-radius:16px;padding:12px 16px;display:none;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.3)">
     <span style="flex:1 1 220px">Help us count visitors? Anonymous page views only. No personal details.</span>
-    <button id="gaYes" type="button" style="background:#047857;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer">Yes</button>
-    <button id="gaNo" type="button" style="background:transparent;color:#fff;border:1px solid #64748b;border-radius:10px;padding:9px 16px;cursor:pointer">No thanks</button>
+    <button id="gaYes" type="button" style="background:#047857;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer">Yes</button>
+    <button id="gaNo" type="button" style="background:transparent;color:#fff;border:1px solid #64748b;border-radius:8px;padding:8px 16px;cursor:pointer">No thanks</button>
   </div>
   <script>
   (function(){
