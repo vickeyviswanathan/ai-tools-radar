@@ -227,7 +227,8 @@
     "ai pose gallery zh",
     "DeepCamera",
     "Amazon Q Developer / Kiro IDE",
-    "graphify"
+    "graphify",
+    "t3code"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -392,12 +393,10 @@
     "Crypto.com Third-Party Database Provider ScyllaDB Hacked, Some Transaction Data May Have Leaked",
     "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
     "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
-    "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation"
+    "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+    "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens"
   ],
   "sentQuickHitTitles": [
-    "Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials",
-    "Banks freeze Rs 13,485 crore in cyber fraud money, govt tells Lok Sabha",
-    "Italy cybersecurity agency warns of heightened risk of attacks over holidays",
     "Cybersecurity top priority; SEBI to check BoM disclosure",
     "Telos Replenishes 23.24M TLOS After Rollback Bugs Enable EVM Exploit",
     "Finance Ministry, RBI, IBA Strengthen Bank Cybersecurity",
@@ -544,7 +543,10 @@
     "New Year 2027 scam alert: Digital arrest calls, malcious APK files, fake investment offers and UPI frauds",
     "CFO Outlook 2027: Not Without Cybersecurity",
     "Ripio hack exposed cloud accounts as filings cast doubt on customer data claims",
-    "Arisk Links Wallet to 10 DeFi Attacks After WhaleBit Exploit"
+    "Arisk Links Wallet to 10 DeFi Attacks After WhaleBit Exploit",
+    "France suspends ID agency's online services until Monday after data breach",
+    "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
+    "ICICI Bank outage sparks cyberattack concerns as customers report problems accessing accounts"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -560,6 +562,7 @@
     "live-openai-sandbox-escape-shows-dns-egress-gap-news-lavx-hu",
     "live-reports-detail-anthropic-security-incident-and-openai-sa",
     "live-anthropic-confirms-failed-cyberattacks-amid-google-ai-br",
-    "live-trapped-in-a-cambodian-scam-compound-he-turned-to-chatgp"
+    "live-trapped-in-a-cambodian-scam-compound-he-turned-to-chatgp",
+    "live-linux-bug-enables-sandbox-escape-in-claude-cowork-dark-r"
   ]
 }
