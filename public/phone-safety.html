@@ -30,15 +30,15 @@
       --surface: #f5f5f7;
       --surface-2: #ececf0;
       --ink: #0a0a0a;
-      --ink-2: #4b5563;
-      --ink-3: #86868b;
+      --ink-2: #3f3f46;
+      --ink-3: #52525b;
       --line: #e5e5ea;
-      --accent: #059669;
+      --accent: #047857;
       --accent-soft: #ecfdf5;
-      --wa: #00a884;
-      --ios-blue: #007aff;
-      --ios-green: #34c759;
-      --danger: #dc2626;
+      --wa: #007a60;
+      --ios-blue: #0066d6;
+      --ios-green: #1f8a3b;
+      --danger: #b91c1c;
       --danger-soft: #fef2f2;
       --warn: #b45309;
       --warn-soft: #fffbeb;
@@ -115,7 +115,7 @@
     .hero { margin-bottom: 22px; }
     .hero h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.9rem, 4.6vw, 2.65rem);
+      font-size: clamp(2rem, 4.6vw, 2.7rem);
       font-weight: 700; letter-spacing: -0.035em; line-height: 1.08;
     }
     .hero p {
@@ -153,7 +153,8 @@
       cursor: pointer; max-width: 100%;
     }
     .track-seg {
-      display: inline-flex; background: var(--surface); border-radius: 999px; padding: 3px;
+      display: inline-flex; flex-wrap: wrap; max-width: 100%;
+      background: var(--surface); border-radius: 16px; padding: 3px;
     }
     .track-seg button {
       border: none; background: transparent; border-radius: 999px;
@@ -232,8 +233,9 @@
     .wiz-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .wiz-sub { display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
     .wiz-link {
-      border: none; background: transparent; padding: 4px 0; font-size: 0.85rem;
-      font-weight: 600; color: var(--ink-2); cursor: pointer;
+      border: none; background: transparent; padding: 6px 2px; font-size: 0.85rem;
+      font-weight: 600; color: var(--ink-2); cursor: pointer; min-height: 32px;
+      display: inline-flex; align-items: center;
     }
     .wiz-link:hover { color: var(--ink); text-decoration: underline; }
     .wiz-done {
@@ -465,6 +467,7 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
     }
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-links a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 2px; }
     .footer-links a:hover { color: var(--ink); }
 
     .toast {
@@ -1194,8 +1197,11 @@
     const scrollToWiz = () => {
       const box = document.getElementById("wizardBox");
       if (!box) return;
-      const top = Math.max(0, box.getBoundingClientRect().top + window.scrollY - 72);
-      window.scrollTo({ top, behavior: "instant" });
+      requestAnimationFrame(() => {
+        const top = Math.max(0, box.getBoundingClientRect().top + window.scrollY - 72);
+        try { window.scrollTo({ top, left: 0, behavior: "auto" }); }
+        catch { window.scrollTo(0, top); }
+      });
     };
 
     let speakingId = null;

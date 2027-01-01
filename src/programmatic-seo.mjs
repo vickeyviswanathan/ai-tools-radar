@@ -173,13 +173,13 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
       --line-strong: #cbd5e1;
       --text: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --accent-soft: #eff6ff;
       --accent-border: #bfdbfe;
       --accent-text: #1d4ed8;
-      --green: #059669;
+      --green: #047857;
       --green-soft: #ecfdf5;
       --green-border: #a7f3d0;
       --green-text: #065f46;
@@ -419,6 +419,9 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
       border-collapse: collapse;
       font-size: 14px;
     }
+    @media (max-width: 640px) {
+      .spec-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
     .spec-table th, .spec-table td {
       padding: 11px 13px;
       border-bottom: 1px solid var(--line);
@@ -427,7 +430,7 @@ export function renderPageShell({ title, description, canonicalPath, keywords, j
     }
     .spec-table th {
       width: 28%;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-weight: 700;
       background: var(--surface-subtle);
     }

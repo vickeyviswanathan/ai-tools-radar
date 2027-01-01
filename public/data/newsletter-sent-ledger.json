@@ -228,7 +228,8 @@
     "DeepCamera",
     "Amazon Q Developer / Kiro IDE",
     "graphify",
-    "t3code"
+    "t3code",
+    "RTK (Rust Token Killer)"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -394,12 +395,10 @@
     "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
     "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
     "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
-    "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens"
+    "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+    "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access"
   ],
   "sentQuickHitTitles": [
-    "Cybersecurity top priority; SEBI to check BoM disclosure",
-    "Telos Replenishes 23.24M TLOS After Rollback Bugs Enable EVM Exploit",
-    "Finance Ministry, RBI, IBA Strengthen Bank Cybersecurity",
     "Report: Chiliz Paused LayerZero Services Following Suspected Exchange Hack",
     "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
     "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
@@ -546,7 +545,10 @@
     "Arisk Links Wallet to 10 DeFi Attacks After WhaleBit Exploit",
     "France suspends ID agency's online services until Monday after data breach",
     "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
-    "ICICI Bank outage sparks cyberattack concerns as customers report problems accessing accounts"
+    "ICICI Bank outage sparks cyberattack concerns as customers report problems accessing accounts",
+    "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+    "India's space sector gets cybersecurity boost as CERT-In, SIA-India release joint guidelines",
+    "SEBI Expands Cybersecurity Framework to MII Subsidiaries"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -563,6 +565,7 @@
     "live-reports-detail-anthropic-security-incident-and-openai-sa",
     "live-anthropic-confirms-failed-cyberattacks-amid-google-ai-br",
     "live-trapped-in-a-cambodian-scam-compound-he-turned-to-chatgp",
-    "live-linux-bug-enables-sandbox-escape-in-claude-cowork-dark-r"
+    "live-linux-bug-enables-sandbox-escape-in-claude-cowork-dark-r",
+    "live-anthropic-siren-test-sandbox-escape-results-and-fixes-ag"
   ]
 }
