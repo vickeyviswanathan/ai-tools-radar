@@ -231,7 +231,8 @@
     "t3code",
     "RTK (Rust Token Killer)",
     "gstack",
-    "nuwa skill"
+    "nuwa skill",
+    "Umi OCR"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -400,12 +401,10 @@
     "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
     "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
     "Daniel Batten: Bitcoin site appears on page one for \"banks hacked\" searches",
-    "Alby Hub Lightning Nodes Drained in Theft, 4.3 Bitcoin Funneled to Hacker Address as System Shut Down"
+    "Alby Hub Lightning Nodes Drained in Theft, 4.3 Bitcoin Funneled to Hacker Address as System Shut Down",
+    "Alby Hub hack drains bitcoin and puts Lightning node owners on alert"
   ],
   "sentQuickHitTitles": [
-    "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-    "Cryptocurrency Roundup: Record Hack, Quantum Proofing And Tokenised Securities Round-Out Crypto's 2026",
-    "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
     "Cyberattacks Rise: Why India's Cybersecurity Sector Offers Few Direct Investment Opportunities",
     "Man pleads guilty to laundering crypto stolen in $190 million heist",
     "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
@@ -552,7 +551,10 @@
     "India boosts cybersecurity spending as AI threats and incidents rise",
     "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
     "AI-driven cyber threats, DPDP compliance deadline to accelerate India's cybersecurity spending in 2027",
-    "NCCDFI 2026 - Day 1 concludes in New Delhi, Strengthening India's Cybersecurity and Digital Forensics Ecosystem"
+    "NCCDFI 2026 - Day 1 concludes in New Delhi, Strengthening India's Cybersecurity and Digital Forensics Ecosystem",
+    "Coinbase-backed Relay shuts down all chains in first major crypto exploit of 2027",
+    "India's CERT-In plans major hiring push after bank hacks",
+    "Haryana to train govt officers in cybersecurity, AI threats and digital fraud prevention"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -572,6 +574,7 @@
     "live-linux-bug-enables-sandbox-escape-in-claude-cowork-dark-r",
     "live-anthropic-siren-test-sandbox-escape-results-and-fixes-ag",
     "live-chatmate-microsoft-365-copilot-prompt-injection-and-cve-",
-    "live-ai-powered-autonomous-pentesting-in-2027-why-proof-of-ex"
+    "live-ai-powered-autonomous-pentesting-in-2027-why-proof-of-ex",
+    "live-anthropic-admits-sharing-claude-chat-titles-with-fraud-d"
   ]
 }
