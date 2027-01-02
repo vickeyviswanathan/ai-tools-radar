@@ -1,7 +1,7 @@
 {
   "https://cipherati.com/": {
-    "hash": "3f7591eb8b67d3c5",
-    "lastmod": "2027-01-01"
+    "hash": "e8eba7fb2ebc11c6",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/ai-agent-playbook.html": {
     "hash": "2a248f7a1a2119f2",
@@ -12,8 +12,8 @@
     "lastmod": "2026-12-29"
   },
   "https://cipherati.com/ai-failures.html": {
-    "hash": "dbf2091b43f17cbc",
-    "lastmod": "2027-01-01"
+    "hash": "8dd894735f28eb1d",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/ai-failures/ai-eval-partner-anomalies-2026.html": {
     "hash": "e702f46e7ab9dfc3",
@@ -220,8 +220,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/ai-tools.html": {
-    "hash": "25815efd3a2839b2",
-    "lastmod": "2027-01-01"
+    "hash": "bbb93265c891ddbb",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/compare/cc-switch-vs-gstack.html": {
     "hash": "98f5ec90306cad02",
@@ -488,12 +488,12 @@
     "lastmod": "2027-01-01"
   },
   "https://cipherati.com/cybersecurity-news.html": {
-    "hash": "926e51cda909bd14",
-    "lastmod": "2027-01-01"
+    "hash": "0e7a9d4011661958",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/newsletter/today.html": {
-    "hash": "bab175cfba096438",
-    "lastmod": "2027-01-01"
+    "hash": "46c2001441405e9e",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/phone-safety.html": {
     "hash": "814914dc05b4ca58",
@@ -832,8 +832,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/belle.html": {
-    "hash": "b49278789bb6a0a0",
-    "lastmod": "2027-01-01"
+    "hash": "2f7f47b64da56d2f",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/bifrost-ai-gateway.html": {
     "hash": "88275b8258d4d1aa",
@@ -864,8 +864,8 @@
     "lastmod": "2027-01-01"
   },
   "https://cipherati.com/tools/chinese-llama-alpaca.html": {
-    "hash": "3e32a03dd42a67f2",
-    "lastmod": "2027-01-01"
+    "hash": "4d66b993c87c92aa",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/chrome-devtools-mcp.html": {
     "hash": "1605d8770d18fc73",
@@ -935,6 +935,10 @@
     "hash": "9a79d4b85267c035",
     "lastmod": "2027-01-01"
   },
+  "https://cipherati.com/tools/decepticon.html": {
+    "hash": "8435866dea1d4408",
+    "lastmod": "2027-01-02"
+  },
   "https://cipherati.com/tools/deepcamera.html": {
     "hash": "39e7b7d7cd42f704",
     "lastmod": "2027-01-01"
@@ -988,8 +992,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/dsh-go.html": {
-    "hash": "912684c704ea5dd7",
-    "lastmod": "2027-01-01"
+    "hash": "b762711f42444462",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/duix-avatar.html": {
     "hash": "c6b1d7c151591231",
@@ -1111,10 +1115,6 @@
     "hash": "36dcf627d6584eaf",
     "lastmod": "2027-01-01"
   },
-  "https://cipherati.com/tools/hypit.html": {
-    "hash": "8a8c3ac48f0c55a2",
-    "lastmod": "2027-01-01"
-  },
   "https://cipherati.com/tools/ifixai.html": {
     "hash": "09ccfd095561ca53",
     "lastmod": "2026-11-14"
@@ -1132,8 +1132,8 @@
     "lastmod": "2027-01-01"
   },
   "https://cipherati.com/tools/internvl.html": {
-    "hash": "8b22bd74b8953dac",
-    "lastmod": "2027-01-01"
+    "hash": "9765a1f75c173928",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/invokeai.html": {
     "hash": "30d2c55e4276b48e",
@@ -1172,8 +1172,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/kirara-ai.html": {
-    "hash": "3cef46c8ea07ccd5",
-    "lastmod": "2027-01-01"
+    "hash": "c724eb3863dd5090",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/kokoro.html": {
     "hash": "566473992465c135",
@@ -1188,8 +1188,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/langchain-chatchat.html": {
-    "hash": "6b54e24da8c548bc",
-    "lastmod": "2027-01-01"
+    "hash": "ecd8532ee59b3832",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/langchain4j.html": {
     "hash": "2b0d489667304797",
@@ -1380,8 +1380,8 @@
     "lastmod": "2027-01-01"
   },
   "https://cipherati.com/tools/nuwa-skill.html": {
-    "hash": "059e66ef0f0ca7f8",
-    "lastmod": "2027-01-01"
+    "hash": "964950ad97d84ef5",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/nvidia-garak.html": {
     "hash": "5f99ec3a81b91873",
@@ -1576,8 +1576,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/rea-video.html": {
-    "hash": "971f9e1d7689ccc2",
-    "lastmod": "2027-01-01"
+    "hash": "bb2dc2cbbe49df15",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/rea.html": {
     "hash": "f5be4096ed30171f",
@@ -1699,9 +1699,13 @@
     "hash": "e04648c9eaea8f93",
     "lastmod": "2027-01-01"
   },
+  "https://cipherati.com/tools/trellis.html": {
+    "hash": "3d395b68513fd635",
+    "lastmod": "2027-01-02"
+  },
   "https://cipherati.com/tools/trendradar.html": {
-    "hash": "145b82227ef3fa98",
-    "lastmod": "2027-01-01"
+    "hash": "69009bba6177716e",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/trivy.html": {
     "hash": "079997c20adde102",
@@ -1804,8 +1808,8 @@
     "lastmod": "2026-11-13"
   },
   "https://cipherati.com/tools/yft-design.html": {
-    "hash": "5bdf05711f103381",
-    "lastmod": "2027-01-01"
+    "hash": "44ac660abda86c28",
+    "lastmod": "2027-01-02"
   },
   "https://cipherati.com/tools/yogurt.html": {
     "hash": "e59112fb33ab5f48",

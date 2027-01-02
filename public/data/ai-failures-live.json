@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2027-01-01T19:50:50.123Z",
+  "syncedAt": "2027-01-02T06:03:45.049Z",
   "schedule": "4× daily (every 6 hours)",
-  "count": 64,
+  "count": 65,
   "items": [
     {
       "id": "live-ai-powered-autonomous-pentesting-in-2027-why-proof-of-ex",
@@ -546,6 +546,22 @@
       "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
       "sourceName": "CTech",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBmeHNlQ2lqRGNTeDI2V3FjcTR2czdKOGdaajhGRzZ1MnhRRGhrMUVEYnRmTkdFZHJUS3lJUHl4NzlGcFN3LTFyZTh6TDVpcmZPWDlpbV9Sc284cW8zczVlSDhmTWpiX0E?oc=5"
+    },
+    {
+      "id": "live-apate-sends-ai-agents-undercover-to-get-scammed-so-they-",
+      "tab": "breaches",
+      "vendor": "Agents & Infra",
+      "year": 2026,
+      "date": "2026-10-14",
+      "severity": "high",
+      "badge": "Live Auto-Feed",
+      "verified": false,
+      "title": "Apate sends AI agents undercover to get scammed so they can gather fraud intelligence - TechCrunch",
+      "whatHappened": "Apate sends AI agents undercover to get scammed so they can gather fraud intelligence &nbsp;&nbsp; TechCrunch",
+      "whyItBroke": "Flagged automatically by Cipherati's 4×/day AI-failure monitor; read primary source for full root-cause details.",
+      "takeaway": "Verify patch status, permissions, and human approval gates if your team uses this AI tool.",
+      "sourceName": "TechCrunch",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQ3ZfOTlzd0hScy1veGFtbnFkNDFrRWc3Q29Lb0lyb05PelpoNWpyMkF0bk1FOGR0OHJKYlJzWGo0S2ZjODJhLXBhS2MtS1hHVm1RNUJmeVpnb1hJRFg1NEtYTWdUSnVISGduVFBja0NzeGhRSHM5YngyWUdQcjQ1enM1cW5OWHI4WGpzbW9qb2Itek5WQ25iblBOeFYzNE92NExrTEV6RWk5NXhKTGdEMERLNjBVTUNyR1dQeA?oc=5"
     },
     {
       "id": "live-openai-agent-escape-causes-wikimedia-service-outage-dark",

@@ -230,7 +230,8 @@
     "graphify",
     "t3code",
     "RTK (Rust Token Killer)",
-    "gstack"
+    "gstack",
+    "nuwa skill"
   ],
   "sentLeadTitles": [
     "Cybersecurity Is Becoming Central to Trust in India's Fintech Sector",
@@ -398,12 +399,10 @@
     "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
     "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
     "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
-    "Daniel Batten: Bitcoin site appears on page one for \"banks hacked\" searches"
+    "Daniel Batten: Bitcoin site appears on page one for \"banks hacked\" searches",
+    "Alby Hub Lightning Nodes Drained in Theft, 4.3 Bitcoin Funneled to Hacker Address as System Shut Down"
   ],
   "sentQuickHitTitles": [
-    "India blocks 18.58 lakh SIMs, 6.15 lakh IMEIs in cyber fraud crackdown | Tap to know more | Inshorts",
-    "Kamino co-founder says protocol blocked 49,605 exploit probes in seven days",
-    "Tophant's MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym",
     "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
     "Cryptocurrency Roundup: Record Hack, Quantum Proofing And Tokenised Securities Round-Out Crypto's 2026",
     "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
@@ -550,7 +549,10 @@
     "SEBI Expands Cybersecurity Framework to MII Subsidiaries",
     "SBI Data Breach: Maharashtra Cyber Police Arrests 20-Year-Old Student, Telegram Link Under Probe",
     "Brutal Cyberattack Hits Coinbase, Stealing $86 Million",
-    "India boosts cybersecurity spending as AI threats and incidents rise"
+    "India boosts cybersecurity spending as AI threats and incidents rise",
+    "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+    "AI-driven cyber threats, DPDP compliance deadline to accelerate India's cybersecurity spending in 2027",
+    "NCCDFI 2026 - Day 1 concludes in New Delhi, Strengthening India's Cybersecurity and Digital Forensics Ecosystem"
   ],
   "sentAiFailureIds": [
     "live-hackers-exploit-cvss-10-0-bytedance-ui-tars-flaw-still-u",
@@ -569,6 +571,7 @@
     "live-trapped-in-a-cambodian-scam-compound-he-turned-to-chatgp",
     "live-linux-bug-enables-sandbox-escape-in-claude-cowork-dark-r",
     "live-anthropic-siren-test-sandbox-escape-results-and-fixes-ag",
-    "live-chatmate-microsoft-365-copilot-prompt-injection-and-cve-"
+    "live-chatmate-microsoft-365-copilot-prompt-injection-and-cve-",
+    "live-ai-powered-autonomous-pentesting-in-2027-why-proof-of-ex"
   ]
 }
